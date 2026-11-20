@@ -65,7 +65,7 @@ Work proceeds in dependency order: T1 defines the project and contracts; T2 and 
   4. Measure CLS in a documented browser setup and retain the result/evidence.
 - **Expected Output:** `src/components/DetailPanel.css` is shared by Skeleton and PersonDetail and reserves the same `border-box`, `width: 100%`, `max-width: 42rem`, `min-height: 12rem`, and padding at both breakpoints. These dimensions are implementation choices, not slide requirements. `src/layout.test.tsx` checks matching computed styles while the import is pending and after it resolves.
 - **Dependencies:** T1 and T3.
-- **Test Cases:** `npm.cmd test -- src/layout.test.tsx` passes (1 test) and verifies matching shared dimensions. Browser measurement was attempted, but Computer Use reported that the browser access host was unavailable; installed headless Chrome/Edge did not expose a DevTools endpoint in this environment. No CLS measurement was obtained.
+- **Test Cases:** `src/layout.test.tsx` verifies matching computed width, max-width, min-height, padding, and box-sizing on the fallback and loaded panel; it passed (1 test, also included in the final 4-test suite). Browser measurement was attempted, but Computer Use reported that the browser access host was unavailable; installed headless Chrome/Edge did not expose a DevTools endpoint in this environment. No CLS measurement was obtained.
 - **Acceptance Criteria:** Shared layout geometry and responsive CSS are implemented and covered by tests. Browser CLS and pixel-level viewport checks remain unverified; CLS = 0 is not claimed.
 - **Status:** IN PROGRESS
 
@@ -93,8 +93,8 @@ Work proceeds in dependency order: T1 defines the project and contracts; T2 and 
   3. Recheck lazy chunks, Suspense fallback/resolution, skeleton geometry/CLS measurement, and ARIA state.
   4. Record actual command results and performance evidence; do not infer unrun results.
   5. Commit completed changes in focused atomic commits using Conventional Commit syntax.
-- **Expected Output:** Verified Exercise 1.1 implementation, evidence/results, and task-scoped Git commits. Exact file list and commit breakdown depend on T1 findings.
+- **Expected Output:** Final code review, test/typecheck/build results, production chunk verification, Git history review, and an updated WBS. The remaining browser/CLS limitation is recorded; T4 remains `IN PROGRESS`.
 - **Dependencies:** T2, T3, T4, and T5.
-- **Test Cases:** Full relevant automated suite; TypeScript check; available lint/build; browser verification of lazy loading and layout shift; accessibility attribute check.
-- **Acceptance Criteria:** Each requirement has a recorded verification result; all relevant tests/checks are run before marking tasks `DONE`; any failure or unmeasured target remains clearly reported; commits are atomic and conventional.
-- **Status:** TODO
+- **Test Cases:** `npm.cmd test` passed: 3 files, 4 tests. `npm.cmd run typecheck` passed. `npm.cmd run build` passed and emitted a separate `PersonDetail-BHSl4Ulz.js` chunk. `npm.cmd run` confirms there is no lint script. Route splitting, Suspense transitions, shared responsive CSS values, and fallback ARIA attributes were checked in source/build/tests. Browser pixel layout, assistive-technology behavior, and CLS could not be measured in this environment.
+- **Acceptance Criteria:** Final source review and available automated checks are complete; route chunk and loading states are verified; lint absence and unmeasured browser/CLS/assistive-technology checks are explicitly reported; Git history uses task-scoped Conventional Commits. T6 is complete as a verification/reporting task, while T4 remains open pending a real browser CLS measurement.
+- **Status:** DONE
