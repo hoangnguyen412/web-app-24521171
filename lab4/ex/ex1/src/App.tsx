@@ -1,8 +1,32 @@
+import { lazy, Suspense } from 'react'
+
+const PersonDetail = lazy(() => import('./pages/PersonDetail'))
+
 export default function App() {
+  const path = window.location.pathname
+
+  if (path === '/person/1') {
+    return (
+      <Suspense fallback={null}>
+        <PersonDetail />
+      </Suspense>
+    )
+  }
+
+  if (path === '/') {
+    return (
+      <main>
+        <h1>Exercise 1.1</h1>
+        <p>Performance and resiliency demo</p>
+        <a href="/person/1">Open person detail</a>
+      </main>
+    )
+  }
+
   return (
     <main>
-      <h1>Exercise 1.1</h1>
-      <p>Performance and resiliency demo</p>
+      <h1>Route not found</h1>
+      <a href="/">Return home</a>
     </main>
   )
 }

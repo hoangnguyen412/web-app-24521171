@@ -33,11 +33,11 @@ Work proceeds in dependency order: T1 defines the project and contracts; T2 and 
   2. Add a failing automated test/check for the lazy route behavior or code-splitting contract.
   3. Apply `React.lazy(() => import(...))` to the confirmed route-level component(s).
   4. Verify production output contains the expected separate lazy chunk(s), using existing tooling.
-- **Expected Output:** Confirmed route-level components use dynamic imports with `React.lazy()`; exact files and route names TBD after T1.
+- **Expected Output:** `/person/1` conditionally renders the lazy `PersonDetail` route component. This route is a demo choice from T1. Implementation: `src/App.tsx` and `src/pages/PersonDetail.tsx`.
 - **Dependencies:** T1.
-- **Test Cases:** Check that the route renders the intended component after lazy loading; check that production build output includes a separate chunk for the lazy-loaded component. Use project tooling selected in T1.
-- **Acceptance Criteria:** Every route component selected by the contract is lazy-loaded; the route still renders its intended content; automated test/check and chunk inspection have recorded results.
-- **Status:** TODO
+- **Test Cases:** `src/App.test.tsx` checks that `/person/1` renders the detail heading. `npm.cmd test` passed (2 tests). `npm.cmd run build` passed and emitted `dist/assets/PersonDetail-BkaeTqYG.js` separately from the main bundle.
+- **Acceptance Criteria:** The demo route uses `lazy(() => import(...))`; the route renders its content; tests pass; production output confirms a separate lazy chunk.
+- **Status:** DONE
 
 ## T3 — Suspense Boundaries & Skeleton Fallback
 

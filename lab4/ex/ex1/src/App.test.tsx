@@ -8,4 +8,12 @@ describe('Exercise 1.1 app shell', () => {
 
     expect(screen.getByRole('heading', { name: 'Exercise 1.1' })).toBeTruthy()
   })
+
+  it('renders the person detail for the /person/1 route', async () => {
+    window.history.pushState({}, '', '/person/1')
+
+    render(<App />)
+
+    expect(await screen.findByRole('heading', { name: 'Person Detail' })).toBeTruthy()
+  })
 })
