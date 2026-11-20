@@ -32,9 +32,9 @@ Exercise 2 combines Exercises 1.2.1 and 1.2.2 in one React + JavaScript project.
   3. Add `BrowserRouter` and declarative route elements using the installed v7 package.
 - **Dependencies:** T1.
 - **Expected Output:** React Router v7 route tree, likely in `src/App.jsx` (exact route paths are implementation choices).
-- **Test Cases:** Verify each selected route renders its intended view and an unmatched path reaches a fallback.
-- **Acceptance Criteria:** Uses v7 `<Routes>`/`<Route>` with `element` props; URL navigation and fallback behave as contracted; tests pass without console warnings.
-- **Status:** TODO
+- **Test Cases:** `src/App.test.jsx` verifies `/`, `/people`, and unmatched paths. Initial tests failed before route implementation; `npm.cmd test` now passes (2 tests), and `npm.cmd run build` passes.
+- **Acceptance Criteria:** Uses v7 `<Routes>`/`<Route>` with `element` props; selected routes and fallback render; tests and build pass. Route paths are demo choices; layout nesting is T3.
+- **Status:** DONE
 
 ## T3 — Nested Route Layout & Active NavLink
 

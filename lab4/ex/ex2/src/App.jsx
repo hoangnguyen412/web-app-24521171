@@ -1,39 +1,43 @@
+import { Route, Routes } from 'react-router'
 import './App.css'
 
 export default function App() {
   return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/people" element={<PeoplePage />} />
+      <Route path="/people/:personId" element={<PersonRoutePlaceholder />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  )
+}
+
+function HomePage() {
+  return <Page title="People directory">Choose the people route to browse the directory.</Page>
+}
+
+function PeoplePage() {
+  return <Page title="People">The people list will be added in a later task.</Page>
+}
+
+function PersonRoutePlaceholder() {
+  return <Page title="Person detail">Route matched. Person data comes in a later task.</Page>
+}
+
+function NotFoundPage() {
+  return <Page title="Page not found">This route does not exist.</Page>
+}
+
+function Page({ title, children }) {
+  return (
     <div className="app-shell">
-      <AppHeader />
+      <header className="app-header"><strong>LAB 4 · EXERCISE 2</strong></header>
       <main className="home-panel">
         <p className="eyebrow">REACT ROUTER V7</p>
-        <h1>Exercise 2</h1>
-        <p>JavaScript setup for declarative routes and master–detail views.</p>
+        <h1>{title}</h1>
+        <p>{children}</p>
       </main>
-      <AppFooter />
+      <footer className="app-footer">React + JavaScript</footer>
     </div>
-  )
-}
-
-function AppHeader() {
-  return (
-    <header className="app-header">
-      <a className="brand" href="/">
-        <span className="brand-mark" aria-hidden="true">W</span>
-        <span className="brand-copy">
-          <span>Web Application Development</span>
-          <span className="brand-lab">LAB 4</span>
-        </span>
-      </a>
-      <span className="header-caption">EXERCISES 1.2.1 &amp; 1.2.2</span>
-    </header>
-  )
-}
-
-function AppFooter() {
-  return (
-    <footer className="app-footer">
-      <span>Declarative routes &amp; master–detail</span>
-      <span>React + JavaScript</span>
-    </footer>
   )
 }
