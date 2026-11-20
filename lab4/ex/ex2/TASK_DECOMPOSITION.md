@@ -60,10 +60,10 @@ Exercise 2 combines Exercises 1.2.1 and 1.2.2 in one React + JavaScript project.
   3. Choose and document a simple mobile breakpoint because the assignment does not prescribe one.
   4. Verify the layout at desktop and narrow viewport sizes where browser tooling permits.
 - **Dependencies:** T2 and T3.
-- **Expected Output:** `PeopleLayout.jsx` and a scoped stylesheet (path to be selected from the project structure).
-- **Test Cases:** Assert the grid declaration and responsive rule; inspect desktop/mobile rendering in a browser if available.
-- **Acceptance Criteria:** Desktop grid uses the specified columns; mobile layout avoids horizontal overflow at the documented breakpoint; checks pass and unmeasured browser behavior is reported.
-- **Status:** TODO
+- **Expected Output:** `src/layouts/PeopleLayout.jsx` renders a small master list from `src/data/people.js` beside its nested detail outlet. `src/App.css` uses the required desktop grid and switches to one column below 36rem (implementation choice).
+- **Test Cases:** `src/PeopleLayout.test.jsx` verifies the list, its links, and the exact computed desktop grid declaration; both tests pass. Mobile CSS is source-reviewed; no real-browser viewport inspection was available.
+- **Acceptance Criteria:** Desktop grid uses `minmax(280px, 1fr) 2fr`; master links are visible and selected routes can be highlighted; mobile CSS collapses to one column. Browser pixel behavior remains to be checked during T6 if tooling is available.
+- **Status:** DONE
 
 ## T5 — PersonDetail, useParams & 404 Handling
 

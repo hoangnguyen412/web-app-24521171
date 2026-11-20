@@ -16,11 +16,11 @@ export default function App() {
 }
 
 function HomePage() {
-  return <Page title="People directory">Choose People to browse the directory.</Page>
+  return <Page title="People directory">Select a person from the list to view their details.</Page>
 }
 
 function PeoplePage() {
-  return <Page title="People">The people list will be added in a later task.</Page>
+  return <Page title="Choose a person">Select someone from the master list.</Page>
 }
 
 function PersonRoutePlaceholder() {
