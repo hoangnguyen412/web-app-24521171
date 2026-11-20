@@ -77,11 +77,11 @@ Work proceeds in dependency order: T1 defines the project and contracts; T2 and 
   1. Define a failing automated assertion for the fallback accessibility attributes.
   2. Add the required attributes to the loading fallback/region according to the contract.
   3. Verify attribute values during loading and the state transition after content resolves.
-- **Expected Output:** Accessible loading fallback carrying the required `aria-busy` and `aria-live` attributes; exact component file TBD after T1/T3.
+- **Expected Output:** `src/components/Skeleton.tsx` applies `aria-busy="true"` and `aria-live="polite"` to the loading `<main>` region. The loaded `PersonDetail` region is not busy.
 - **Dependencies:** T1 and T3.
-- **Test Cases:** During pending state, assert `aria-busy="true"` and `aria-live="polite"` on the specified fallback/region; after resolution, verify the loading state is no longer exposed as busy.
-- **Acceptance Criteria:** Required attributes are present on the contracted loading region; loading-to-loaded lifecycle is verified by automated test and, where available, accessibility inspection.
-- **Status:** TODO
+- **Test Cases:** `src/App.loading.test.tsx` checks both ARIA values during pending import and confirms the resolved detail region has no `aria-busy="true"`. `npm.cmd test -- src/App.loading.test.tsx` passed (1 test).
+- **Acceptance Criteria:** Required ARIA values are on the loading landmark; the loaded content replaces the loading region and does not remain busy; automated assertions pass. Assistive-technology behavior was not manually tested.
+- **Status:** DONE
 
 ## T6 — Final Testing, Refactoring & Verification
 
