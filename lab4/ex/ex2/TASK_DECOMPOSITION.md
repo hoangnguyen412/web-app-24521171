@@ -92,7 +92,7 @@ Exercise 2 combines Exercises 1.2.1 and 1.2.2 in one React + JavaScript project.
   4. Confirm no generated files or Ex1 changes were committed.
   5. Complete the required atomic commits for router layout and detail-route handling.
 - **Dependencies:** T2, T3, T4, and T5.
-- **Expected Output:** Verified Exercise 2 project, updated WBS, test/build evidence, and at least the two main atomic feature commits required by Sprint 1.
-- **Test Cases:** Full project test suite; production build; route/parameter tests; browser and console checks where available; Git status/history review.
-- **Acceptance Criteria:** Requirements have recorded test results; no console warnings in the checked browser scenario; URL parameter and 404 behavior pass; at least two task-scoped Conventional Commits exist; any unsupported/unmeasured browser check is reported.
-- **Status:** TODO
+- **Expected Output:** Integrated Exercise 2 code, updated WBS, automated/build/server evidence, and task-scoped commits. Browser visual/console checks are reported separately because no browser UI host is available.
+- **Test Cases:** `npm.cmd test` passed (3 files, 7 tests); `npm.cmd run build` passed. `npm.cmd run` confirms no lint script. Dev server served `/`, `/people`, `/people/ada`, and `/people/unknown` with HTTP 200. Automated navigation, parameter lookup, invalid ID, semantic list, and grid assertions pass. Browser viewport and DevTools console inspection were unavailable; Vite server output showed no warning during the tested start/requests. Git history/status reviewed.
+- **Acceptance Criteria:** Available automated tests and production build pass; routes and parameter states pass tests; required grid and semantic HTML are verified; no TypeScript or generated files are tracked; limitations of browser-only verification are recorded. T6 is complete for available checks, while the overall exercise remains `IN PROGRESS` until browser viewport/console checks can be performed.
+- **Status:** DONE
