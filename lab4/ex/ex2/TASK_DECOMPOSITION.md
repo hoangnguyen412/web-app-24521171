@@ -1,0 +1,98 @@
+# Work Breakdown Structure — Lab 4, Exercise 2
+
+## Requirements and implementation choices
+
+Exercise 2 combines Exercises 1.2.1 and 1.2.2 in one React + JavaScript project. The supplied requirements specify React Router v7 declarative routes, nested layouts and active `NavLink`, a responsive master–detail CSS Grid with `grid-template-columns: minmax(280px, 1fr) 2fr`, URL ID parsing with `useParams()`, `people.find()`, a 404 state, and semantic `<dl>/<dt>/<dd>` details. The assignment does not define route paths, a people dataset, a mobile breakpoint, or complete component contracts. T2–T5 will choose the smallest demo values needed and record them as implementation choices.
+
+**Overall status: IN PROGRESS**
+
+## T1 — Duplicate Project & JavaScript Migration
+
+- **Task ID:** T1
+- **Objective:** Create an independent Ex2 project by copying only relevant Ex1 source/configuration and converting it from TypeScript to JavaScript/JSX.
+- **Subtasks:**
+  1. Inspect Ex1 and the existing repository state.
+  2. Copy the Vite/React project files and appropriate styling/test setup, excluding `node_modules`, `dist`, caches, and `.git`.
+  3. Rename `.tsx` files to `.jsx` and `.ts` config files to `.js`; remove type annotations and TypeScript-only configuration/dependencies.
+  4. Keep reusable UI styling and test setup; remove the Ex1-only loading/detail demo and its tests.
+  5. Add the React Router v7 dependency required by the upcoming router task; do not implement routes in T1.
+- **Dependencies:** None.
+- **Expected Output:** Independent Vite + React + JavaScript project in `lab4/ex/ex2/`; `src/App.jsx`, `src/main.jsx`, `vite.config.js`, `index.html`, package manifest/lockfile, and base styling/test setup. `react-router` is installed at v7.18.6. No TypeScript files/configs or copied build/dependency folders.
+- **Test Cases:** A first failing app-shell test was observed before replacing the copied Ex1 shell. Then `npm.cmd test` passed (1 file, 1 test); `npm.cmd run build` passed. `npm.cmd run dev -- --host 127.0.0.1` started Vite, and `curl.exe` returned HTTP 200 for `/` and `/src/main.jsx`.
+- **Acceptance Criteria:** Source/configuration is JavaScript/JSX only; no nested Git repository or generated folders are copied/tracked; React Router v7 is installed; project tests and production build pass; Ex1 remains unchanged.
+- **Status:** DONE
+
+## T2 — React Router v7 Setup & Declarative Routes
+
+- **Task ID:** T2
+- **Objective:** Replace manual/path-based routing with React Router v7 `<Routes>`, `<Route>`, and `element={<Component />}`.
+- **Subtasks:**
+  1. Decide simple route paths and document them as demo choices.
+  2. Write failing tests for route rendering and unknown paths.
+  3. Add `BrowserRouter` and declarative route elements using the installed v7 package.
+- **Dependencies:** T1.
+- **Expected Output:** React Router v7 route tree, likely in `src/App.jsx` (exact route paths are implementation choices).
+- **Test Cases:** Verify each selected route renders its intended view and an unmatched path reaches a fallback.
+- **Acceptance Criteria:** Uses v7 `<Routes>`/`<Route>` with `element` props; URL navigation and fallback behave as contracted; tests pass without console warnings.
+- **Status:** TODO
+
+## T3 — Nested Route Layout & Active NavLink
+
+- **Task ID:** T3
+- **Objective:** Add a shared people layout that renders nested route content through `<Outlet />` and highlights the active `NavLink`.
+- **Subtasks:**
+  1. Define the shared navigation/layout contract and failing tests.
+  2. Create `PeopleLayout.jsx` with navigation and `<Outlet />`.
+  3. Use a `NavLink` `className` callback that checks `isActive`.
+- **Dependencies:** T2.
+- **Expected Output:** `src/layouts/PeopleLayout.jsx`, route nesting in `src/App.jsx`, and only the styling needed for active navigation.
+- **Test Cases:** Assert child route content renders inside the layout; assert the current link receives its active class and other links do not.
+- **Acceptance Criteria:** Nested routes render via `<Outlet />`; `NavLink` callback uses `isActive`; active state is testable and no router warnings appear.
+- **Status:** TODO
+
+## T4 — Responsive PeopleLayout & Master–Detail CSS Grid
+
+- **Task ID:** T4
+- **Objective:** Present the people list and selected detail in the required responsive two-column grid.
+- **Subtasks:**
+  1. Write a failing layout/style contract test before implementation.
+  2. Apply `grid-template-columns: minmax(280px, 1fr) 2fr` at the desktop layout.
+  3. Choose and document a simple mobile breakpoint because the assignment does not prescribe one.
+  4. Verify the layout at desktop and narrow viewport sizes where browser tooling permits.
+- **Dependencies:** T2 and T3.
+- **Expected Output:** `PeopleLayout.jsx` and a scoped stylesheet (path to be selected from the project structure).
+- **Test Cases:** Assert the grid declaration and responsive rule; inspect desktop/mobile rendering in a browser if available.
+- **Acceptance Criteria:** Desktop grid uses the specified columns; mobile layout avoids horizontal overflow at the documented breakpoint; checks pass and unmeasured browser behavior is reported.
+- **Status:** TODO
+
+## T5 — PersonDetail, useParams & 404 Handling
+
+- **Task ID:** T5
+- **Objective:** Resolve the selected person from the URL and render semantic details or a not-found state.
+- **Subtasks:**
+  1. Select a small people dataset and route parameter name as demo choices; write failing tests for valid and invalid IDs.
+  2. Read the ID with `useParams()`.
+  3. Find the record using `people.find()`.
+  4. Render `NotFoundState` for an unknown ID.
+  5. Render person fields as `<dl>`, `<dt>`, and `<dd>`.
+- **Dependencies:** T2 and T4.
+- **Expected Output:** `src/pages/PersonDetail.jsx`, a small data module such as `src/data/people.js`, and `NotFoundState.jsx` (file placement may follow the final structure).
+- **Test Cases:** Verify valid parameter lookup and semantic detail pairs; verify invalid/missing IDs render the 404 state; check parameter parsing for the selected routes.
+- **Acceptance Criteria:** Uses `useParams()` and `people.find()`; valid IDs show semantic details; invalid IDs show a clear not-found view; tests pass without console warnings.
+- **Status:** TODO
+
+## T6 — Testing, Integration, Refactoring & Final Verification
+
+- **Task ID:** T6
+- **Objective:** Verify the combined router and master–detail exercise, refactor for clarity, and preserve task-scoped Git history.
+- **Subtasks:**
+  1. Run all automated tests and production build.
+  2. Review JavaScript-only source, route/parameter behavior, nested layout, active link, 404 state, and semantic details.
+  3. Check responsive browser layout and console output where browser tooling is available.
+  4. Confirm no generated files or Ex1 changes were committed.
+  5. Complete the required atomic commits for router layout and detail-route handling.
+- **Dependencies:** T2, T3, T4, and T5.
+- **Expected Output:** Verified Exercise 2 project, updated WBS, test/build evidence, and at least the two main atomic feature commits required by Sprint 1.
+- **Test Cases:** Full project test suite; production build; route/parameter tests; browser and console checks where available; Git status/history review.
+- **Acceptance Criteria:** Requirements have recorded test results; no console warnings in the checked browser scenario; URL parameter and 404 behavior pass; at least two task-scoped Conventional Commits exist; any unsupported/unmeasured browser check is reported.
+- **Status:** TODO
