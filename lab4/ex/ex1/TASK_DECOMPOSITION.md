@@ -48,11 +48,11 @@ Work proceeds in dependency order: T1 defines the project and contracts; T2 and 
   2. Place `<Suspense>` around the lazy-loaded component(s) at the boundary established by T1.
   3. Implement the simplest skeleton that corresponds to the confirmed content contract; document any visual/design choice absent from the brief.
   4. Verify the fallback is replaced by the loaded content.
-- **Expected Output:** Suspense boundary and working skeleton fallback; exact component and style files TBD after T1. No exact appearance or dimensions are prescribed by the brief.
+- **Expected Output:** `src/components/Skeleton.tsx` and `Skeleton.css` provide a simple loading message and placeholder blocks. `src/App.tsx` renders this fallback inside Suspense. The plain visual treatment is an implementation choice; exact design/dimensions remain for T4.
 - **Dependencies:** T1 and T2.
-- **Test Cases:** With the lazy import held pending, assert the skeleton fallback is rendered; resolve the import and assert the real component appears and fallback disappears.
-- **Acceptance Criteria:** Confirmed lazy content is wrapped in Suspense; fallback appears only while pending; loaded content replaces it; tests pass with observed output.
-- **Status:** TODO
+- **Test Cases:** `src/App.loading.test.tsx` delays the dynamic import, asserts the skeleton appears while pending, then checks `Person Detail` appears and the message disappears. `npm.cmd test` passed (2 files, 3 tests); `npm.cmd run build` passed.
+- **Acceptance Criteria:** `/person/1` lazy content is wrapped in Suspense; the skeleton appears during the pending import and the real detail replaces it; automated tests and build pass. Dimension matching, CLS measurement, and ARIA remain in T4/T5.
+- **Status:** DONE
 
 ## T4 — Zero Layout Shift & Dimension-Matched Skeleton
 

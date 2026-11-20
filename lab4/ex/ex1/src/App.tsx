@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react'
+import Skeleton from './components/Skeleton'
 
 const PersonDetail = lazy(() => import('./pages/PersonDetail'))
 
@@ -7,7 +8,7 @@ export default function App() {
 
   if (path === '/person/1') {
     return (
-      <Suspense fallback={null}>
+      <Suspense fallback={<Skeleton />}>
         <PersonDetail />
       </Suspense>
     )
