@@ -46,9 +46,9 @@ Exercise 2 combines Exercises 1.2.1 and 1.2.2 in one React + JavaScript project.
   3. Use a `NavLink` `className` callback that checks `isActive`.
 - **Dependencies:** T2.
 - **Expected Output:** `src/layouts/PeopleLayout.jsx`, route nesting in `src/App.jsx`, and only the styling needed for active navigation.
-- **Test Cases:** Assert child route content renders inside the layout; assert the current link receives its active class and other links do not.
-- **Acceptance Criteria:** Nested routes render via `<Outlet />`; `NavLink` callback uses `isActive`; active state is testable and no router warnings appear.
-- **Status:** TODO
+- **Test Cases:** `src/PeopleLayout.test.jsx` checks nested People content and active/inactive link classes. The test failed before layout implementation; full `npm.cmd test` now passes (2 files, 3 tests), and `npm.cmd run build` passes.
+- **Acceptance Criteria:** Nested routes render via `<Outlet />`; both `NavLink` elements use `className` callbacks with `isActive`; active styling is visible in CSS; navigation uses router links and does not reload the document.
+- **Status:** DONE
 
 ## T4 — Responsive PeopleLayout & Master–Detail CSS Grid
 

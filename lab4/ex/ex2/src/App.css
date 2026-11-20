@@ -77,6 +77,30 @@ a {
   color: #2563eb;
 }
 
+.main-nav {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.main-nav a {
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.6rem;
+  color: #52627b;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  background: #e8efff;
+  color: #1d4ed8;
+}
+
+.main-nav a:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
 .app-content {
   display: grid;
   flex: 1;
