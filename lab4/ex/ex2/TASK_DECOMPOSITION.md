@@ -76,10 +76,10 @@ Exercise 2 combines Exercises 1.2.1 and 1.2.2 in one React + JavaScript project.
   4. Render `NotFoundState` for an unknown ID.
   5. Render person fields as `<dl>`, `<dt>`, and `<dd>`.
 - **Dependencies:** T2 and T4.
-- **Expected Output:** `src/pages/PersonDetail.jsx`, a small data module such as `src/data/people.js`, and `NotFoundState.jsx` (file placement may follow the final structure).
-- **Test Cases:** Verify valid parameter lookup and semantic detail pairs; verify invalid/missing IDs render the 404 state; check parameter parsing for the selected routes.
-- **Acceptance Criteria:** Uses `useParams()` and `people.find()`; valid IDs show semantic details; invalid IDs show a clear not-found view; tests pass without console warnings.
-- **Status:** TODO
+- **Expected Output:** `src/pages/PersonDetail.jsx` reads `personId` via `useParams()`, finds a record in `people` with `people.find()`, and renders semantic details. `src/components/NotFoundState.jsx` handles invalid IDs.
+- **Test Cases:** `src/PersonDetail.test.jsx` covers a valid ID and `<dl>/<dt>/<dd>`, an unknown ID, and navigation from a master link. All 3 tests pass.
+- **Acceptance Criteria:** Valid IDs display the matching person; unknown IDs render a non-crashing 404 state; selecting a person opens its nested detail route; semantic definition list is used; tests pass.
+- **Status:** DONE
 
 ## T6 — Testing, Integration, Refactoring & Final Verification
 

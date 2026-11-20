@@ -1,5 +1,7 @@
 import { Route, Routes } from 'react-router'
 import PeopleLayout from './layouts/PeopleLayout'
+import { people } from './data/people'
+import PersonDetail from './pages/PersonDetail'
 import './App.css'
 
 export default function App() {
@@ -8,7 +10,7 @@ export default function App() {
       <Route path="/" element={<PeopleLayout />}>
         <Route index element={<HomePage />} />
         <Route path="people" element={<PeoplePage />} />
-        <Route path="people/:personId" element={<PersonRoutePlaceholder />} />
+        <Route path="people/:personId" element={<PersonDetail people={people} />} />
       </Route>
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
@@ -21,10 +23,6 @@ function HomePage() {
 
 function PeoplePage() {
   return <Page title="Choose a person">Select someone from the master list.</Page>
-}
-
-function PersonRoutePlaceholder() {
-  return <Page title="Person detail">Person data will be added in a later task.</Page>
 }
 
 function NotFoundPage() {

@@ -126,6 +126,29 @@ a {
   box-shadow: 0 1rem 3rem rgb(23 36 59 / 5%);
 }
 
+.person-detail h1,
+.not-found-state h1 {
+  margin: 0.35rem 0 1.25rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.person-details {
+  display: grid;
+  grid-template-columns: minmax(5rem, 0.4fr) 1fr;
+  gap: 0.75rem 1rem;
+  margin: 0;
+}
+
+.person-details dt {
+  color: #60708a;
+  font-weight: 650;
+}
+
+.person-details dd {
+  margin: 0;
+  font-weight: 700;
+}
+
 .master-panel h2 {
   margin: 0 0 1rem;
   font-size: 1rem;
