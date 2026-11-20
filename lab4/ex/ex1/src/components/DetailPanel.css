@@ -8,6 +8,10 @@
   min-height: 12rem;
   margin-inline: auto;
   padding: 1rem;
+  border: 1px solid #e1e7f0;
+  border-radius: 1rem;
+  background: white;
+  box-shadow: 0 1rem 3rem rgb(23 36 59 / 6%);
 }
 
 .detail-panel h1,
