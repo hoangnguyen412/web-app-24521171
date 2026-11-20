@@ -1,0 +1,100 @@
+# Work Breakdown Structure — Exercise 1.1
+
+## Requirements and planning notes
+
+The requirements in this WBS come from the exercise brief supplied by the student and the two attached screenshots. The screenshots illustrate `PersonDetail` and a `Skeleton`; they do not define required route names, a complete component contract, an exact skeleton design/size, a testing framework, or a CLS measurement procedure. No starter source files were present in `lab4/ex/ex1/`. T1 selected `/person/1` and a no-props `PersonDetail` as the smallest runnable demo. This route and its sample copy are implementation choices, not official requirements. The browser pathname is used for this single-route demonstration, avoiding an additional router dependency.
+
+Work proceeds in dependency order: T1 defines the project and contracts; T2 and T3 implement lazy route loading and its loading boundary; T4 verifies dimensions and CLS; T5 verifies accessibility; T6 performs final regression and cleanup. T4 and T5 depend on the loading UI from T3.
+
+**Overall status: IN PROGRESS**
+
+## T1 — Project Setup & Component Contract
+
+- **Task ID:** T1
+- **Objective:** Inspect/establish the React + TypeScript project baseline and define explicit contracts and tests before implementation.
+- **Subtasks:**
+  1. Inspect `lab4/ex/ex1/`, repository conventions, and available project tooling.
+  2. Establish only the minimal React + TypeScript setup required to run the exercise, if needed.
+  3. Translate the four stated requirements into route/loading/accessibility contracts.
+  4. Decide and document any minimum demo route/component/data needed because the brief gives no concrete route; label these as implementation choices.
+  5. Identify the available automated test approach and write the initial failing tests before feature implementation.
+- **Expected Output:** Minimal React + TypeScript + Vite app; Vitest with React Testing Library and jsdom; `App` shell and React DOM entry point. Demo contract: `/person/1` renders a `PersonDetail` route component with no props, a “Person Detail” heading, and short explanatory text; other paths show a simple not-found view. Exact route/component are implementation choices. Source files: `src/App.tsx`, `src/main.tsx`; configuration: `package.json`, `vite.config.ts`, `tsconfig*.json`; tests under `src/`.
+- **Dependencies:** None.
+- **Test Cases:** `src/App.test.tsx` asserts the app shell heading. Confirm baseline using `npm.cmd test` and `npm.cmd run build`.
+- **Acceptance Criteria:** Project setup and test tooling are available; demo route and component contract are documented as implementation choices; baseline test and production build pass; no T2/T3 behavior has been implemented.
+- **Status:** DONE
+
+## T2 — Route-Level Code Splitting with `React.lazy()`
+
+- **Task ID:** T2
+- **Objective:** Load route-level components with dynamic imports and `React.lazy()` so they can be split into separate chunks.
+- **Subtasks:**
+  1. Use T1's confirmed route/component contract.
+  2. Add a failing automated test/check for the lazy route behavior or code-splitting contract.
+  3. Apply `React.lazy(() => import(...))` to the confirmed route-level component(s).
+  4. Verify production output contains the expected separate lazy chunk(s), using existing tooling.
+- **Expected Output:** Confirmed route-level components use dynamic imports with `React.lazy()`; exact files and route names TBD after T1.
+- **Dependencies:** T1.
+- **Test Cases:** Check that the route renders the intended component after lazy loading; check that production build output includes a separate chunk for the lazy-loaded component. Use project tooling selected in T1.
+- **Acceptance Criteria:** Every route component selected by the contract is lazy-loaded; the route still renders its intended content; automated test/check and chunk inspection have recorded results.
+- **Status:** TODO
+
+## T3 — Suspense Boundaries & Skeleton Fallback
+
+- **Task ID:** T3
+- **Objective:** Show a skeleton fallback while a lazy-loaded route/component is pending, then render the real content when loading completes.
+- **Subtasks:**
+  1. Define a failing test for the pending and resolved loading states.
+  2. Place `<Suspense>` around the lazy-loaded component(s) at the boundary established by T1.
+  3. Implement the simplest skeleton that corresponds to the confirmed content contract; document any visual/design choice absent from the brief.
+  4. Verify the fallback is replaced by the loaded content.
+- **Expected Output:** Suspense boundary and working skeleton fallback; exact component and style files TBD after T1. No exact appearance or dimensions are prescribed by the brief.
+- **Dependencies:** T1 and T2.
+- **Test Cases:** With the lazy import held pending, assert the skeleton fallback is rendered; resolve the import and assert the real component appears and fallback disappears.
+- **Acceptance Criteria:** Confirmed lazy content is wrapped in Suspense; fallback appears only while pending; loaded content replaces it; tests pass with observed output.
+- **Status:** TODO
+
+## T4 — Zero Layout Shift & Dimension-Matched Skeleton
+
+- **Task ID:** T4
+- **Objective:** Match the fallback's occupied space to the loaded component and measure the CLS = 0 target.
+- **Subtasks:**
+  1. Define the loaded content and viewport scenario to measure from T1's contract and T3's implementation.
+  2. Add a failing check for the reserved fallback geometry where feasible with selected tooling.
+  3. Match skeleton dimensions/layout to the loaded content so the transition does not move surrounding content.
+  4. Measure CLS in a documented browser setup and retain the result/evidence.
+- **Expected Output:** Dimension-matched skeleton styling and recorded CLS measurement; exact dimensions, viewport, and evidence location TBD after the layout and measurement approach are established.
+- **Dependencies:** T1 and T3.
+- **Test Cases:** Compare skeleton and loaded content geometry in the specified viewport; record CLS during the pending-to-resolved transition using the chosen browser measurement procedure.
+- **Acceptance Criteria:** Skeleton reserves corresponding layout space; the test scenario and measurement method are documented; report CLS = 0 only if the measurement actually returns 0. Otherwise record the measured value and remaining shift.
+- **Status:** TODO
+
+## T5 — Accessibility with ARIA Attributes
+
+- **Task ID:** T5
+- **Objective:** Make the loading state available to assistive technologies with `aria-busy="true"` and `aria-live="polite"`.
+- **Subtasks:**
+  1. Define a failing automated assertion for the fallback accessibility attributes.
+  2. Add the required attributes to the loading fallback/region according to the contract.
+  3. Verify attribute values during loading and the state transition after content resolves.
+- **Expected Output:** Accessible loading fallback carrying the required `aria-busy` and `aria-live` attributes; exact component file TBD after T1/T3.
+- **Dependencies:** T1 and T3.
+- **Test Cases:** During pending state, assert `aria-busy="true"` and `aria-live="polite"` on the specified fallback/region; after resolution, verify the loading state is no longer exposed as busy.
+- **Acceptance Criteria:** Required attributes are present on the contracted loading region; loading-to-loaded lifecycle is verified by automated test and, where available, accessibility inspection.
+- **Status:** TODO
+
+## T6 — Final Testing, Refactoring & Verification
+
+- **Task ID:** T6
+- **Objective:** Refactor the completed work, run final regression checks, verify all four requirements, and create atomic commits.
+- **Subtasks:**
+  1. Refactor for readability while preserving the contracts and passing tests.
+  2. Run the exercise automated tests and available type-check, lint, and production build commands.
+  3. Recheck lazy chunks, Suspense fallback/resolution, skeleton geometry/CLS measurement, and ARIA state.
+  4. Record actual command results and performance evidence; do not infer unrun results.
+  5. Commit completed changes in focused atomic commits using Conventional Commit syntax.
+- **Expected Output:** Verified Exercise 1.1 implementation, evidence/results, and task-scoped Git commits. Exact file list and commit breakdown depend on T1 findings.
+- **Dependencies:** T2, T3, T4, and T5.
+- **Test Cases:** Full relevant automated suite; TypeScript check; available lint/build; browser verification of lazy loading and layout shift; accessibility attribute check.
+- **Acceptance Criteria:** Each requirement has a recorded verification result; all relevant tests/checks are run before marking tasks `DONE`; any failure or unmeasured target remains clearly reported; commits are atomic and conventional.
+- **Status:** TODO
