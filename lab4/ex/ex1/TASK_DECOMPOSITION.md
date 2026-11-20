@@ -63,11 +63,11 @@ Work proceeds in dependency order: T1 defines the project and contracts; T2 and 
   2. Add a failing check for the reserved fallback geometry where feasible with selected tooling.
   3. Match skeleton dimensions/layout to the loaded content so the transition does not move surrounding content.
   4. Measure CLS in a documented browser setup and retain the result/evidence.
-- **Expected Output:** Dimension-matched skeleton styling and recorded CLS measurement; exact dimensions, viewport, and evidence location TBD after the layout and measurement approach are established.
+- **Expected Output:** `src/components/DetailPanel.css` is shared by Skeleton and PersonDetail and reserves the same `border-box`, `width: 100%`, `max-width: 42rem`, `min-height: 12rem`, and padding at both breakpoints. These dimensions are implementation choices, not slide requirements. `src/layout.test.tsx` checks matching computed styles while the import is pending and after it resolves.
 - **Dependencies:** T1 and T3.
-- **Test Cases:** Compare skeleton and loaded content geometry in the specified viewport; record CLS during the pending-to-resolved transition using the chosen browser measurement procedure.
-- **Acceptance Criteria:** Skeleton reserves corresponding layout space; the test scenario and measurement method are documented; report CLS = 0 only if the measurement actually returns 0. Otherwise record the measured value and remaining shift.
-- **Status:** TODO
+- **Test Cases:** `npm.cmd test -- src/layout.test.tsx` passes (1 test) and verifies matching shared dimensions. Browser measurement was attempted, but Computer Use reported that the browser access host was unavailable; installed headless Chrome/Edge did not expose a DevTools endpoint in this environment. No CLS measurement was obtained.
+- **Acceptance Criteria:** Shared layout geometry and responsive CSS are implemented and covered by tests. Browser CLS and pixel-level viewport checks remain unverified; CLS = 0 is not claimed.
+- **Status:** IN PROGRESS
 
 ## T5 — Accessibility with ARIA Attributes
 

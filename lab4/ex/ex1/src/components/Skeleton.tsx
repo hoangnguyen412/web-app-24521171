@@ -1,11 +1,10 @@
-import './Skeleton.css'
+import './DetailPanel.css'
 
 export default function Skeleton() {
   return (
-    <main className="skeleton">
-      <p>Loading person detail...</p>
-      <div className="skeleton__block skeleton__block--heading" />
-      <div className="skeleton__block skeleton__block--line" />
+    <main className="detail-panel skeleton">
+      <h1>Loading person detail...</h1>
+      <p className="skeleton__line" />
     </main>
   )
 }
