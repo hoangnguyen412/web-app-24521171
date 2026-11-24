@@ -43,15 +43,16 @@ Exercise 3 continues the Ex2 React + JavaScript project. It includes Exercise 1.
 - **Task ID:** T3
 - **Objective:** Build context-based form state and deterministic validation from values and rules.
 - **Subtasks:**
-  1. Define a minimal form/rule contract and failing tests.
-  2. Add `FormContext` and provider state with `createContext()`/`useContext()`.
-  3. Implement `evaluateErrors(values, rules)` as a synchronous utility; derive `isValid` from errors without effects that synchronize errors.
+  1. Use demo fields `name` and `email`; rules have `required: true` and optional `email: true` flags. These are implementation choices because the brief does not specify fields/rules.
+  2. Define and test the `FormProvider` contract: `initialValues`, `rules`, context `values`, `errors`, `isValid`, and `updateField(name, value)`.
+  3. Add `FormContext` and provider state with `createContext()`/`useContext()`.
+  4. Implement `evaluateErrors(values, rules)` as a synchronous utility; derive `isValid` from errors without effects that synchronize errors.
 - **Dependencies:** T2.
 - **Files Involved:** Planned `src/form/FormContext.jsx`, `src/form/validation.js`, and corresponding tests; finalize paths after creating the form structure.
 - **Expected Output:** Context-driven form state with deterministic errors and validity.
 - **Test Cases:** Valid/invalid values yield expected errors; changing values recalculates errors synchronously; no cascading effect loop.
 - **Acceptance Criteria:** Context exposes agreed state/actions; `evaluateErrors` is pure and tested; `isValid` derives from current errors; no error-syncing `useEffect` chain.
-- **Status:** TODO
+- **Status:** DONE
 
 ## T4 — SimpleForm, InputField & Accessibility
 
@@ -66,7 +67,7 @@ Exercise 3 continues the Ex2 React + JavaScript project. It includes Exercise 1.
 - **Expected Output:** Accessible multi-field form with inline validation feedback.
 - **Test Cases:** Labels target inputs; IDs are unique across repeated fields/forms; invalid state and described error are present; valid input clears invalid state.
 - **Acceptance Criteria:** Inputs use context state; required ARIA attributes and IDs are correct; automated accessibility assertions pass.
-- **Status:** TODO
+- **Status:** IN PROGRESS
 
 ## T5 — ShowData JSON Inspector & Valid Submit
 
