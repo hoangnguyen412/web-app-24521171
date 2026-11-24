@@ -47,4 +47,12 @@ describe('channel messages GET API', () => {
       error: { code: 'CHANNEL_NOT_FOUND', message: 'Unknown channel: unknown.' },
     })
   })
+
+  for (const channelId of ['constructor', 'toString', '__proto__']) {
+    it(`does not treat the object property ${channelId} as a channel`, async () => {
+      const response = await fetch(`${baseUrl}/api/channels/${channelId}/messages`)
+
+      assert.equal(response.status, 404)
+    })
+  }
 })

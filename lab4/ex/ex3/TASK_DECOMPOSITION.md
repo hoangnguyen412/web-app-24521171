@@ -109,11 +109,11 @@ Exercise 3 continues the Ex2 React + JavaScript project. It includes Exercise 1.
   2. Add failing valid/invalid request tests.
   3. Configure `cors()` for the Vite origin `http://localhost:5173` (overridable by `FRONTEND_ORIGIN`) and reject malformed/unexpected payloads with a consistent JSON error response.
 - **Dependencies:** T2 and T6.
-- **Files Involved:** `server/app.js`, `server/routes/channels.js`, `server/middleware/errorHandler.js`, `server/tests/security.test.js`, and server package files.
+- **Files Involved:** `server/package.json`, `server/package-lock.json`, `server/app.js`, `server/routes/channels.js`, `server/middleware/errorHandler.js`, `server/tests/api.test.js`, and `server/tests/security.test.js`.
 - **Expected Output:** CORS-enabled API and a strict, documented POST contract.
-- **Test Cases:** Allowed frontend origin; valid payload accepted; missing, invalid, and unexpected fields rejected.
+- **Test Cases:** Allowed frontend preflight; unrelated origin receives no CORS grant; valid POST; missing/wrong-type/blank/oversized/unexpected/array/null payloads; invalid channel; malformed JSON; inherited object property names rejected as channels.
 - **Acceptance Criteria:** CORS behavior and all validation cases are covered by passing backend tests; no secrets are hardcoded.
-- **Status:** IN PROGRESS
+- **Status:** DONE
 
 ## T8 — useForumMessages Custom Hook & AbortController
 
