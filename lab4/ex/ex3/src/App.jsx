@@ -3,6 +3,7 @@ import PeopleLayout from './layouts/PeopleLayout'
 import { people } from './data/people'
 import PersonDetail from './pages/PersonDetail'
 import FormPage from './form/FormPage'
+import ChannelSwitcher from './forum/ChannelSwitcher'
 import './App.css'
 
 export default function App() {
@@ -13,6 +14,7 @@ export default function App() {
         <Route path="people" element={<PeoplePage />} />
         <Route path="people/:personId" element={<PersonDetail people={people} />} />
         <Route path="form" element={<FormPage />} />
+        <Route path="forum" element={<ChannelSwitcher />} />
       </Route>
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

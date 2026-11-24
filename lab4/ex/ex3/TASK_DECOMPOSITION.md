@@ -136,22 +136,23 @@ Exercise 3 continues the Ex2 React + JavaScript project. It includes Exercise 1.
 - **Task ID:** T9
 - **Objective:** Connect the hook to a small channel selector and render messages semantically.
 - **Subtasks:**
-  1. Write tests for supported channel switching and rendered messages.
+  1. Use `/forum` as the demo route, default to `nasa`, and write tests for the route and three channel choices.
   2. Add only the three specified channel choices.
-  3. Render messages as `<dl>` entries using keyed `React.Fragment` elements with `key={msg.id}`.
+  3. Use `useForumMessages` for API data and render loading, error, and empty states.
+  4. Render messages as `<dl>` entries using keyed `React.Fragment` elements with `key={msg.id}`.
 - **Dependencies:** T8.
-- **Files Involved:** Planned `src/components/ChannelSwitcher.jsx`, message view, and tests.
+- **Files Involved:** `src/forum/ChannelSwitcher.jsx`, `src/forum/ChannelSwitcher.test.jsx`, `src/App.jsx`, `src/layouts/PeopleLayout.jsx`, and `src/App.css`.
 - **Expected Output:** Small interface to switch among `nasa`, `esports-tribunal`, and `notNasa` and view messages.
 - **Test Cases:** Switching requests the chosen channel; loading/error/success states render; message terms/definitions are readable and keyed.
 - **Acceptance Criteria:** Three channel options work; message list uses semantic definition list and stable message IDs; no unrelated controls/features are added.
-- **Status:** IN PROGRESS
+- **Status:** DONE
 
 ## T10 — Slow 3G Network & Cancellation Verification
 
 - **Task ID:** T10
 - **Objective:** Verify cancellation during rapid channel changes under throttled network conditions.
 - **Subtasks:**
-  1. Define a repeatable channel-switch scenario.
+  1. Use the delayed-response hook tests in `src/hooks/useForumMessages.test.jsx` for automated abort/stale-response coverage.
   2. Use Chrome DevTools Slow 3G and inspect in-flight requests during repeated changes.
   3. Record observed cancellation/stale-response behavior and retain permitted evidence.
 - **Dependencies:** T8 and T9.
@@ -159,7 +160,7 @@ Exercise 3 continues the Ex2 React + JavaScript project. It includes Exercise 1.
 - **Expected Output:** Recorded browser observation of the old request aborting and current channel data winning.
 - **Test Cases:** Rapidly switch between channels during pending requests; inspect request cancellation and final UI state.
 - **Acceptance Criteria:** Old requests are visibly canceled in DevTools and stale content does not overwrite the selected channel; report any unavailable browser verification honestly.
-- **Status:** TODO
+- **Status:** IN PROGRESS
 
 ## T11 — Full-Stack Integration, Error Log Verification & Refactoring
 
