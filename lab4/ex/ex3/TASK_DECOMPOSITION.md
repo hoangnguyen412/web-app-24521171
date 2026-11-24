@@ -1,0 +1,191 @@
+# Work Breakdown Structure — Lab 4, Exercise 3
+
+## Scope and implementation choices
+
+Exercise 3 continues the Ex2 React + JavaScript project. It includes Exercise 1.3's legacy form validation refactor, Sprint 2's context-driven form, and Sprint 3's channel message API. The brief specifies `GET /api/channels/:channelId/messages` and channel IDs `nasa`, `esports-tribunal`, and `notNasa`, but leaves the message dataset/response shape and POST endpoint/payload/validation rules open. Sprint 2's exact form fields and validation rules are also unspecified. Choose small demo contracts in the relevant tasks and label them as implementation choices. No Sprint 2 or Sprint 3 feature implementation has started in this setup phase.
+
+**Overall status: IN PROGRESS**
+
+## T1 — Duplicate Ex2 & Verify JavaScript Project
+
+- **Task ID:** T1
+- **Objective:** Create a standalone Ex3 copy of the useful Ex2 React Router/Master–Detail project without touching Ex1 or Ex2.
+- **Subtasks:**
+  1. Inspect Ex2 and repository state.
+  2. Copy source and required configuration, excluding `.git`, `node_modules`, `dist`, coverage, caches, `.env`, and temporary files.
+  3. Rename the npm project to Ex3 while keeping its JavaScript/Vite/React setup and routing.
+  4. Install dependencies from Ex3's own lockfile and verify the copied app.
+- **Dependencies:** None.
+- **Files Involved:** `package.json`, `package-lock.json`, `index.html`, `.gitignore`, `vite.config.js`, `src/`.
+- **Expected Output:** Standalone Vite + React + JavaScript project in Ex3 with React Router and Master–Detail behavior retained; no TypeScript or nested Git repository.
+- **Test Cases:** `npm.cmd ci`; `npm.cmd test`; `npm.cmd run build`; run Vite and check `/`, `/people/ada`, and `/src/main.jsx` responses.
+- **Acceptance Criteria:** Install, copied tests, and build pass; dev server starts and responds on root and a deep link; no TypeScript sources, nested `.git`, or generated folders are copied/tracked; Ex1 and Ex2 remain unchanged.
+- **Status:** DONE
+
+## T2 — Project Rules, Contracts & Testing Setup
+
+- **Task ID:** T2
+- **Objective:** Set project-wide rules and map the supplied Sprint 2/3 requirements to contracts and verification plans.
+- **Subtasks:**
+  1. Create `project-rules.md` for the JS/JSX frontend and Node/Express backend.
+  2. Create this WBS with dependencies, expected files, tests, and acceptance criteria for every task.
+  3. Inspect the copied Vitest/React Testing Library/jsdom setup and scripts; avoid redundant test dependencies.
+  4. Record unprovided form/API details as open demo choices for later tasks.
+- **Dependencies:** T1.
+- **Files Involved:** `project-rules.md`, `TASK_DECOMPOSITION.md`, `package.json`, `vite.config.js`.
+- **Expected Output:** Project rules, task contracts/test plan, and a confirmed frontend test setup. Backend tests can use Node's built-in test runner when backend code is introduced; no backend dependency is added now.
+- **Test Cases:** Inspect available scripts and test configuration; confirm T1 test/build results are captured and every later task has a test case.
+- **Acceptance Criteria:** Rules enforce JavaScript-only and contract-first workflow; all 12 WBS entries include required planning fields; unresolved contracts are marked as choices; no future Sprint feature is coded.
+- **Status:** DONE
+
+## T3 — FormContext & Synchronous Validation Engine
+
+- **Task ID:** T3
+- **Objective:** Build context-based form state and deterministic validation from values and rules.
+- **Subtasks:**
+  1. Define a minimal form/rule contract and failing tests.
+  2. Add `FormContext` and provider state with `createContext()`/`useContext()`.
+  3. Implement `evaluateErrors(values, rules)` as a synchronous utility; derive `isValid` from errors without effects that synchronize errors.
+- **Dependencies:** T2.
+- **Files Involved:** Planned `src/form/FormContext.jsx`, `src/form/validation.js`, and corresponding tests; finalize paths after creating the form structure.
+- **Expected Output:** Context-driven form state with deterministic errors and validity.
+- **Test Cases:** Valid/invalid values yield expected errors; changing values recalculates errors synchronously; no cascading effect loop.
+- **Acceptance Criteria:** Context exposes agreed state/actions; `evaluateErrors` is pure and tested; `isValid` derives from current errors; no error-syncing `useEffect` chain.
+- **Status:** TODO
+
+## T4 — SimpleForm, InputField & Accessibility
+
+- **Task ID:** T4
+- **Objective:** Render controlled fields and validation feedback with accessible IDs and relationships.
+- **Subtasks:**
+  1. Define and test field props/labels/validation display contract.
+  2. Implement `SimpleForm.jsx` and `InputField.jsx` using T3 context.
+  3. Use `useId()` for stable unique IDs and connect error/help text with `aria-describedby`; set `aria-invalid` correctly.
+- **Dependencies:** T3.
+- **Files Involved:** Planned `src/form/SimpleForm.jsx`, `src/form/InputField.jsx`, styles, and component tests.
+- **Expected Output:** Accessible multi-field form with inline validation feedback.
+- **Test Cases:** Labels target inputs; IDs are unique across repeated fields/forms; invalid state and described error are present; valid input clears invalid state.
+- **Acceptance Criteria:** Inputs use context state; required ARIA attributes and IDs are correct; automated accessibility assertions pass.
+- **Status:** TODO
+
+## T5 — ShowData JSON Inspector & Valid Submit
+
+- **Task ID:** T5
+- **Objective:** Display submitted form data as JSON only when the form is valid.
+- **Subtasks:**
+  1. Decide minimal demo fields and submit behavior; document them as implementation choices.
+  2. Add failing tests for invalid and valid submission.
+  3. Implement `ShowData` and connect it to valid submission.
+- **Dependencies:** T3 and T4.
+- **Files Involved:** Planned `src/form/ShowData.jsx`, form components, and tests.
+- **Expected Output:** Valid submit renders a readable JSON representation of current values.
+- **Test Cases:** Invalid submit does not render inspector output; valid submit shows matching JSON.
+- **Acceptance Criteria:** Inspector appears only after valid submission and accurately reflects submitted values.
+- **Status:** TODO
+
+## T6 — Express Server & Channel Messages GET API
+
+- **Task ID:** T6
+- **Objective:** Create a small Express backend and the specified channel messages GET route.
+- **Subtasks:**
+  1. Define minimal sample messages and response shape as implementation choices; write route tests.
+  2. Create a separate backend package/server with the required Express dependency.
+  3. Implement `GET /api/channels/:channelId/messages` for the three specified channel IDs.
+- **Dependencies:** T2.
+- **Files Involved:** Planned `backend/package.json`, `backend/src/server.js`, route/data modules, and Node tests.
+- **Expected Output:** Independently startable Express API with a documented demo response schema.
+- **Test Cases:** Each supported channel returns its messages and expected status/shape; unknown channel behavior is explicitly tested.
+- **Acceptance Criteria:** Required route responds for all three channel IDs; tests pass; sample data/schema is documented as a demo choice.
+- **Status:** TODO
+
+## T7 — CORS Configuration & POST Payload Validation
+
+- **Task ID:** T7
+- **Objective:** Allow the frontend origin and strictly validate an incoming POST payload.
+- **Subtasks:**
+  1. Define POST path, schema, and validation rules as implementation choices before coding.
+  2. Add failing valid/invalid request tests.
+  3. Configure `cors()` and reject malformed/unexpected payloads with a consistent response.
+- **Dependencies:** T2 and T6.
+- **Files Involved:** Planned `backend/src/server.js`, POST route/validator, and backend tests.
+- **Expected Output:** CORS-enabled API and a documented, validated POST contract.
+- **Test Cases:** Allowed frontend origin; valid payload accepted; missing, invalid, and unexpected fields rejected.
+- **Acceptance Criteria:** CORS behavior and all validation cases are covered by passing backend tests; no secrets are hardcoded.
+- **Status:** TODO
+
+## T8 — useForumMessages Custom Hook & AbortController
+
+- **Task ID:** T8
+- **Objective:** Fetch channel messages with cancellation and stale-response protection.
+- **Subtasks:**
+  1. Define hook states/return shape and write failing hook tests.
+  2. Implement `useForumMessages.js` with `useEffect`, `AbortController`, and `channelId` dependency.
+  3. Prevent aborted/stale responses from updating current state.
+- **Dependencies:** T6.
+- **Files Involved:** Planned `src/hooks/useForumMessages.js` and hook tests.
+- **Expected Output:** Hook returns documented loading/data/error state for a channel.
+- **Test Cases:** Successful fetch; request cancellation on channel change/unmount; late response does not replace newer channel data; error state is visible.
+- **Acceptance Criteria:** Old requests are aborted and stale results ignored; hook cleanup is tested; no memory-leak warnings in test output.
+- **Status:** TODO
+
+## T9 — Live Channel Switcher & Semantic Message Rendering
+
+- **Task ID:** T9
+- **Objective:** Connect the hook to a small channel selector and render messages semantically.
+- **Subtasks:**
+  1. Write tests for supported channel switching and rendered messages.
+  2. Add only the three specified channel choices.
+  3. Render messages as `<dl>` entries using keyed `React.Fragment` elements with `key={msg.id}`.
+- **Dependencies:** T8.
+- **Files Involved:** Planned `src/components/ChannelSwitcher.jsx`, message view, and tests.
+- **Expected Output:** Small interface to switch among `nasa`, `esports-tribunal`, and `notNasa` and view messages.
+- **Test Cases:** Switching requests the chosen channel; loading/error/success states render; message terms/definitions are readable and keyed.
+- **Acceptance Criteria:** Three channel options work; message list uses semantic definition list and stable message IDs; no unrelated controls/features are added.
+- **Status:** TODO
+
+## T10 — Slow 3G Network & Cancellation Verification
+
+- **Task ID:** T10
+- **Objective:** Verify cancellation during rapid channel changes under throttled network conditions.
+- **Subtasks:**
+  1. Define a repeatable channel-switch scenario.
+  2. Use Chrome DevTools Slow 3G and inspect in-flight requests during repeated changes.
+  3. Record observed cancellation/stale-response behavior and retain permitted evidence.
+- **Dependencies:** T8 and T9.
+- **Files Involved:** No feature files expected; evidence location to be chosen when the project evidence convention is established.
+- **Expected Output:** Recorded browser observation of the old request aborting and current channel data winning.
+- **Test Cases:** Rapidly switch between channels during pending requests; inspect request cancellation and final UI state.
+- **Acceptance Criteria:** Old requests are visibly canceled in DevTools and stale content does not overwrite the selected channel; report any unavailable browser verification honestly.
+- **Status:** TODO
+
+## T11 — Full-Stack Integration, Error Log Verification & Refactoring
+
+- **Task ID:** T11
+- **Objective:** Integrate frontend, API, cancellation, and validation and review observed error output.
+- **Subtasks:**
+  1. Run frontend and backend together using documented local commands.
+  2. Exercise valid and invalid requests plus channel changes.
+  3. Verify the full-stack error log contains the expected result without exposing secrets.
+  4. Refactor duplicated or confusing code while preserving behavior.
+- **Dependencies:** T3–T10.
+- **Files Involved:** Relevant `src/` and `backend/` implementation/tests; exact changed paths depend on earlier task outcomes.
+- **Expected Output:** Integrated demo and a checked error-log record.
+- **Test Cases:** Frontend suite; backend suite; manual full-stack happy/error paths; cancellation scenario; log review.
+- **Acceptance Criteria:** End-to-end behavior matches the agreed contracts; no secret data appears in logs; refactoring leaves tests passing.
+- **Status:** TODO
+
+## T12 — Final Testing, Documentation & Git Verification
+
+- **Task ID:** T12
+- **Objective:** Complete Exercise 3 verification and prepare a clear handoff.
+- **Subtasks:**
+  1. Run all frontend/backend tests and builds.
+  2. Verify JavaScript-only source, API behavior, accessibility, and browser cancellation evidence.
+  3. Update this WBS with observed results and unresolved checks.
+  4. Review Git history/status and confirm Ex1/Ex2 are unchanged.
+- **Dependencies:** T3–T11.
+- **Files Involved:** Project README/run instructions if needed, this WBS, tests, and only task-related source files.
+- **Expected Output:** Verified implementation, reproducible run instructions, WBS results, and clean scoped Git history.
+- **Test Cases:** Full frontend/backend suites; production build; browser checks; Git diff/status/history review.
+- **Acceptance Criteria:** Every claim is backed by a run/check; generated/secrets/unrelated files are absent from commits; unavailable checks are marked unverified.
+- **Status:** TODO
