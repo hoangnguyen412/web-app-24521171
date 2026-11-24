@@ -15,6 +15,7 @@ export default function PeopleLayout() {
         <nav className="main-nav" aria-label="Main navigation">
           <NavLink to="/" end className={({ isActive }) => isActive ? 'active' : ''}>Home</NavLink>
           <NavLink to="/people" className={({ isActive }) => isActive ? 'active' : ''}>People</NavLink>
+          <NavLink to="/form" className={({ isActive }) => isActive ? 'active' : ''}>Form</NavLink>
         </nav>
       </header>
       <main className="app-content">

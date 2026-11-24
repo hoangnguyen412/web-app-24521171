@@ -2,7 +2,7 @@
 
 ## Scope and implementation choices
 
-Exercise 3 continues the Ex2 React + JavaScript project. It includes Exercise 1.3's legacy form validation refactor, Sprint 2's context-driven form, and Sprint 3's channel message API. The brief specifies `GET /api/channels/:channelId/messages` and channel IDs `nasa`, `esports-tribunal`, and `notNasa`, but leaves the message dataset/response shape and POST endpoint/payload/validation rules open. Sprint 2's exact form fields and validation rules are also unspecified. Choose small demo contracts in the relevant tasks and label them as implementation choices. No Sprint 2 or Sprint 3 feature implementation has started in this setup phase.
+Exercise 3 continues the Ex2 React + JavaScript project. It includes Exercise 1.3's legacy form validation refactor, Sprint 2's context-driven form, and Sprint 3's channel message API. The brief specifies `GET /api/channels/:channelId/messages` and channel IDs `nasa`, `esports-tribunal`, and `notNasa`, but leaves the message dataset/response shape and POST endpoint/payload/validation rules open. Sprint 2's exact form fields and validation rules are also unspecified. Choose small demo contracts in the relevant tasks and label them as implementation choices. T3–T5 now implement the Sprint 2 form; Sprint 3 remains unimplemented.
 
 **Overall status: IN PROGRESS**
 
@@ -48,7 +48,7 @@ Exercise 3 continues the Ex2 React + JavaScript project. It includes Exercise 1.
   3. Add `FormContext` and provider state with `createContext()`/`useContext()`.
   4. Implement `evaluateErrors(values, rules)` as a synchronous utility; derive `isValid` from errors without effects that synchronize errors.
 - **Dependencies:** T2.
-- **Files Involved:** Planned `src/form/FormContext.jsx`, `src/form/validation.js`, and corresponding tests; finalize paths after creating the form structure.
+- **Files Involved:** `src/form/FormContext.jsx`, `src/form/validation.js`, and `src/form/FormContext.test.jsx`.
 - **Expected Output:** Context-driven form state with deterministic errors and validity.
 - **Test Cases:** Valid/invalid values yield expected errors; changing values recalculates errors synchronously; no cascading effect loop.
 - **Acceptance Criteria:** Context exposes agreed state/actions; `evaluateErrors` is pure and tested; `isValid` derives from current errors; no error-syncing `useEffect` chain.
@@ -63,7 +63,7 @@ Exercise 3 continues the Ex2 React + JavaScript project. It includes Exercise 1.
   2. Implement `SimpleForm.jsx` and `InputField.jsx` using T3 context.
   3. Use `useId()` for stable unique IDs and connect error/help text with `aria-describedby`; set `aria-invalid` correctly.
 - **Dependencies:** T3.
-- **Files Involved:** Planned `src/form/SimpleForm.jsx`, `src/form/InputField.jsx`, styles, and component tests.
+- **Files Involved:** `src/form/SimpleForm.jsx`, `src/form/InputField.jsx`, `src/form/SimpleForm.test.jsx`, and `src/App.css`.
 - **Expected Output:** Accessible multi-field form with inline validation feedback.
 - **Test Cases:** Labels target inputs; IDs are unique across repeated fields/forms; invalid state and described error are present; valid input clears invalid state.
 - **Acceptance Criteria:** Inputs use context state; required ARIA attributes and IDs are correct; automated accessibility assertions pass.
@@ -74,15 +74,15 @@ Exercise 3 continues the Ex2 React + JavaScript project. It includes Exercise 1.
 - **Task ID:** T5
 - **Objective:** Display submitted form data as JSON only when the form is valid.
 - **Subtasks:**
-  1. Use `name` and `email` as demo fields with required and email-format rules; these are implementation choices, not requirements from the slide.
-  2. Add failing tests for invalid and valid submission.
+  1. Use `name` and `email` as demo fields with required and email-format rules; use `/form` as the demo route. These are implementation choices, not requirements from the slide.
+  2. Add failing integration tests for invalid and valid submission.
   3. Implement `ShowData` and connect it to valid submission.
 - **Dependencies:** T3 and T4.
-- **Files Involved:** Planned `src/form/ShowData.jsx`, form components, and tests.
+- **Files Involved:** `src/form/ShowData.jsx`, `src/form/FormPage.jsx`, `src/form/FormPage.test.jsx`, `src/App.jsx`, `src/layouts/PeopleLayout.jsx`, and `src/App.css`.
 - **Expected Output:** Valid submit renders a readable JSON representation of current values.
 - **Test Cases:** Invalid submit does not render inspector output; valid submit shows matching JSON.
 - **Acceptance Criteria:** Inspector appears only after valid submission and accurately reflects submitted values.
-- **Status:** IN PROGRESS
+- **Status:** DONE
 
 ## T6 — Express Server & Channel Messages GET API
 

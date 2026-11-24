@@ -295,6 +295,34 @@ a {
   background: #1d4ed8;
 }
 
+.form-page > p:not(.eyebrow) {
+  max-width: 34rem;
+  color: #60708a;
+  line-height: 1.6;
+}
+
+.show-data {
+  max-width: 34rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #e1e7f0;
+}
+
+.show-data h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.show-data pre {
+  overflow-x: auto;
+  margin: 0;
+  padding: 1rem;
+  border-radius: 0.65rem;
+  background: #f3f6fb;
+  color: #17243b;
+  line-height: 1.5;
+}
+
 @media (max-width: 36rem) {
   .people-grid {
     grid-template-columns: 1fr;
