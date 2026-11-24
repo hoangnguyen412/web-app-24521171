@@ -2,7 +2,7 @@
 
 ## Scope and implementation choices
 
-Exercise 3 continues the Ex2 React + JavaScript project. It includes Exercise 1.3's legacy form validation refactor, Sprint 2's context-driven form, and Sprint 3's channel message API. The brief specifies `GET /api/channels/:channelId/messages` and channel IDs `nasa`, `esports-tribunal`, and `notNasa`, but leaves the message dataset/response shape and POST endpoint/payload/validation rules open. Sprint 2's exact form fields and validation rules are also unspecified. Choose small demo contracts in the relevant tasks and label them as implementation choices. T3–T5 now implement the Sprint 2 form; Sprint 3 remains unimplemented.
+Exercise 3 continues the Ex2 React + JavaScript project. It includes Exercise 1.3's legacy form validation refactor, Sprint 2's context-driven form, and Sprint 3's channel message API. The brief specifies `GET /api/channels/:channelId/messages` and channel IDs `nasa`, `esports-tribunal`, and `notNasa`, but leaves the message dataset/response shape and POST endpoint/payload/validation rules open. Sprint 2's exact form fields and validation rules are also unspecified. Choose small demo contracts in the relevant tasks and label them as implementation choices. T3–T5 implement the Sprint 2 form; T6–T7 implement the Sprint 3 backend.
 
 **Overall status: IN PROGRESS**
 
@@ -89,30 +89,31 @@ Exercise 3 continues the Ex2 React + JavaScript project. It includes Exercise 1.
 - **Task ID:** T6
 - **Objective:** Create a small Express backend and the specified channel messages GET route.
 - **Subtasks:**
-  1. Define minimal sample messages and response shape as implementation choices; write route tests.
-  2. Create a separate backend package/server with the required Express dependency.
-  3. Implement `GET /api/channels/:channelId/messages` for the three specified channel IDs.
+  1. Use `GET /api/channels/:channelId/messages` returning a JSON array of `{ id, channelId, author, text }` objects; this response shape and sample data are implementation choices.
+  2. Write tests for all supported channels and unknown IDs before implementation.
+  3. Create a separate backend package/server with the required Express dependency and start/test scripts.
+  4. Implement `GET /api/channels/:channelId/messages` for the three specified channel IDs.
 - **Dependencies:** T2.
-- **Files Involved:** Planned `backend/package.json`, `backend/src/server.js`, route/data modules, and Node tests.
-- **Expected Output:** Independently startable Express API with a documented demo response schema.
+- **Files Involved:** `server/package.json`, `server/package-lock.json`, `server/app.js`, `server/index.js`, `server/data/messages.js`, `server/routes/channels.js`, and `server/tests/api.test.js`.
+- **Expected Output:** Independently startable Express API with stable demo message IDs and the documented direct-array response.
 - **Test Cases:** Each supported channel returns its messages and expected status/shape; unknown channel behavior is explicitly tested.
 - **Acceptance Criteria:** Required route responds for all three channel IDs; tests pass; sample data/schema is documented as a demo choice.
-- **Status:** TODO
+- **Status:** DONE
 
 ## T7 — CORS Configuration & POST Payload Validation
 
 - **Task ID:** T7
 - **Objective:** Allow the frontend origin and strictly validate an incoming POST payload.
 - **Subtasks:**
-  1. Define POST path, schema, and validation rules as implementation choices before coding.
+  1. Use the implementation-choice endpoint `POST /api/channels/:channelId/messages` with exactly `{ author, text }`; trim both strings and limit them to 40 and 500 characters respectively.
   2. Add failing valid/invalid request tests.
-  3. Configure `cors()` and reject malformed/unexpected payloads with a consistent response.
+  3. Configure `cors()` for the Vite origin `http://localhost:5173` (overridable by `FRONTEND_ORIGIN`) and reject malformed/unexpected payloads with a consistent JSON error response.
 - **Dependencies:** T2 and T6.
-- **Files Involved:** Planned `backend/src/server.js`, POST route/validator, and backend tests.
-- **Expected Output:** CORS-enabled API and a documented, validated POST contract.
+- **Files Involved:** `server/app.js`, `server/routes/channels.js`, `server/middleware/errorHandler.js`, `server/tests/security.test.js`, and server package files.
+- **Expected Output:** CORS-enabled API and a strict, documented POST contract.
 - **Test Cases:** Allowed frontend origin; valid payload accepted; missing, invalid, and unexpected fields rejected.
 - **Acceptance Criteria:** CORS behavior and all validation cases are covered by passing backend tests; no secrets are hardcoded.
-- **Status:** TODO
+- **Status:** IN PROGRESS
 
 ## T8 — useForumMessages Custom Hook & AbortController
 
