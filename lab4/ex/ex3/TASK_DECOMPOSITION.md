@@ -67,14 +67,14 @@ Exercise 3 continues the Ex2 React + JavaScript project. It includes Exercise 1.
 - **Expected Output:** Accessible multi-field form with inline validation feedback.
 - **Test Cases:** Labels target inputs; IDs are unique across repeated fields/forms; invalid state and described error are present; valid input clears invalid state.
 - **Acceptance Criteria:** Inputs use context state; required ARIA attributes and IDs are correct; automated accessibility assertions pass.
-- **Status:** IN PROGRESS
+- **Status:** DONE
 
 ## T5 — ShowData JSON Inspector & Valid Submit
 
 - **Task ID:** T5
 - **Objective:** Display submitted form data as JSON only when the form is valid.
 - **Subtasks:**
-  1. Decide minimal demo fields and submit behavior; document them as implementation choices.
+  1. Use `name` and `email` as demo fields with required and email-format rules; these are implementation choices, not requirements from the slide.
   2. Add failing tests for invalid and valid submission.
   3. Implement `ShowData` and connect it to valid submission.
 - **Dependencies:** T3 and T4.
@@ -82,7 +82,7 @@ Exercise 3 continues the Ex2 React + JavaScript project. It includes Exercise 1.
 - **Expected Output:** Valid submit renders a readable JSON representation of current values.
 - **Test Cases:** Invalid submit does not render inspector output; valid submit shows matching JSON.
 - **Acceptance Criteria:** Inspector appears only after valid submission and accurately reflects submitted values.
-- **Status:** TODO
+- **Status:** IN PROGRESS
 
 ## T6 — Express Server & Channel Messages GET API
 
