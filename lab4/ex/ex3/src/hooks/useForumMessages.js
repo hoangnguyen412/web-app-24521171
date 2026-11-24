@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001'
 
-export function useForumMessages(channelId) {
+export function useForumMessages(channelId, apiBaseUrl = API_BASE_URL) {
+  const apiUrl = apiBaseUrl.replace(/\/+$/, '')
   const [requestState, setRequestState] = useState({
     channelId,
+    apiBaseUrl,
     messages: [],
     loading: Boolean(channelId),
     error: null,
@@ -12,17 +14,17 @@ export function useForumMessages(channelId) {
 
   useEffect(() => {
     if (!channelId) {
-      setRequestState({ channelId, messages: [], loading: false, error: null })
+      setRequestState({ channelId, apiBaseUrl, messages: [], loading: false, error: null })
       return undefined
     }
 
     const controller = new AbortController()
-    setRequestState({ channelId, messages: [], loading: true, error: null })
+    setRequestState({ channelId, apiBaseUrl, messages: [], loading: true, error: null })
 
     async function loadMessages() {
       try {
         const response = await fetch(
-          `${API_BASE_URL}/api/channels/${encodeURIComponent(channelId)}/messages`,
+          `${apiUrl}/api/channels/${encodeURIComponent(channelId)}/messages`,
           { signal: controller.signal },
         )
 
@@ -37,7 +39,7 @@ export function useForumMessages(channelId) {
         }
 
         if (!controller.signal.aborted) {
-          setRequestState({ channelId, messages, loading: false, error: null })
+          setRequestState({ channelId, apiBaseUrl, messages, loading: false, error: null })
         }
       } catch (error) {
         if (controller.signal.aborted) {
@@ -45,12 +47,13 @@ export function useForumMessages(channelId) {
         }
 
         if (error instanceof Error && error.name === 'AbortError') {
-          setRequestState({ channelId, messages: [], loading: false, error: null })
+          setRequestState({ channelId, apiBaseUrl, messages: [], loading: false, error: null })
           return
         }
 
         setRequestState({
           channelId,
+          apiBaseUrl,
           messages: [],
           loading: false,
           error: error instanceof Error ? error.message : 'Unable to load messages.',
@@ -60,9 +63,9 @@ export function useForumMessages(channelId) {
 
     loadMessages()
     return () => controller.abort()
-  }, [channelId])
+  }, [channelId, apiBaseUrl, apiUrl])
 
-  if (requestState.channelId !== channelId) {
+  if (requestState.channelId !== channelId || requestState.apiBaseUrl !== apiBaseUrl) {
     return { messages: [], loading: Boolean(channelId), error: null }
   }
 

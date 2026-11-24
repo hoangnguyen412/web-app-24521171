@@ -156,27 +156,28 @@ Exercise 3 continues the Ex2 React + JavaScript project. It includes Exercise 1.
   2. Use Chrome DevTools Slow 3G and inspect in-flight requests during repeated changes.
   3. Record observed cancellation/stale-response behavior and retain permitted evidence.
 - **Dependencies:** T8 and T9.
-- **Files Involved:** No feature files expected; evidence location to be chosen when the project evidence convention is established.
-- **Expected Output:** Recorded browser observation of the old request aborting and current channel data winning.
+- **Files Involved:** `src/hooks/useForumMessages.test.jsx` and `SPRINT3_VERIFICATION.md`.
+- **Expected Output:** Automated delayed-request result plus a browser observation or a clear record that manual throttling could not be verified.
 - **Test Cases:** Rapidly switch between channels during pending requests; inspect request cancellation and final UI state.
-- **Acceptance Criteria:** Old requests are visibly canceled in DevTools and stale content does not overwrite the selected channel; report any unavailable browser verification honestly.
-- **Status:** IN PROGRESS
+- **Acceptance Criteria:** Automated tests confirm abort/stale protection; manual Slow 3G evidence is required to mark this task DONE.
+- **Verification Note:** Automated delayed-request tests pass. Chrome DevTools could not be opened because the computer-use helper failed to connect its native pipe after retry and reset; no manual Slow 3G observation or screenshot is available.
+- **Status:** NOT VERIFIED
 
 ## T11 — Full-Stack Integration, Error Log Verification & Refactoring
 
 - **Task ID:** T11
 - **Objective:** Integrate frontend, API, cancellation, and validation and review observed error output.
 - **Subtasks:**
-  1. Run frontend and backend together using documented local commands.
-  2. Exercise valid and invalid requests plus channel changes.
-  3. Verify the full-stack error log contains the expected result without exposing secrets.
-  4. Refactor duplicated or confusing code while preserving behavior.
+  1. Add an integration test that starts the Express app on an ephemeral local port and calls it through `useForumMessages`; an optional base URL override is an implementation choice for integration testing.
+  2. Exercise all valid channel reads, invalid channel/API error, POST security cases, delayed channel changes, and Sprint 2 validation.
+  3. Record actual HTTP responses and test outcomes in `SPRINT3_VERIFICATION.md`, without fabricating server logs or including secrets.
+  4. Run frontend and backend together using the documented local commands and refactor only if checks find a problem.
 - **Dependencies:** T3–T10.
-- **Files Involved:** Relevant `src/` and `backend/` implementation/tests; exact changed paths depend on earlier task outcomes.
-- **Expected Output:** Integrated demo and a checked error-log record.
+- **Files Involved:** `src/hooks/useForumMessages.js`, `src/hooks/useForumMessages.integration.test.jsx`, `SPRINT3_VERIFICATION.md`, and existing frontend/backend tests.
+- **Expected Output:** Test-proven hook-to-Express integration and a verification record distinguishing automated results from manual browser checks.
 - **Test Cases:** Frontend suite; backend suite; manual full-stack happy/error paths; cancellation scenario; log review.
-- **Acceptance Criteria:** End-to-end behavior matches the agreed contracts; no secret data appears in logs; refactoring leaves tests passing.
-- **Status:** TODO
+- **Acceptance Criteria:** Hook-to-Express HTTP integration and API success/error responses are exercised; Sprint 2 tests remain green; the verification record distinguishes observed results and unavailable browser checks; no secret data is logged.
+- **Status:** DONE
 
 ## T12 — Final Testing, Documentation & Git Verification
 
@@ -192,4 +193,4 @@ Exercise 3 continues the Ex2 React + JavaScript project. It includes Exercise 1.
 - **Expected Output:** Verified implementation, reproducible run instructions, WBS results, and clean scoped Git history.
 - **Test Cases:** Full frontend/backend suites; production build; browser checks; Git diff/status/history review.
 - **Acceptance Criteria:** Every claim is backed by a run/check; generated/secrets/unrelated files are absent from commits; unavailable checks are marked unverified.
-- **Status:** TODO
+- **Status:** IN PROGRESS
