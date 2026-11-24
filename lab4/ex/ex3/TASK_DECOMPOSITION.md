@@ -184,13 +184,14 @@ Exercise 3 continues the Ex2 React + JavaScript project. It includes Exercise 1.
 - **Task ID:** T12
 - **Objective:** Complete Exercise 3 verification and prepare a clear handoff.
 - **Subtasks:**
-  1. Run all frontend/backend tests and builds.
-  2. Verify JavaScript-only source, API behavior, accessibility, and browser cancellation evidence.
-  3. Update this WBS with observed results and unresolved checks.
+  1. Run all frontend/backend tests and the frontend production build; inspect available scripts for lint support.
+  2. Verify JavaScript-only source, API behavior, accessibility, inherited routes, and available browser cancellation evidence.
+  3. Update this WBS and `SPRINT3_VERIFICATION.md` with observed results and unresolved checks.
   4. Review Git history/status and confirm Ex1/Ex2 are unchanged.
 - **Dependencies:** T3–T11.
 - **Files Involved:** Project README/run instructions if needed, this WBS, tests, and only task-related source files.
 - **Expected Output:** Verified implementation, reproducible run instructions, WBS results, and clean scoped Git history.
 - **Test Cases:** Full frontend/backend suites; production build; browser checks; Git diff/status/history review.
 - **Acceptance Criteria:** Every claim is backed by a run/check; generated/secrets/unrelated files are absent from commits; unavailable checks are marked unverified.
-- **Status:** IN PROGRESS
+- **Verification Note:** Frontend tests: 28 passed; backend tests: 21 passed; production build passed. No lint script is configured. `/people`, `/form`, and `/forum` route tests pass. Ex1/Ex2 have no changes. Chrome DevTools Slow 3G, browser rendering, and browser console inspection remain unverified, so the full exercise is not marked DONE.
+- **Status:** NOT VERIFIED

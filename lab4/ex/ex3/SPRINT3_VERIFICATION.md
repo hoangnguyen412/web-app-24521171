@@ -28,6 +28,8 @@ The API was started independently with `npm.cmd run dev` from `server/` and repo
 
 The Express app does not log request bodies or expected client errors. The server terminal showed its startup message; expected 4xx responses were returned as JSON. This document records the observed API/test outcomes rather than fabricating a server error log.
 
+Final live request check on 2026-11-24 returned GET NASA 200, GET unknown channel 404, valid POST 201, and POST with an unexpected property 400. After those requests, the server terminal remained silent beyond its startup message; no stack trace or unhandled rejection was emitted.
+
 ## Not verified
 
 - Manual Chrome DevTools Slow 3G testing, browser console inspection, and screenshots were unavailable. The computer-use helper failed to connect its native pipe during discovery, including after one retry and reset. Automated delayed-fetch tests are not a substitute for that manual browser check.
