@@ -120,15 +120,16 @@ Exercise 3 continues the Ex2 React + JavaScript project. It includes Exercise 1.
 - **Task ID:** T8
 - **Objective:** Fetch channel messages with cancellation and stale-response protection.
 - **Subtasks:**
-  1. Define hook states/return shape and write failing hook tests.
-  2. Implement `useForumMessages.js` with `useEffect`, `AbortController`, and `channelId` dependency.
-  3. Prevent aborted/stale responses from updating current state.
+  1. Define return contract `{ messages, loading, error }`; use `VITE_API_BASE_URL` with `http://localhost:3001` as the development default.
+  2. Write failing hook tests for URL selection, loading/success, channel switch, abort, stale responses, and failures.
+  3. Implement `useForumMessages.js` with `useState`, `useEffect`, `AbortController`, and `channelId` dependency.
+  4. Hide messages from an earlier channel immediately and prevent aborted/stale responses from updating current state.
 - **Dependencies:** T6.
-- **Files Involved:** Planned `src/hooks/useForumMessages.js` and hook tests.
+- **Files Involved:** `src/hooks/useForumMessages.js` and `src/hooks/useForumMessages.test.jsx`.
 - **Expected Output:** Hook returns documented loading/data/error state for a channel.
 - **Test Cases:** Successful fetch; request cancellation on channel change/unmount; late response does not replace newer channel data; error state is visible.
 - **Acceptance Criteria:** Old requests are aborted and stale results ignored; hook cleanup is tested; no memory-leak warnings in test output.
-- **Status:** TODO
+- **Status:** DONE
 
 ## T9 — Live Channel Switcher & Semantic Message Rendering
 
@@ -143,7 +144,7 @@ Exercise 3 continues the Ex2 React + JavaScript project. It includes Exercise 1.
 - **Expected Output:** Small interface to switch among `nasa`, `esports-tribunal`, and `notNasa` and view messages.
 - **Test Cases:** Switching requests the chosen channel; loading/error/success states render; message terms/definitions are readable and keyed.
 - **Acceptance Criteria:** Three channel options work; message list uses semantic definition list and stable message IDs; no unrelated controls/features are added.
-- **Status:** TODO
+- **Status:** IN PROGRESS
 
 ## T10 — Slow 3G Network & Cancellation Verification
 
