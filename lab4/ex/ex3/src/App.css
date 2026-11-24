@@ -1,0 +1,261 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #17243b;
+  background: #f3f6fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.app-header,
+.app-footer {
+  display: flex;
+  width: min(100%, 72rem);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-inline: auto;
+  padding: 1.25rem clamp(1rem, 4vw, 2rem);
+}
+
+.app-header {
+  border-bottom: 1px solid #e1e7f0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.brand-mark {
+  display: grid;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: #2563eb;
+  color: white;
+}
+
+.brand-copy {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.brand-lab,
+.header-caption,
+.eyebrow {
+  color: #60708a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.brand-lab {
+  color: #2563eb;
+}
+
+.main-nav {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.main-nav a {
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.6rem;
+  color: #52627b;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  background: #e8efff;
+  color: #1d4ed8;
+}
+
+.main-nav a:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.app-content {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  padding: clamp(1.5rem, 6vw, 4rem) 1rem;
+}
+
+.people-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) 2fr;
+  gap: 1.25rem;
+  width: min(100%, 72rem);
+  margin-inline: auto;
+}
+
+.master-panel,
+.detail-panel {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid #e1e7f0;
+  border-radius: 1rem;
+  background: white;
+  box-shadow: 0 1rem 3rem rgb(23 36 59 / 5%);
+}
+
+.person-detail h1,
+.not-found-state h1 {
+  margin: 0.35rem 0 1.25rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.person-details {
+  display: grid;
+  grid-template-columns: minmax(5rem, 0.4fr) 1fr;
+  gap: 0.75rem 1rem;
+  margin: 0;
+}
+
+.person-details dt {
+  color: #60708a;
+  font-weight: 650;
+}
+
+.person-details dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.master-panel h2 {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+}
+
+.master-panel ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.person-link {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.8rem;
+  border-radius: 0.7rem;
+  color: #17243b;
+  text-decoration: none;
+}
+
+.person-link:hover,
+.person-link.active {
+  background: #e8efff;
+  color: #1d4ed8;
+}
+
+.person-name {
+  font-weight: 700;
+}
+
+.person-role {
+  color: #60708a;
+  font-size: 0.9rem;
+}
+
+.home-panel {
+  width: min(100%, 42rem);
+  margin: auto;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: 1px solid #e1e7f0;
+  border-radius: 1.25rem;
+  background: white;
+  box-shadow: 0 1rem 3rem rgb(23 36 59 / 7%);
+}
+
+.home-panel .eyebrow {
+  color: #2563eb;
+}
+
+.home-panel h1 {
+  margin: 0.5rem 0;
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  letter-spacing: -0.04em;
+}
+
+.home-panel > p:not(.eyebrow) {
+  max-width: 34rem;
+  color: #60708a;
+  line-height: 1.6;
+}
+
+.primary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 0.8rem 1.1rem;
+  border-radius: 0.7rem;
+  background: #2563eb;
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.primary-link:hover {
+  background: #1d4ed8;
+}
+
+.primary-link:focus-visible,
+.brand:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.app-footer {
+  color: #60708a;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 36rem) {
+  .people-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-header,
+  .app-footer {
+    align-items: flex-start;
+  }
+
+  .header-caption {
+    padding-top: 0.25rem;
+    text-align: right;
+  }
+
+  .app-footer {
+    flex-direction: column;
+  }
+}
