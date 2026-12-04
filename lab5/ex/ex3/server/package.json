@@ -1,0 +1,21 @@
+﻿{
+    "name":  "lab5-exercise-3-server",
+    "private":  true,
+    "type":  "module",
+    "engines":  {
+                    "node":  "\u003e=20"
+                },
+    "scripts":  {
+                    "dev":  "node --watch index.js",
+                    "start":  "node index.js",
+                    "test":  "node --test"
+                },
+    "dependencies":  {
+                         "cors":  "^2.8.6",
+                         "dotenv":  "^16.6.1",
+                         "express":  "^5.1.0",
+                         "firebase-admin":  "^13.4.0",
+                         "mongoose":  "^8.19.1",
+                         "pusher":  "^5.2.0"
+                     }
+}
