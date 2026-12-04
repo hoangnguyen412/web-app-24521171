@@ -1,10 +1,10 @@
-# Project Rules — Lab 5, Exercise 1.1 (Reels Frontend)
+﻿# Project Rules — Lab 5, Exercise 1.1 (Reels Frontend)
 
 ## Phạm vi và nguồn yêu cầu
 
 - Áp dụng trong `lab5/ex/ex1/`; đây là app độc lập. Không sửa `lab4/` hoặc `lab5/ex/ex0/`.
-- Ảnh Exercise 1.1 là contract hiện tại. Ảnh Exercise 1.2 và Sprint 2 được ghi nhận để định hướng tích hợp, không biến backend endorse thành acceptance của frontend 1.1.
-- Dùng JavaScript/JSX, React, Vite, CSS thuần, Vitest và React Testing Library theo cấu hình Ex0; không thêm MUI/ticker.
+- Ảnh Exercise 1.1, Exercise 1.2 và Sprint 2 là contract của project này. Frontend và backend độc lập theo thư mục, kết nối qua API.
+- Frontend dùng JavaScript/JSX, React, Vite, CSS thuần, Vitest và React Testing Library theo cấu hình Ex0; không thêm MUI/ticker. Backend dùng Node.js, Express 5, Mongoose 8 và env cho cấu hình database.
 - Nội dung video/clip trong app là demo. Không tuyên bố đó là footage thật của người chơi.
 
 ## Yêu cầu Exercise 1.1
@@ -51,3 +51,12 @@ lab5/ex/ex1/
 ## Workflow và kiểm chứng
 
 Contract → test hành vi thiếu → implement nhỏ nhất → refactor. Chạy test, lint, build. Browser check phải ghi đúng viewport, autoplay, scroll-snap và console; nếu chưa mở browser thật thì ghi chưa xác minh. Không sửa bài khác.
+
+## Backend and Sprint 2 contract
+
+- Reel persistence uses MongoDB. endorsements is numeric, default 0, minimum 0; do not retain a String likes counter.
+- PATCH /api/v2/reels/:id/endorse must use indByIdAndUpdate(id, { $inc: { endorsements: 1 } }, { new: true, runValidators: true }) so concurrent increments are atomic.
+- Provide a reel listing endpoint for the UI and seed script for local demo data. UI counter must use the response from the API/database.
+- Read MongoDB URI, port and CORS origin from environment; commit only .env.example, never .env.
+- Use async/await and Express 5 error middleware; avoid callback database connection patterns and obsolete connection options.
+- Keep API and frontend install/start commands documented. Do not claim database integration tested unless a MongoDB URI was actually configured and exercised.

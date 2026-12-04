@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react'
+﻿import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import ReelCard from './ReelCard'
 
@@ -33,7 +33,24 @@ describe('ReelCard autoplay lifecycle', () => {
     const reel = { _id: 'test', player: 'TanVuu', title: 'A reel', caption: 'Demo', map: 'Erangel', round: 'Round 2', tint: 'blue', video: '/demo.mp4' }
     render(<ReelCard reel={reel} root={null} />)
     expect(screen.getByRole('article')).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Like A reel' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Endorse A reel' })).toBeTruthy()
     expect(document.querySelector('video').getAttribute('playsinline')).not.toBeNull()
+  })
+
+  it('updates endorsements from the database API response', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ endorsements: 8 }) }))
+    const reel = { _id: '65c2d8d2a7b8494f6e7a1234', player: 'Himass', title: 'Endorse me', caption: 'Demo', map: 'Taego', round: 'Round 1', tint: 'sand', video: '/demo.mp4', endorsements: 7 }
+    render(<ReelCard reel={reel} root={null} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Endorse Endorse me' }))
+    await waitFor(() => expect(screen.getByText('8 ENDORSEMENTS')).toBeTruthy())
+    expect(fetch).toHaveBeenCalledWith(`/api/v2/reels/${reel._id}/endorse`, { method: 'PATCH' })
+  })
+
+  it('announces endorsement API errors', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, json: async () => ({ error: { message: 'Reel not found.' } }) }))
+    const reel = { _id: 'bad', player: 'Himass', title: 'Missing reel', caption: 'Demo', map: 'Taego', round: 'Round 1', tint: 'sand', video: '/demo.mp4' }
+    render(<ReelCard reel={reel} root={null} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Endorse Missing reel' }))
+    expect((await screen.findByRole('alert')).textContent).toContain('Reel not found.')
   })
 })

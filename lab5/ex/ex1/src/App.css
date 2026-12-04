@@ -37,6 +37,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--cyan); outline-
 .reel-progress { position: absolute; right: 0; bottom: 0; left: 0; height: 3px; background: #ffffff45; }
 .reel-progress span { display: block; width: 34%; height: 100%; background: var(--cyan); }
 .feed-hint { position: absolute; right: 0; bottom: 10px; left: 0; z-index: 6; display: flex; justify-content: center; gap: 10px; color: #d9dfdf; font: 8px 'DM Mono', monospace; letter-spacing: .15em; pointer-events: none; animation: hint-fade 2.5s ease-in-out infinite; }
+.api-message { position: absolute; z-index: 3; top: 50%; left: 50%; width: min(90%, 440px); padding: 20px; transform: translate(-50%, -50%); border: 1px solid #ffffff40; background: #080c12dc; color: #f4f6f7; text-align: center; line-height: 1.6; }
+.endorse-error { position: absolute; right: 78px; bottom: 22px; max-width: min(55%, 320px); color: #ffc5c5; font-size: 12px; text-align: right; }
 .feed-hint span { color: var(--cyan); }
 @keyframes hint-fade { 50% { opacity: .35; } }
 @media (max-width: 650px) { .desktop-header { display: none; } .reel-card { width: 100%; } .reel-topline { top: max(22px, env(safe-area-inset-top)); } .reel-copy { width: calc(100% - 65px); padding: 0 0 max(62px, calc(7vh + env(safe-area-inset-bottom))) 22px; } .reel-copy h2 { font-size: clamp(38px, 12vw, 58px); } .reel-copy p { max-width: 320px; } .reel-actions { right: 10px; bottom: max(68px, calc(9vh + env(safe-area-inset-bottom))); gap: 8px; } .reel-actions button { width: 46px; height: 50px; } .reel-tags { font-size: 7px; } }

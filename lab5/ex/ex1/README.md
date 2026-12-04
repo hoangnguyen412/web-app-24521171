@@ -1,15 +1,56 @@
-# Lab 5 Exercise 1.1 — Vertical Reels
+﻿# Lab 5 Exercise 1 — Vertical Reels and Atomic Endorsements
 
-Standalone React/Vite frontend for the short-video evidence reel exercise. The feed uses dynamic viewport height and mandatory vertical scroll snap. Each card observes its video visibility and attempts muted playback when at least 75% visible; offscreen videos pause.
+Independent React/Vite frontend and Express 5/Mongoose 8 backend. The feed loads reel documents from MongoDB. Reel cards use `100dvh`, vertical mandatory scroll snap, `object-fit: cover`, and an `IntersectionObserver` threshold of 0.75 to play/pause muted video. Endorsement buttons call the API and show the counter returned from the database.
 
-## Run
+The included video URLs and seed records are illustrative demo content, not real match footage.
 
-```powershell
-npm.cmd install
-npm.cmd run dev
-```
+## Requirements
 
-Project có lockfile độc lập. Trong lần chuẩn bị hiện tại, npm install bị chặn khi đọc cache Windows (`EPERM`); việc test/lint/build dùng chung `node_modules` có sẵn ở Ex0. Nếu lỗi cache tái diễn, thử cache npm ở thư mục workspace bằng `npm.cmd install --cache .npm-cache`.
+- Node.js 20+
+- MongoDB local or hosted instance and a connection URI
+
+## Setup
+
+1. Install frontend dependencies from this directory:
+
+   ```powershell
+   npm.cmd install
+   ```
+
+2. Install API dependencies:
+
+   ```powershell
+   npm.cmd install --prefix server
+   ```
+
+3. Copy `server/.env.example` to `server/.env` and set `MONGODB_URI`.
+4. Seed demo reels once:
+
+   ```powershell
+   npm.cmd run seed
+   ```
+
+5. Start the API in one terminal:
+
+   ```powershell
+   npm.cmd run dev:server
+   ```
+
+6. Start Vite in a second terminal:
+
+   ```powershell
+   npm.cmd run dev
+   ```
+
+Vite proxies `/api` to `http://localhost:3001`. Change `PORT` and the proxy target together if using a different local API port. `FRONTEND_ORIGIN` controls the API CORS allowlist when calling it directly.
+
+## API
+
+- `GET /api/health` checks that Express is serving requests.
+- `GET /api/v2/reels` returns the reel documents and numeric endorsement counts.
+- `PATCH /api/v2/reels/:id/endorse` atomically increments `endorsements` with `$inc` and returns the updated document counter. Invalid IDs return 400; unknown IDs return 404.
+
+The Mongoose model stores `endorsements` as a Number with default 0 and minimum 0. Connection uses `mongoose.connect(uri)` without obsolete connection flags or callbacks. Errors are forwarded to Express 5 middleware.
 
 ## Checks
 
@@ -17,8 +58,7 @@ Project có lockfile độc lập. Trong lần chuẩn bị hiện tại, npm in
 npm.cmd test
 npm.cmd run lint
 npm.cmd run build
+npm.cmd test --prefix server
 ```
 
-Demo videos use the public MDN flower sample and are illustrative only, not Himass or TanVuu match footage. Playback needs network access. Autoplay is muted and inline. Exercise 1.2 Express/Mongoose endorsement backend is not part of this frontend project yet.
-
-Automated results: 2 tests pass, ESLint passes with no warnings, and Vite production build succeeds. Browser rendering/autoplay and measured 60 FPS remain unverified because the Windows computer-use runtime could not connect.
+Frontend tests cover observer lifecycle and API counter/error behavior. Backend route tests verify the atomic update arguments and HTTP responses using a model stub. They do not require MongoDB; for end-to-end database verification, configure `.env`, seed, and run the app against MongoDB.

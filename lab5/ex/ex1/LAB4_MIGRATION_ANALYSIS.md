@@ -12,6 +12,10 @@ Rà `lab4/ex/ex1`, `ex2`, `ex3` và Lab 5 Ex0.
 
 Exercise 1.1 contract theo ảnh: full-height vertical reel feed với `100dvh`, mandatory scroll snap, video `object-fit: cover`, observer threshold 0.75, `play().catch()` và pause khi offscreen, observer cleanup, CSS marquee và semantic accessible controls.
 
-Ảnh Exercise 1.2 và Sprint 2 là phạm vi sau: Mongoose 8 Reel schema/counter, atomic endorse API, UI PATCH wiring và stress testing. Không đưa vào Ex1.1 frontend.
+Exercise 1.2 và Sprint 2 đã được thêm vào Ex1: Mongoose 8 Reel schema, atomic endorse API, UI PATCH wiring và count response. Stress/concurrency load test chưa chạy theo yêu cầu người dùng; API route test xác nhận `$inc` và options được gửi đúng cho model.
+
+Lab 4 source audit found Express 5 only in `lab4/ex/ex3/server`; no Mongoose package/model/database connector or legacy Mongo callbacks/connection options were present to migrate. The new server therefore starts with `await mongoose.connect(MONGODB_URI)` and does not carry old connection flags forward.
+
+Implemented API files are `server/models/Reel.js`, `server/routes/reels.js`, `server/app.js`, `server/index.js`, `server/middleware/errorHandler.js`, and `server/scripts/seed.js`. `GET /api/v2/reels` supplies the feed; PATCH endorse updates via `$inc` and returns the persisted counter. Frontend accesses these routes through the Vite `/api` proxy.
 
 Demo clips dùng video mẫu công khai để kiểm tra playback; nội dung không phải footage Himass/TanVuu. Mạng và chính sách autoplay của browser có thể ảnh hưởng tải; video muted/playsInline để đáp ứng điều kiện autoplay thông thường.
