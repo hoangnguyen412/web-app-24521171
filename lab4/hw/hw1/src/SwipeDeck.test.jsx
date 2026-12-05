@@ -3,6 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import SwipeDeck from './SwipeDeck.jsx'
 import { request } from './api.js'
+import * as mode from './mode.js'
 
 vi.mock('./api.js', () => ({ getSessionId: () => 'f00b0000-0000-4000-8000-000000000000', request: vi.fn() }))
 const profiles = ['Mai', 'Minh', 'Linh'].map((name, index) => ({ _id: `${index}`, name, age: 24, bio: 'Demo', interests: ['Sách'], emoji: '🌻' }))
@@ -22,7 +23,7 @@ beforeEach(() => {
     return [...history]
   })
 })
-afterEach(cleanup)
+afterEach(() => { cleanup(); vi.restoreAllMocks() })
 
 it('keyboard swipes, ignores repeat, undoes in LIFO order, survives history reload', async () => {
   const view = render(<SwipeDeck />)
@@ -105,4 +106,17 @@ it('shows the seed instruction for an empty database and allows reload', async (
   await screen.findByText('Chưa có hồ sơ')
   expect(screen.getByRole('button', { name: 'Tải lại dữ liệu' })).toBeTruthy()
   expect(screen.getByRole('button', { name: 'Hoàn tác' }).disabled).toBe(true)
+})
+
+it('labels demo storage explicitly and lets the presenter restart a demo', async () => {
+  vi.spyOn(mode, 'getAppMode').mockReturnValue('demo')
+  render(<SwipeDeck />)
+  await screen.findByRole('article', { name: 'Hồ sơ Mai' })
+  expect(screen.getByText('DEMO · Dữ liệu mẫu')).toBeTruthy()
+  expect(screen.getByText(/Lịch sử demo lưu trong trình duyệt này/)).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'Thích' }))
+  await screen.findByRole('article', { name: 'Hồ sơ Minh' })
+  fireEvent.click(screen.getByRole('button', { name: 'Chơi lại demo' }))
+  await screen.findByRole('article', { name: 'Hồ sơ Mai' })
+  expect(request).toHaveBeenCalledWith(expect.stringContaining('/demo-history?'), expect.objectContaining({ method: 'DELETE' }))
 })
