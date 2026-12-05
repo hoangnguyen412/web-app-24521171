@@ -11,7 +11,7 @@
 
 Ngày kiểm tra: 2026-12-05 (Asia/Saigon).
 
-Lần chạy cuối: `npm.cmd test` — **3 test files passed, 12 tests passed**; `npm.cmd run build` — **PASS**. Tổng cộng 3 logic tests, 5 frontend tests và 4 API/MongoDB tests. Không có commit/push.
+Lượt triển khai đầu: `npm.cmd test` — **3 test files passed, 12 tests passed**; `npm.cmd run build` — **PASS**. Tổng cộng 3 logic tests, 5 frontend tests và 4 API/MongoDB tests. Đây là bằng chứng lịch sử trước khi thêm chế độ demo; không dùng nó để tuyên bố đã build lại bản cuối.
 
 | Hạng mục | Bằng chứng / kết quả |
 | --- | --- |
@@ -51,3 +51,42 @@ Lần chạy cuối: `npm.cmd test` — **3 test files passed, 12 tests passed**
 - Cleanup abort và mounted guard tránh state update khi unmount; không dùng credentials ở client.
 
 Các mục trên là thiết kế và test phòng ngừa, không phải tuyên bố đã phát hiện/sửa bug runtime. Không có bug nghiệp vụ AI nào được quan sát trong các test hiện tại; không tạo bug giả để đủ số lượng.
+
+## Lượt hoàn thiện HW1 — demo và responsive
+
+### Phạm vi đã đối chiếu và thay đổi
+
+- Đọc lại source và hình HOMEWORK 1, slide 31, slide 32. Giữ đủ arrow keys/Backspace, pointer, LIFO, derived score và backend Mongoose major 8. Không thêm gallery/tribunal.
+- Theo ủy quyền mới của người dùng: thêm local demo có nhãn rõ, lưu history riêng trong browser; không cần URI/backend. Hồ sơ chuyển sang `shared/profiles.js`; seed server re-export cùng dữ liệu.
+- Chọn mode qua lệnh `npm run demo` / `npm run dev` hoặc query; có chuyển mode trên UI. MongoDB mode giữ nguyên API thật và env guard, không silent fallback. Chơi lại demo không xóa MongoDB.
+- Sửa CSS: font hệ thống thay tải Google Fonts, cỡ chữ đọc được hơn, nút chính ≥48px, explicit grid areas cho stats, breakpoint 1100/720/359px, hướng dẫn touch và reduced-motion; clamp transform khi kéo thẻ, giữ ngưỡng gesture theo pointer thật.
+- Các thông báo loading, lỗi/empty và nơi lưu history phân biệt theo mode; link logo giữ chế độ đã chọn.
+
+### Vấn đề phát hiện qua rà source (không phải runtime đã tái hiện)
+
+- `getSessionId()` trước đây truy cập localStorage trực tiếp ngay trong khởi tạo React: nếu browser chặn storage, component có thể throw trước khi hiện error UI. Đã thêm UUID tạm cho database mode và thông báo rõ lỗi lưu demo. Test mới mô phỏng SecurityError để kiểm tra cách xử lý sau sửa; không tuyên bố từng quan sát lỗi trên browser thật.
+- Giao diện trước dùng chữ 8–10px ở nhiều chỗ và Google Fonts ngoài mạng: không thuận tiện để demo trên màn hình nhỏ/offline. Đã tăng chữ, dùng font hệ thống; kết quả thị giác vẫn chưa xác minh do browser unavailable.
+
+### Kiểm tra chỉ phần thay đổi
+
+Theo yêu cầu không lặp toàn bộ test/build đã pass, chỉ chạy:
+
+```text
+npm.cmd test -- src/demo.test.js src/SwipeDeck.test.jsx -t "opens sample|keeps demo|reports corrupted|explicit database|labels demo"
+Test Files: 2 passed (2)
+Tests: 5 passed | 5 skipped (10)
+```
+
+5 skipped là các test UI cũ bị bộ lọc tên loại ra. Không có test fail. Bốn adapter tests mới xác minh: mở dữ liệu không HTTP, persisted history qua instance mới/LIFO, isolation/reset/idempotency, lỗi history/storage/abort và database mode thật không fallback. Một UI test mới xác minh nhãn demo, nơi lưu và nút restart. jsdom không xác nhận layout/touch thật.
+
+Smoke check: `npm.cmd run demo -- --port 5174 --strictPort` khởi động Vite demo thành công, không backend hoặc .env. GET `/`, `/src/SwipeDeck.jsx`, `/src/api.js`, `/src/demo.js`, `/src/styles.css`, `/shared/profiles.js` đều 200; CSS parse thành công với PostCSS. Không chạy lại production build; `dist` cũ không đại diện chế độ demo mới. Không khởi động lại API/MongoDB vì các route/model không đổi, chỉ chuyển nguồn hồ sơ dùng chung.
+
+### Giới hạn còn lại
+
+- Thử browser inventory lại trong lượt này vẫn trả apps/browsers rỗng cùng native pipe và browser access host unavailable. Desktop/mobile screenshot, kiểm tra tràn/chồng thực tế, console và pointer/touch thiết bị thật: **NOT VERIFIED**.
+- Atlas/URI MongoDB người dùng: **NOT VERIFIED**. Integration DB tạm đã pass ở lượt đầu, không có cấu hình DB thật được tự tạo hoặc giả lập là DB của người dùng.
+- Local demo là hỗ trợ trình bày được người dùng yêu cầu; không phải bằng chứng nghiệm thu persistence MongoDB và không thay backend.
+
+### Git
+
+Người dùng đã ủy quyền commit trực tiếp. `bc7a5ad` lưu baseline T01–T08; `fc4ddb9` lưu demo/responsive T09–T10. Tài liệu cuối nằm trong commit `docs(hw1): finalize demo instructions and verification audit (T11-T12)`. Chỉ thay đổi/stage `lab4/hw/hw1`, không push, không bịa commit hash cho tài liệu đang viết.

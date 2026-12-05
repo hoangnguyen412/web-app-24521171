@@ -13,7 +13,7 @@ Chỉ làm `lab4/hw/hw1`. Đã đọc cả 6 hình người dùng gửi:
 | HOMEWORK 2 — Esports Tribunal | HW2, ngoài phạm vi; footer đánh số không nhất quán |
 | Slide 33 — FairPlayAppealPortal / useAppealSlaTimer | Tribunal, ngoài phạm vi |
 
-Source hiện tại: `lab4/hw` trống; đã tham khảo cấu trúc React/Vite và Express trong `lab4/ex/ex3`, cùng tài liệu `lab3/hw/hw3`. Không sao chép yêu cầu của các bài này vào HW1.
+Source lúc bắt đầu: `lab4/hw` trống; đã tham khảo cấu trúc React/Vite và Express trong `lab4/ex/ex3`, cùng tài liệu `lab3/hw/hw3`. Source HW1 hiện nằm độc lập trong thư mục này. Không sao chép yêu cầu của các bài khác vào HW1.
 
 ## Contract bắt buộc từ hình
 
@@ -37,9 +37,21 @@ Source hiện tại: `lab4/hw` trống; đã tham khảo cấu trúc React/Vite 
 - Pointer capture, pointercancel, bỏ qua phím khi focus trên input/button; cleanup listener/request khi unmount.
 - Vite proxy `/api` về backend; URI chỉ nằm trong `.env` đã gitignore.
 
+## Bổ sung được người dùng cho phép ngày 2026-12-05
+
+- Có hai chế độ rõ ràng: **DEMO · Dữ liệu mẫu** và **MONGODB · API thật**, chọn bằng thanh chế độ trên giao diện.
+- `npm.cmd run demo` mặc định demo; `npm.cmd run dev` mặc định database. Query `?mode=demo` hoặc `?mode=database` ghi đè mặc định và có thể chuyển ngay bằng link trên trang.
+- Demo dùng hồ sơ hư cấu trong `shared/profiles.js`, chung nguồn với seed. Không cần backend, không gọi HTTP API, không ghi MongoDB.
+- Demo vẫn có queue, keyboard/pointer, LIFO undo và công thức điểm của slide. History lưu trong localStorage với key `lab4-hw1-demo-history:<sessionId>`, tách biệt dữ liệu database.
+- Chơi lại demo chỉ xóa history demo của phiên hiện tại; không xóa session id hoặc dữ liệu MongoDB. Chuyển chế độ không sao chép lịch sử giữa hai nơi.
+- Database mode giữ nguyên backend, env guard, models, API và seed; lỗi API phải hiện lỗi/retry và link mở demo, không tự fallback rồi thông báo đã lưu MongoDB.
+- Storage demo hỏng hoặc bị chặn phải báo rõ. Nếu không thể lưu session id, database mode vẫn dùng UUID tạm trong trang; reload có thể tạo phiên mới.
+- Giao diện dùng font hệ thống, không tải Google Fonts để demo không phụ thuộc mạng ngoài. Chữ nội dung 13–15px, nút chính ít nhất 48px; breakpoint 1100px (tablet), 720px (mobile), 359px (màn hẹp), có reduced-motion và hướng dẫn touch.
+- Thống kê dùng grid areas rõ ràng; thẻ kéo giới hạn độ dịch chuyển hiển thị, vẫn xét gesture từ khoảng cách pointer thật. Không thêm yêu cầu gallery/tribunal/routing của bài khác.
+
 ## Quy trình và kiểm chứng
 
-Contract → test fail → implement → kiểm tra/refactor. Tạo ba tài liệu trước source. Chỉ sửa HW1, không commit/push khi chưa được yêu cầu. Test queue/LIFO/score, keyboard/pointer, API validation/persistence/undo; build production. Phân biệt test với mock và MongoDB thật. AI_AUDIT chỉ ghi lỗi thực sự quan sát được; không bịa bug, DevTools hoặc kết quả test. Tiêu chí browser/MongoDB chưa chạy phải ghi NOT VERIFIED.
+Contract → test fail → implement → kiểm tra/refactor. Tạo ba tài liệu trước source. Chỉ sửa HW1. Người dùng đã cho phép commit trong lượt hoàn thiện này: tách baseline T01–T08, demo/responsive T09–T10 và tài liệu T11–T12; không push. Kết quả 12 tests và production build đã pass ở lượt trước được giữ như bằng chứng lịch sử; theo yêu cầu người dùng không lặp lại toàn bộ, chỉ chạy 5 kiểm tra liên quan tính năng mới và dev-server/CSS smoke check. Phân biệt test với mock và MongoDB thật. AI_AUDIT chỉ ghi lỗi thực sự quan sát được; không bịa bug, DevTools hoặc kết quả test. Browser không kết nối được thì ghi NOT VERIFIED và hoàn tất các phần còn lại.
 
 ## Tài liệu kỹ thuật đã đối chiếu
 
