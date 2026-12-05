@@ -1,0 +1,11 @@
+html { background: #101923; }
+body { margin: 0; min-width: 280px; }
+.hw4-shell { box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; padding: 15px max(5%, calc((100% - 1400px) / 2)); color: #d9eae4; background: #15252a; border-bottom: 1px solid #3a514f; font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.5; }
+.hw4-shell strong { font-size: 12px; letter-spacing: 1.2px; }
+.hw4-shell p { margin: 4px 0 0; font-size: 11px; color: #b4ccc2; }
+.hw4-shell nav { display: flex; flex-wrap: wrap; gap: 7px; }
+.hw4-shell a { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 44px; padding: 9px 13px; border: 1px solid #526b60; border-radius: 7px; color: #d9eae4; text-decoration: none; font-size: 12px; }
+.hw4-shell a[aria-current='page'] { background: #b7e4d0; color: #1c362d; border-color: #b7e4d0; font-weight: 600; }
+.hw4-shell a:focus-visible { outline: 3px solid #e1bd83; outline-offset: 4px; }
+.hw4-swipe, .hw4-appeals { min-height: calc(100dvh - 100px); box-sizing: border-box; }
+@media (max-width: 600px) { .hw4-shell { padding-inline: 5%; gap: 10px; } .hw4-shell nav { width: 100%; } .hw4-shell a { flex: 1; justify-content: center; } }
