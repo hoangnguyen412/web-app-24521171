@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { ReelVideo } from '../src/components/ReelVideo.jsx';
 
@@ -12,7 +12,7 @@ beforeEach(() => {
   play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
   pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
 });
-afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 const props = { src: '/media/demo-60fps.mp4', title: 'Demo clip' };
 it('plays only at the visibility threshold, pauses offscreen, disconnects on unmount', async () => {
   const { unmount } = render(<ReelVideo {...props} />);
