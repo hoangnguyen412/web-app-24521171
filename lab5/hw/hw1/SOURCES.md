@@ -11,3 +11,5 @@ Reviewed 2026-12-06.
 | Zone baselines | `src/lib/telemetry.js` | Demo Asia baseline 12°, Demo Europe baseline 13.5°. Subtraction shows a signed delta; no statistical or causal claim. |
 
 To substitute real media: obtain permitted handcam files, independently inspect original frame rate and measurement method, retain provenance, then return the documented API shape. Never relabel these fixtures as verified evidence.
+
+Committed MP4 SHA-256: `c8beb355046194458998d52f878e39e3efa3afece722498d570eff82a947c01a`. Generated with FFmpeg 9.0.1; different encoder versions may yield different hashes even with the same frame rate and visual signal.
