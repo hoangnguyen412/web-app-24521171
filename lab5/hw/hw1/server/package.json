@@ -1,0 +1,7 @@
+{
+  "name": "hw1-backend-contract-target",
+  "private": true,
+  "type": "module",
+  "description": "Dependency target only. Backend implementation is outside this frontend delivery.",
+  "dependencies": { "express": "^5.0.0", "mongoose": "^8.0.0" }
+}
