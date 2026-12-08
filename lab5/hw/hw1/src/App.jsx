@@ -5,7 +5,7 @@ import { useReels } from "./hooks/useReels.js";
 import { filterReels, PLAYERS, STAGES } from "./lib/reels.js";
 import { ZONES } from "./lib/telemetry.js";
 
-const dataMode = import.meta.env.VITE_DATA_MODE || "demo";
+const dataMode = import.meta.env.VITE_DATA_MODE || "api";
 const dataUrl =
   dataMode === "demo"
     ? "/fixtures/reels.json"
@@ -155,6 +155,7 @@ export default function App() {
               index={index}
               total={filteredReels.length}
               zone={zone}
+              canSign={dataMode === 'api'}
             />
           ))}
       </main>

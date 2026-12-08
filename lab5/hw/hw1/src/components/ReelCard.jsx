@@ -2,7 +2,7 @@ import { useState } from "react";
 import { RecoilTelemetryHud } from "./RecoilTelemetryHud.jsx";
 import { ReelVideo } from "./ReelVideo.jsx";
 
-export function ReelCard({ reel, index, total, zone }) {
+export function ReelCard({ reel, index, total, zone, canSign = true }) {
   const [signature, setSignature] = useState({ status: 'idle', message: '' });
   const [endorsements, setEndorsements] = useState(reel.endorsements ?? 0);
   async function endorse() {
@@ -60,8 +60,8 @@ export function ReelCard({ reel, index, total, zone }) {
           telemetry={{ ...reel.telemetry, isDemo }}
           zone={zone}
         />
-        <div className="endorse-row"><span>{endorsements} signatures</span><button type="button" disabled={signature.status === 'pending' || signature.status === 'done'} onClick={endorse}>Sign this reel</button></div>
-        {signature.message && <p role="status" className="signature-status">{signature.message}</p>}
+        {canSign && <><div className="endorse-row"><span>{endorsements} signatures</span><button type="button" disabled={signature.status === 'pending' || signature.status === 'done'} onClick={endorse}>Sign this reel</button></div>
+        {signature.message && <p role="status" className="signature-status">{signature.message}</p>}</>}
         <details className="provenance">
           <summary>Clip provenance & limitations</summary>
           <p>
