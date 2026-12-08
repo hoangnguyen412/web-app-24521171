@@ -1,7 +1,23 @@
+import { useState } from "react";
 import { RecoilTelemetryHud } from "./RecoilTelemetryHud.jsx";
 import { ReelVideo } from "./ReelVideo.jsx";
 
 export function ReelCard({ reel, index, total, zone }) {
+  const [signature, setSignature] = useState({ status: 'idle', message: '' });
+  const [endorsements, setEndorsements] = useState(reel.endorsements ?? 0);
+  async function endorse() {
+    setSignature({ status: 'pending', message: 'Submitting signature...' });
+    try {
+      const response = await fetch(`/api/v2/reels/${encodeURIComponent(reel._id)}/signatures`, {
+        method: 'POST', headers: { Authorization: `Bearer ${import.meta.env.VITE_DEMO_AUTH_TOKEN || ''}` },
+      });
+      if (response.status === 409) { setSignature({ status: 'duplicate', message: 'Already signed from this demo identity.' }); return; }
+      if (!response.ok) throw new Error(`Signature failed (HTTP ${response.status})`);
+      const result = await response.json();
+      setEndorsements(result.endorsements);
+      setSignature({ status: 'done', message: 'Signature saved in MongoDB.' });
+    } catch (error) { setSignature({ status: 'error', message: error.message }); }
+  }
   const isDemo = reel.provenance.kind === "demo";
   return (
     <article className="reel" aria-label={`${reel.player}: ${reel.title}`}>
@@ -44,6 +60,8 @@ export function ReelCard({ reel, index, total, zone }) {
           telemetry={{ ...reel.telemetry, isDemo }}
           zone={zone}
         />
+        <div className="endorse-row"><span>{endorsements} signatures</span><button type="button" disabled={signature.status === 'pending' || signature.status === 'done'} onClick={endorse}>Sign this reel</button></div>
+        {signature.message && <p role="status" className="signature-status">{signature.message}</p>}
         <details className="provenance">
           <summary>Clip provenance & limitations</summary>
           <p>
