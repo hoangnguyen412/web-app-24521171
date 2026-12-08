@@ -2,7 +2,7 @@
 
 ## Authority and scope
 - Requirements: supplied Homework 1 image and Code Contract Slide 30; HW2/3 and Slides 31/32 are excluded. Work only in `lab5/hw/hw1`.
-- Deliver all frontend now, ready for backend integration. React JSX; backend target Express 5 and Mongoose 8. Do not claim backend completion from frontend mocks.
+- Deliver React JSX frontend and Express 5/Mongoose 8 backend. Demo persistence must use MongoDB; static fixtures only seed explicitly labeled synthetic records.
 - Workflow: Contract → Fail Test → Implement → Refactor. Record actual checks and failures; commit scoped atomic changes for setup, documentation, feed, playback, HUD, filtering, accessibility.
 
 ## Frontend acceptance contract
@@ -17,9 +17,11 @@
 - Semantic buttons, meaningful accessible names, `aria-pressed` filter/toggle states, visible focus, keyboard navigation, readable contrast, reduced motion, responsive layouts and touch controls. Target WCAG 2.2 AA; automated checks alone do not establish complete conformance.
 - Case context, video and telemetry have provenance. No fabricated handcam, official logs, credentials, signatures, test outcomes or causal claims. Synthetic fixtures must visibly say DEMO.
 
-## Backend contract retained for subsequent backend work
+## Backend contract
 - AppealSignature collection: compound unique index `{ reelId: 1, voterHash: 1 }`; server computes SHA-256 fingerprint from trusted request IP and authenticated user UID, never from client-supplied identity.
 - Assignment: idempotent `PATCH /api/v2/reels/:id/endorse` using atomic `$inc`; Slide 30: `POST /api/v2/reels/:id/signatures`. Support both routes through one service if backend is implemented.
 - Insert `{ reelId, voterHash }` first; successful insert increments EvidenceReel endorsements with `findByIdAndUpdate(id, { $inc: { endorsements: 1 } })`. E11000/code 11000 → HTTP 409, zero increment.
-- Exact-once across concurrency AND partial failures requires a MongoDB transaction containing both operations, plus unique index, on a replica set. No client-side counter used as proof.
+- Exact-once across concurrency AND partial failures requires a MongoDB transaction containing both operations, plus unique index, on a replica set. No client-side counter used as proof. Startup must ensure indexes before serving traffic.
+- `GET /api/v2/reels` serves persisted records; `GET /api/v2/reels/:id/telemetry` serves stored telemetry. Writes require trusted server-side identity. The local demo bearer token maps to server-configured `DEMO_USER_UID`; it is not public authentication.
+- URI and local token come from environment variables; never commit their actual values. Keep `trust proxy` disabled unless a known proxy topology is configured, since fingerprint depends on `req.ip`.
 - Grounded case context includes the September 23, 2026 ban timeline and telemetry provenance. Working repo/demo and Slide 30 traceability are deliverables. Verified handcam evidence remains unavailable; explicitly labeled synthetic media is permitted by user's prompt.

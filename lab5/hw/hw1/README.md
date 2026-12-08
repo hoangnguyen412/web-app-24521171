@@ -1,75 +1,53 @@
-# Frame — Lab 5 Homework 1
+# Lab 5 HW1 — Telemetry reels
 
-Frontend React JSX cho telemetry reels, đối chiếu đề HW1 và Code Contract Slide 30. Chỉ làm trong thư mục này. Backend Express 5/Mongoose 8 mới được giữ ở mức dependency target và contract; chưa có server hoặc MongoDB chạy thật.
+React JSX frontend, Express 5 API and Mongoose 8 database. See `PROJECT_RULES.md` for the HW1/Slide 30 contract, `TASK_DECOMPOSITION.md` for WBS, `AI_AUDIT.md` for decisions and verification, and `SOURCES.md` for data provenance.
 
-## Chạy demo
+## Local fullstack demo
 
-Node.js 24 được dùng khi kiểm tra. Chạy trong `lab5/hw/hw1`:
+Use Node.js 24 and a MongoDB **replica set**. Transactions require a replica set, including for a single local node. Example with an installed `mongod` executable:
+
+```powershell
+mongod --replSet rs0 --port 27017 --dbpath C:\path\to\your\mongo-data
+mongosh --eval 'rs.initiate()'
+```
+
+The database directory must exist. Use your own MongoDB installation or a managed replica set if these commands are unavailable. The test suite uses its own downloaded ephemeral MongoDB binary; it does not start a permanent database for the app.
+
+In `lab5/hw/hw1`:
 
 ```powershell
 npm.cmd ci
+npm.cmd --prefix server ci
+Copy-Item server/.env.example server/.env
+Copy-Item .env.example .env
+```
+
+Set `MONGODB_URI` in `server/.env` to your replica set URI. Replace `DEMO_AUTH_TOKEN` with a long random local value; set `DEMO_USER_UID` to a fixed local demo identity. Set the **same** token in `.env` as `VITE_DEMO_AUTH_TOKEN`, and keep `VITE_DATA_MODE=api`. The Vite token is visible to browser users: this demo guard is only for localhost. Public deployment requires verified per-user authentication and removal of the shared browser token.
+
+```powershell
+npm.cmd --prefix server run seed
+npm.cmd --prefix server run dev
+```
+
+In a second terminal:
+
+```powershell
 npm.cmd run dev
 ```
 
-Mở URL Vite in ra, mặc định `http://127.0.0.1:5173`. Demo không cần credentials, MongoDB hoặc mạng bên ngoài. Video MP4 local và ba clips dùng chung nguồn tổng hợp; telemetry và player/stage associations đều là fixture, luôn có nhãn DEMO. Link báo bên ngoài chỉ cung cấp bối cảnh vụ việc.
+Open `http://127.0.0.1:5173`. Vite proxies `/api` to Express on port 3001; local MP4 is served by Vite. The seed command only inserts absent reels and preserves signatures and counters on repeated runs. Clips remain visibly labeled **DEMO**: their player/stage mappings and telemetry are synthetic. Signing writes to MongoDB, and refreshing reads the persisted counter. A repeat signature from the same server UID and IP returns HTTP 409. To exercise the other contract route, use `PATCH /api/v2/reels/:id/endorse` with the same bearer token; the UI uses `POST /api/v2/reels/:id/signatures`.
 
-Chọn Himass/TanVuu và Group stage/Finals để lọc kết hợp; chọn comparison zone để thấy regional variance thay đổi. Cuộn dọc để chuyển clip. Video ngoài vùng nhìn tự pause; có nút play/pause và mute. Nguồn tổng hợp không có audio. Reduced motion tắt tự autoplay ban đầu và marquee; vẫn phát video thủ công được.
+The API provides `GET /api/v2/reels` as an array, `GET /api/v2/reels/:id/telemetry`, both signature routes, and errors as JSON. `_id` is a stable string. No client request body UID controls identity. Keep the API behind trusted local access; `req.ip` uses the direct socket address because proxy trust is disabled.
 
-## Kiểm tra
+For a standalone fixture view, explicitly set `VITE_DATA_MODE=demo`. This uses local JSON and has no persisted signatures; use `api` for the fullstack demo. API failures surface as errors rather than switching to fixtures.
+
+## Tests and build
 
 ```powershell
 npm.cmd test
-npx.cmd playwright install chromium
+npm.cmd --prefix server test
 npm.cmd run test:browser
 npm.cmd run build
-npm.cmd run preview
 ```
 
-- Vitest: 23 tests qua, bao gồm ngưỡng badge, variance, lọc kết hợp, schema, AbortController, stale response, retry, autoplay rejection, visibility/manual pause, promise race và fallback không có IntersectionObserver.
-- Playwright Chromium: 6 tests qua trên desktop 1440×900 và Pixel 7 emulation. Kiểm tra video thực sự phát, clip offscreen pause, snap, bộ lọc, stable ID giữ mute state, zone, empty/loading/error/invalid response/retry, bàn phím và reduced motion.
-- axe WCAG 2 A/AA, 2.1 AA, 2.2 AA: không có violations trong hai trạng thái được kiểm tra. Chưa chứng nhận WCAG đầy đủ, chưa thử screen reader hoặc thiết bị điện thoại vật lý.
-- Build production qua. MP4 đã được ffprobe xác nhận 60/1 fps, 360 frames, 6 giây; không có phép đo khẳng định máy người dùng render đủ 60fps.
-- Ảnh browser do tests tạo ở `test-results/desktop-initial.png` và `mobile-initial.png`; thư mục này được gitignore. Đã xem trực tiếp cả hai ảnh khi giao bài.
-
-## Nối backend sau này
-
-Copy `.env.example` thành `.env`, đặt:
-
-```dotenv
-VITE_DATA_MODE=api
-VITE_API_BASE_URL=http://localhost:3001
-```
-
-Khởi động lại Vite. Nếu frontend và backend cùng origin, để base URL trống. Backend khác origin phải cấu hình CORS cho frontend. Các biến VITE là public, không đặt secrets vào đó. Mode `api` gọi `GET /api/v2/reels`; lỗi API hiển thị retry, không âm thầm trả fixtures.
-
-Đây là **contract tích hợp frontend đề xuất**, chưa phải endpoint đang tồn tại. GET trả HTTP 200 với JSON array; dùng `[]` khi chưa có clips. Một bản ghi demo đầy đủ ở `public/fixtures/reels.json`:
-
-| Field | Contract |
-| --- | --- |
-| `_id` | String không rỗng, unique; React key ổn định |
-| `player` | `Himass` hoặc `TanVuu` |
-| `stage` | `Group stage` hoặc `Finals` — nhãn stage là lựa chọn demo |
-| `title` | String không rỗng |
-| `videoSrc` | URL HTTP(S) hoặc đường dẫn media tương đối |
-| `sourceFps` | Số dương, frame rate nguồn đã kiểm tra |
-| `telemetry` | `{ fps, verticalRecoilDeg, syncOffsetMs }`, số hữu hạn, fps không âm |
-| `provenance` | `{ kind: 'demo' \| 'verified', video: string, telemetry: string }`; mô tả nguồn/phương pháp xác minh |
-
-`kind: verified` phải được bên cung cấp dữ liệu xác minh thật; frontend chỉ ghi SOURCE và hiển thị provenance, không tự chứng thực dữ liệu. HUD nhận `telemetry` và `zone` đúng Slide 30; `telemetry.isDemo` là metadata trình bày được thêm khi render. Comparison zone hiện là baseline demo: Asia 12°, Europe 13.5°, `calcZoneDelta = verticalRecoilDeg - baselineRecoilDeg`. Không diễn giải nó thành phân tích thống kê thật.
-
-`server/package.json` và lockfile giữ dependency target Express 5/Mongoose 8 cho bước backend; không có lệnh chạy server giả. Frontend không gửi signatures, không giả số endorsements hay trạng thái đã ký. Khi làm backend, đáp ứng cả PATCH endorse và POST signatures, unique compound index, fingerprint phía server, transaction bao insert + `$inc`, E11000 → 409 và không tăng counter. Chi tiết trong PROJECT_RULES.
-
-## Tài liệu và lịch sử
-
-- [PROJECT_RULES.md](PROJECT_RULES.md): requirements, tiêu chí frontend và backend contract còn lại.
-- [TASK_DECOMPOSITION.md](TASK_DECOMPOSITION.md): WBS, subtasks, dependencies, acceptance và trạng thái.
-- [AI_AUDIT.md](AI_AUDIT.md): mâu thuẫn, quyết định, lỗi thực tế và verification boundaries.
-- [SOURCES.md](SOURCES.md): nguồn case, video, telemetry và cách tái tạo.
-
-Lịch sử atomic commits, từ setup đến verification:
-
-```powershell
-git log --reverse --oneline -- .
-```
-
-Không implement HW2/3, WebMCP, chat, auth hoặc deployment trong bài này.
+Backend tests start a real ephemeral MongoDB replica set and include a Chromium fullstack test. First run downloads MongoDB 8.2.6 and requires network access. `npm.cmd run test:browser` exercises the standalone fixture view on desktop and mobile emulation. The fullstack browser test verifies video, HUD, filtering, signing, duplicate response and counter persistence after refresh. See `AI_AUDIT.md` for measured results and remaining manual checks.

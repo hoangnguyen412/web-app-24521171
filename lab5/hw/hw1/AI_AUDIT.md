@@ -32,6 +32,16 @@
 - `git diff --check`: passed. All task changes are scoped to `lab5/hw/hw1`; commits are local and not pushed.
 
 ## Verification boundaries / remaining work
-- Backend, real API integration, MongoDB replica-set transaction/unique-index concurrency, signatures, official case logs and measured handcam telemetry: **not implemented or verified**, outside this frontend delivery. Route conflicts and exact-once invariant remain documented for that work.
+- Earlier frontend-only boundary below is superseded by the 2026-12-08 implementation note. Official case logs and measured handcam telemetry remain unavailable.
 - Physical devices, other browser engines, screen readers and comprehensive WCAG audit: **not verified**. Browser emulation does not establish sustained 60fps on real hardware.
 - The case summary cites secondary reporting for the September 23 timeline only; no fixture or HUD metric is presented as evidence of the actual case.
+
+## Backend completion — 2026-12-08
+- Implemented Express 5 API and Mongoose 8 `EvidenceReel`/`AppealSignature`. Unique `{ reelId: 1, voterHash: 1 }` index is initialized before serving. Voter fingerprint is SHA-256 of `req.ip` and server-authenticated `req.user.uid`; request body UID is ignored. `trust proxy` is disabled.
+- PATCH endorse and POST signatures share one handler. A transaction inserts the signature then increments the counter. Duplicate key yields 409; missing reel aborts the insert. Replica-set integration test sent 8 concurrent requests across both routes: 1 created, 7 conflicts, counter and signature count each increased once for that identity.
+- Local identity uses a server-configured bearer token and UID. The Vite demo token is public in the browser bundle, suitable only for a local demonstration. Production needs a verified per-user auth guard before exposure. This is a documented security boundary, not a claim of production authentication.
+- A first fullstack browser test timed out looking for the success message even though the counter persisted. Refetch changed `status` to loading and unmounted the card, clearing the message. Fixed by updating the displayed counter from the API response without refetch. Browser test then passed for video, HUD, filter, signature, duplicate and persisted counter after refresh.
+- First Node integration run read `server.address()` before the asynchronous listen completed. Waited for `listening`, then tests passed. MongoDB memory server downloaded an actual MongoDB 8.2.6 binary and started a one-node replica set; tests do not fake persistence.
+- `npm --prefix server test`: 5 passed, including database disconnect returning 503 and recovery. The expected database-error test logs the real `MongoNotConnectedError`. Persistent external MongoDB URI, official data, physical 60fps playback and public auth have not been verified.
+- Final verification: frontend Vitest 23/23, Playwright fixture-view Chromium 6/6, production build PASS; backend Node integration/fullstack 5/5. The fullstack test uses a real ephemeral MongoDB replica set and Chromium, confirms persistence after browser refresh, and is separate from the fixture-view browser tests. A standalone externally configured MongoDB service was not available on this machine.
+- `VITE_DATA_MODE=api` is the default; fixture mode must be chosen explicitly and hides the signature control. No frontend mock writes are used in the fullstack test.

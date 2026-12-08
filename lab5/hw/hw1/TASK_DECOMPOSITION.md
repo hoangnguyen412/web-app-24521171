@@ -13,6 +13,8 @@ Status: TODO / IN PROGRESS / DONE / DEFERRED / NOT VERIFIED. Dependencies refere
 | 7 | Filtering/data: 7.1 derived AND filters; 7.2 AbortController; 7.3 errors/retry | 3,4 | No effect-mirrored filtered state; empty and stale request behavior tested | DONE |
 | 8 | Accessibility: 8.1 semantic state; 8.2 focus/targets; 8.3 reduced motion | 5,6,7 | Keyboard controls, aria-pressed, accessible labels; automated audit | DONE — keyboard + axe 0 violations; full WCAG certification NOT VERIFIED |
 | 9 | Verify/refactor: 9.1 tests; 9.2 production build; 9.3 desktop/mobile browser; 9.4 docs/commits | 8 | Actual evidence recorded; README run/API contracts; clean scoped commits | DONE — 23 unit tests + 6 browser tests, build PASS |
-| 10 | Backend: 10.1 Express 5 route aliases; 10.2 Mongoose 8 index/transaction; 10.3 concurrency tests | 1 | Both contract routes; E11000 409; exact-once persisted counter | DEFERRED — frontend-only request |
+| 10 | Backend: 10.1 Express 5 route aliases; 10.2 Mongoose 8 index/transaction; 10.3 concurrency tests | 1 | Both contract routes; E11000 409; exact-once persisted counter | DONE — replica-set integration tests |
+| 11 | Integration: 11.1 seed labeled demo records; 11.2 GET/proxy; 11.3 POST UI; 11.4 persistence refresh | 10 | Browser reads MongoDB and counters persist on refresh | DONE — fullstack browser test |
+| 12 | Delivery: 12.1 environment examples; 12.2 run guide; 12.3 repeat all tests/build; 12.4 scope and audit | 10,11 | Reproducible local run, verified evidence and remaining limits | DONE |
 
-No backend, MongoDB transaction, real handcam telemetry or production deployment is counted as completed frontend work.
+Real handcam telemetry and production deployment remain NOT VERIFIED. Local integration tests use an ephemeral MongoDB replica set; a user-provided persistent MongoDB URI is needed for a lasting manual demo.
