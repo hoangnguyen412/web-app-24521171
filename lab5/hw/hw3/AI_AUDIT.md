@@ -4,6 +4,8 @@ The supplied HW3 slide and Slide 32 require exactly two rooms, scoped Change Str
 
 Slide 32's CSS example uses `@container chatWorkspace (max-width: 600px)` and `aria-expanded`; implement both. MongoDB must be a replica set for Change Streams. Firebase Admin credentials and Pusher private keys must be configured before live verification. Status/results will be appended from actual runs.
 
+Slide 32 writes `admin.auth().verifyIdToken(token)` in namespace style. This implementation uses the Firebase Admin modular equivalent `getAuth(app).verifyIdToken(token)` while preserving Bearer parsing, 401 behavior and `req.user` assignment.
+
 ## Verification — 2026-12-10
 
 - Reused only inspected source from `lab5/ex/ex3` into isolated HW3. Changed room allowlist, private Pusher authorization, scoped Change Stream, one client across room switches, and container drawer. HW1/HW2 were not edited.
