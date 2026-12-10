@@ -1,4 +1,4 @@
-import { useAuth } from './auth/AuthProvider'
+import { useAuth } from './auth/AuthContext.js'
 import ChatRoom from './components/ChatRoom'
 import LoginPanel from './components/LoginPanel'
 

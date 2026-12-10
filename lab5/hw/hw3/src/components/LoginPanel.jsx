@@ -1,4 +1,4 @@
-import { useAuth } from '../auth/AuthProvider'
+import { useAuth } from '../auth/AuthContext.js'
 
 export default function LoginPanel() {
   const { signIn, authError, firebaseConfigured } = useAuth()
