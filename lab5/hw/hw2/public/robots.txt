@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /llms.txt
+Allow: /robots.txt
+Disallow: /api/
+Disallow: /reels.json
