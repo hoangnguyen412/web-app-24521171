@@ -29,4 +29,3 @@ export function AuthProvider({ children }) {
 
   return <AuthContext.Provider value={{ user, loading, authError, signIn, logOut, firebaseConfigured }}>{children}</AuthContext.Provider>
 }
-
