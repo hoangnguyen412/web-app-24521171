@@ -1,0 +1,32 @@
+[
+  {
+    "_id": "demo-himass-group",
+    "player": "Himass",
+    "stage": "Group stage",
+    "title": "Every frame has a story.",
+    "videoSrc": "/demo-60fps.mp4",
+    "sourceFps": 60,
+    "telemetry": { "fps": 60, "verticalRecoilDeg": 14.2, "syncOffsetMs": 0 },
+    "provenance": { "kind": "demo", "video": "FFmpeg testsrc2 synthetic signal, 60fps; see SOURCES.md.", "telemetry": "Hand-authored demo values, not measured gameplay." }
+  },
+  {
+    "_id": "demo-tanvuu-finals",
+    "player": "TanVuu",
+    "stage": "Finals",
+    "title": "Look closer. Compare carefully.",
+    "videoSrc": "/demo-60fps.mp4",
+    "sourceFps": 60,
+    "telemetry": { "fps": 57.8, "verticalRecoilDeg": 11.6, "syncOffsetMs": 18 },
+    "provenance": { "kind": "demo", "video": "Same local synthetic source reused for UI testing.", "telemetry": "Synthetic MARGINAL example; source file itself is 60fps." }
+  },
+  {
+    "_id": "demo-himass-finals",
+    "player": "Himass",
+    "stage": "Finals",
+    "title": "A signal worth questioning.",
+    "videoSrc": "/demo-60fps.mp4",
+    "sourceFps": 60,
+    "telemetry": { "fps": 53.4, "verticalRecoilDeg": 16.8, "syncOffsetMs": -32 },
+    "provenance": { "kind": "demo", "video": "Same local synthetic source reused for UI testing.", "telemetry": "Synthetic DESYNC example, not evidence of actual desync." }
+  }
+]
