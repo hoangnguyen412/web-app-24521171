@@ -1,0 +1,55 @@
+name: Lab 6 verification
+
+on:
+  push:
+    paths:
+      - 'lab6/**'
+      - 'AGENTS.md'
+      - '.github/workflows/lab6-verification.yml'
+  pull_request:
+    paths:
+      - 'lab6/**'
+      - 'AGENTS.md'
+      - '.github/workflows/lab6-verification.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: lab6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            lab6/package-lock.json
+            lab6/ex0/package-lock.json
+            lab6/ex1/package-lock.json
+            lab6/ex2/package-lock.json
+      - name: Install locked dependencies
+        run: |
+          npm ci
+          npm --prefix ex0 ci
+          npm --prefix ex1 ci
+          npm --prefix ex2 ci
+      - name: Static type checking
+        run: npm run typecheck
+      - name: ESLint
+        run: npm run lint
+      - name: Vitest unit regressions
+        run: npm test
+      - name: Existing exercise tests
+        run: npm run test:legacy
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Playwright headless E2E
+        run: npm run test:e2e
