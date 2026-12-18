@@ -4,7 +4,7 @@ import multer from 'multer';
 import {applicationDefault, initializeApp} from 'firebase-admin/app';
 import {getAuth} from 'firebase-admin/auth';
 import {S3Client, PutObjectCommand, GetObjectCommand, CopyObjectCommand} from '@aws-sdk/client-s3';
-import {getSignedUrl} from '@aws-sdk/s3-request-presigner';
+import {signImageUpload} from './storage.mjs';
 import Pusher from 'pusher';
 import {createHash,randomUUID} from 'node:crypto';
 import {z} from 'zod/v4';
@@ -53,8 +53,7 @@ app.post('/uploads',authenticate,async(req,res)=>{
   const {type,size} = imageMetadata.parse(req.body);
   const uploadId = randomUUID();
   const Key = 'staging/'+owner(req.uid)+'/'+uploadId;
-  const url = await getSignedUrl(s3,new PutObjectCommand({Bucket,Key,ContentType:type,ContentLength:size,IfNoneMatch:'*'}),
-    {expiresIn:300,signableHeaders:new Set(['content-type','content-length','if-none-match'])});
+  const url = await signImageUpload(s3,{Bucket,Key,type,size});
   res.json({url,uploadId,mediaUrl:base+'/posts/'+owner(req.uid)+'/'+uploadId});
 });
 app.post('/posts',authenticate,async(req,res)=>{
