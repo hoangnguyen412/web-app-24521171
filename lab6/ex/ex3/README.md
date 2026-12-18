@@ -1,6 +1,6 @@
 # Exercise 3
 
-Exercise 3.1 adds repository and Lab 6 agent instructions, shared verification commands, and a GitHub Actions workflow for the existing Ex0–Ex2 applications. Exercise 3.2 is the evidence-based skills analysis in the [Lab 6 report](../docs/report/report.md#exercise-32--job-winning-web-developer-skills-in-2026).
+Exercise 3.1 adds repository and Lab 6 agent instructions, shared verification commands, and a GitHub Actions workflow for the existing Ex0–Ex2 applications.
 
 ## Run the gates locally
 
@@ -8,9 +8,9 @@ Use Node.js 24. From `lab6`:
 
 ```sh
 npm ci
-npm --prefix ex0 ci
-npm --prefix ex1 ci
-npm --prefix ex2 ci
+npm --prefix ex/ex0 ci
+npm --prefix ex/ex1 ci
+npm --prefix ex/ex2 ci
 npx playwright install chromium
 npm run verify
 ```
@@ -27,4 +27,4 @@ Use `npm.cmd` and `npx.cmd` on Windows if PowerShell blocks the npm script wrapp
 
 Playwright uses demo fixtures for authentication, publishing, upload, and patch review. Ex2 starts the local Playwright and Chrome DevTools MCP servers during the dashboard test. Set `LAB6_SCREENSHOTS` to an output directory before running the suite to capture the tested views.
 
-The [GitHub Actions workflow](../../.github/workflows/lab6-verification.yml) runs on pushes and pull requests that touch Lab 6, the root agent instructions, or the workflow. The committed [local verification log](../docs/report/ex3/local-verification.txt) records the Windows run. Hosted GitHub Actions execution remains pending.
+The [GitHub Actions workflow](../../../.github/workflows/lab6-verification.yml) runs on pushes and pull requests that touch Lab 6, the root agent instructions, or the workflow.

@@ -7,4 +7,4 @@ The API serves GET /posts and accepts authenticated multipart POST /posts with m
 
 Run `npm test`, `npm run typecheck` and `npm run build`.
 
-See the [Exercise 0 screenshots](../docs/report/report.md#exercise-0) and [shared Lab 6 quality gates](../ex3/README.md).
+See the [shared Lab 6 quality gates](../ex3/README.md).

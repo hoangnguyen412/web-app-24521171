@@ -23,11 +23,11 @@ export default [
     }
   },
   {
-    files: ['ex0/src/**/*.{ts,tsx}', 'ex1/src/**/*.{ts,tsx}', 'ex2/public/*.js', 'capture.mjs'],
+    files: ['ex/ex0/src/**/*.{ts,tsx}', 'ex/ex1/src/**/*.{ts,tsx}', 'ex/ex2/public/*.js', 'capture.mjs'],
     languageOptions: { globals: globals.browser }
   },
   {
-    files: ['ex0/src/**/*.tsx', 'ex1/src/**/*.tsx'],
+    files: ['ex/ex0/src/**/*.tsx', 'ex/ex1/src/**/*.tsx'],
     plugins: { 'react-hooks': hooks },
     rules: {
       'react-hooks/rules-of-hooks': 'error',

@@ -5,3 +5,4 @@ dist/
 .media/
 playwright-report/
 test-results/
+report-screenshots/

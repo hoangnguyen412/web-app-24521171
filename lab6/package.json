@@ -6,10 +6,10 @@
     "node": ">=24"
   },
   "scripts": {
-    "typecheck": "npm --prefix ex0 run typecheck -- --noEmit && npm --prefix ex1 run typecheck -- --noEmit",
+    "typecheck": "npm --prefix ex/ex0 run typecheck -- --noEmit && npm --prefix ex/ex1 run typecheck -- --noEmit",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
-    "test:legacy": "npm --prefix ex0 test && npm --prefix ex1 test && npm --prefix ex2 test",
+    "test:legacy": "npm --prefix ex/ex0 test && npm --prefix ex/ex1 test && npm --prefix ex/ex2 test",
     "test:e2e": "playwright test",
     "verify": "npm run typecheck && npm run lint && npm run test && npm run test:legacy && npm run test:e2e"
   },

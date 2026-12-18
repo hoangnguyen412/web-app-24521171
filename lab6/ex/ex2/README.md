@@ -11,4 +11,4 @@ Stdio command: `node mcp.mjs`. HTTP command: `node --env-file-if-exists=.env mcp
 
 Run `npm test` and `npm run build`. The build checks syntax. The MCP v2.6 split SDK and Zod v4 handle structured tool schemas. See the [SDK tool registration docs](https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/servers/tools.md) and [ToolLoopAgent docs](https://ai-sdk.dev/docs/reference/ai-sdk-core/tool-loop-agent).
 
-See the [Exercise 2 screenshots](../docs/report/report.md#exercise-2) and [shared Lab 6 quality gates](../ex3/README.md).
+See the [shared Lab 6 quality gates](../ex3/README.md).

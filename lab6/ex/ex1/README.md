@@ -9,4 +9,4 @@ Optional Pusher keys enable feed events. npm test, npm run typecheck and npm run
 
 Multer 2.5.0 satisfies the slide's >=2.3.0 floor and addresses a subsequent security advisory. https://expressjs.com/ja/blog/2026-10-31-security-releases/
 
-See the [Exercise 1 screenshots](../docs/report/report.md#exercise-1) and [shared Lab 6 quality gates](../ex3/README.md).
+See the [shared Lab 6 quality gates](../ex3/README.md).

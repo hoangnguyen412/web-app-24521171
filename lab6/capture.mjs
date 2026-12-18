@@ -1,13 +1,13 @@
-import {chromium} from './ex0/node_modules/playwright/index.mjs';
+import {chromium} from './ex/ex0/node_modules/playwright/index.mjs';
 import {mkdir,writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 const page=await browser.newPage({viewport:{width:1920,height:1080}});
 const errors=[];
 page.on('pageerror',error=>errors.push(error.message));
-const photo=new URL('./ex0/public/ridge.webp',import.meta.url);
+const photo=new URL('./ex/ex0/public/ridge.webp',import.meta.url);
 async function shot(ex,name) {
-  const folder=new URL('./docs/report/'+ex+'/',import.meta.url);
+  const folder=new URL('./report-screenshots/'+ex+'/',import.meta.url);
   await mkdir(folder,{recursive:true});
   await page.locator('h1').waitFor();
   await page.evaluate(()=>Promise.all(Array.from(document.images,image=>image.decode())));
@@ -84,7 +84,7 @@ try {
   await page.getByRole('button',{name:'Run QA'}).click();
   await page.getByText('Complete',{exact:true}).waitFor({timeout:100_000});
   const state=await page.evaluate(async()=>{const {evidence}=await (await fetch('/api/state')).json();return {evidence};});
-  await writeFile(new URL('./docs/report/ex2/browser-evidence.json',import.meta.url),JSON.stringify(state.evidence,null,2));
+  await writeFile(new URL('./report-screenshots/ex2/browser-evidence.json',import.meta.url),JSON.stringify(state.evidence,null,2));
   assert.ok(!state.evidence.accessibility?.error,JSON.stringify(state.evidence.accessibility));
   assert.ok(!state.evidence.performance?.error,JSON.stringify(state.evidence.performance));
   await shot('ex2','dashboard');

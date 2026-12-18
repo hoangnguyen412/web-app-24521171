@@ -32,15 +32,15 @@ jobs:
           cache: npm
           cache-dependency-path: |
             lab6/package-lock.json
-            lab6/ex0/package-lock.json
-            lab6/ex1/package-lock.json
-            lab6/ex2/package-lock.json
+            lab6/ex/ex0/package-lock.json
+            lab6/ex/ex1/package-lock.json
+            lab6/ex/ex2/package-lock.json
       - name: Install locked dependencies
         run: |
           npm ci
-          npm --prefix ex0 ci
-          npm --prefix ex1 ci
-          npm --prefix ex2 ci
+          npm --prefix ex/ex0 ci
+          npm --prefix ex/ex1 ci
+          npm --prefix ex/ex2 ci
       - name: Static type checking
         run: npm run typecheck
       - name: ESLint
