@@ -1,0 +1,11 @@
+{
+  "name": "lab6-verification",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "npm --prefix ex0 run typecheck -- --noEmit && npm --prefix ex1 run typecheck -- --noEmit"
+  }
+}
