@@ -5,4 +5,4 @@ For live mode copy .env.example to .env.local, enable Firebase Email/Password an
 
 Run npm test, npm run typecheck and npm run build.
 
-Demo photo: https://unsplash.com/photos/SvWpsGpzG6g
+Demo ridge image generated for this exercise.
