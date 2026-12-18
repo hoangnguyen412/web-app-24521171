@@ -1,0 +1,22 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {once} from 'node:events';
+import {Client,StreamableHTTPClientTransport} from '@modelcontextprotocol/client';
+import {httpServer} from './mcp.mjs';
+test('HTTP filters Origin and registers structured tools',async t=>{
+  const server=httpServer(undefined,0,'http://127.0.0.1:4200','test-token');
+  await once(server,'listening');
+  t.after(()=>server.close());
+  const url=new URL('http://127.0.0.1:'+server.address().port+'/mcp');
+  assert.equal((await fetch(url,{headers:{Origin:'https://example.org'}})).status,403);
+  assert.equal((await fetch(url)).status,401);
+  const client=new Client({name:'test',version:'1'});
+  await client.connect(new StreamableHTTPClientTransport(url,{requestInit:{headers:{Authorization:'Bearer test-token'}}}));
+  t.after(()=>client.close());
+  const {tools}=await client.listTools();
+  assert.deepEqual(tools.map(item=>item.name).sort(),['inspect_component','propose_patch','read_component']);
+  assert.equal((await client.callTool({name:'inspect_component',arguments:{}})).structuredContent.dialog,true);
+  assert.equal((await client.callTool({name:'read_component',arguments:{file:'../.env'}})).isError,true);
+  const invalid=await client.callTool({name:'read_component',arguments:{file:7}}).catch(error=>error);
+  assert.ok(invalid.isError || invalid instanceof Error);
+});

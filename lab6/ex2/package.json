@@ -1,0 +1,22 @@
+{
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env dashboard.mjs",
+    "mcp": "node mcp.mjs",
+    "test": "node --test",
+    "build": "node --check mcp.mjs && node --check dashboard.mjs && node --check agent.mjs && node --check public/app.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "@modelcontextprotocol/node": "^2.1.3",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@google/genai": "^3.11.1",
+    "ai": "^7.1.14",
+    "@ai-sdk/google": "latest",
+    "@playwright/mcp": "latest",
+    "chrome-devtools-mcp": "latest",
+    "express": "^5",
+    "zod": "^4"
+  }
+}
