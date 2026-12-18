@@ -83,7 +83,7 @@ try {
   await shot('ex2','tool-output');
   await page.getByRole('button',{name:'Run QA'}).click();
   await page.getByText('Complete',{exact:true}).waitFor({timeout:100_000});
-  const state=await page.evaluate(async()=>{const {token,...data}=await (await fetch('/api/state')).json();return data;});
+  const state=await page.evaluate(async()=>{const {evidence}=await (await fetch('/api/state')).json();return {evidence};});
   await writeFile(new URL('./docs/report/ex2/browser-evidence.json',import.meta.url),JSON.stringify(state.evidence,null,2));
   assert.ok(!state.evidence.accessibility?.error,JSON.stringify(state.evidence.accessibility));
   assert.ok(!state.evidence.performance?.error,JSON.stringify(state.evidence.performance));
