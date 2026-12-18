@@ -9,10 +9,13 @@
     "typecheck": "npm --prefix ex0 run typecheck -- --noEmit && npm --prefix ex1 run typecheck -- --noEmit",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
-    "test:legacy": "npm --prefix ex0 test && npm --prefix ex1 test && npm --prefix ex2 test"
+    "test:legacy": "npm --prefix ex0 test && npm --prefix ex1 test && npm --prefix ex2 test",
+    "test:e2e": "playwright test",
+    "verify": "npm run typecheck && npm run lint && npm run test && npm run test:legacy && npm run test:e2e"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.66.1",
     "eslint": "^9.39.5",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
