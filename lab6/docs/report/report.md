@@ -107,3 +107,94 @@ To reproduce captures, start Ex0 on port 5173 and Ex1 on port 5174 in Vite demo 
 ![Human approval is recorded in demo mode without editing the exercise source.](ex2/approval.png)
 
 *Human approval is recorded in demo mode without editing the exercise source.*
+
+## Exercise 3.1 — AGENTS.md and Verification CI Gates
+
+The [repository instructions](../../../AGENTS.md) cover environment setup, coding conventions, scope, secrets, and review expectations. The [Lab 6 instructions](../../AGENTS.md) add local commands and preserve the feed authentication, MCP transport, and approval boundaries. The Linux Foundation reported more than 60,000 open-source projects and agent frameworks adopting AGENTS.md at the AAIF launch. The source describes open-source adoption and does not establish the slide's production-only characterization. [AAIF launch announcement](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation)
+
+DORA's 2026 analysis of enterprise developers describes creation time shifting to verification and an association between AI adoption, delivery throughput, and instability. The study supports investing in review and feedback, while the size of the effect depends on the organization and workload. Lab 6 uses small commits, testable contracts, and the same gate commands locally and in CI. [DORA analysis of AI tradeoffs](https://dora.dev/insights/balancing-ai-tensions/)
+
+| Check | Local result | Scope |
+| --- | --- | --- |
+| TypeScript | Passed | Strict `tsc --noEmit` in Ex0 and Ex1 |
+| ESLint | Passed, zero warnings | Lab 6 TS, JSX, JS, tests, and tooling |
+| Vitest | 7 passed | Invalid credentials, replayed feed deltas, malformed uploads, source protection and step bound |
+| Existing Node suites | 13 passed | Includes S3 signing, MCP stdio/HTTP and explicit approved edits |
+| Playwright | 3 passed | Registration and posting, media and avatar, MCP inspection and patch rejection |
+| GitHub Actions | Hosted execution pending | Workflow checked in with path filters for push and pull request |
+
+The Ex2 dashboard is JavaScript and is verified by ESLint, tests, and the browser workflow. The E2E tests use credential-free demo modes for business actions and run the local browser MCP integrations in Ex2. External Firebase, MongoDB, Pusher, S3, and Gemini flows remain outside this local run. See the [full local output](ex3/local-verification.txt) and the [workflow source](../../../.github/workflows/lab6-verification.yml).
+
+![Local TypeScript command output](ex3/typecheck.png)
+
+*Local TypeScript gate runs tsc --noEmit in both feed projects.*
+
+![Local ESLint command output](ex3/eslint.png)
+
+*The ESLint command completes with the zero-warning threshold enabled.*
+
+![Local Vitest result](ex3/vitest.png)
+
+*Vitest reports seven passing regression tests.*
+
+![Local headless Playwright result](ex3/playwright.png)
+
+*Chromium passes all three application journeys in the local verification run.*
+
+![GitHub Actions workflow source](ex3/workflow.png)
+
+*Checked-in GitHub Actions workflow. This image shows configuration, and hosted execution is pending.*
+
+## Exercise 3.2 — Job-Winning Web Developer Skills in 2026
+
+Basic CRUD demonstrates that a developer can connect a UI to a store. Its scaffolding is widely reproducible by generators. An engineering portfolio offers stronger evidence when it demonstrates who can write, how bad input fails, how repeated events behave, and how regressions are caught. Vibe coding can help explore an idea quickly. Taking generated output on trust leaves the developer unable to explain a failure or defend an authorization boundary. In the 2026 Stack Overflow survey, 9,452 of 13,648 respondents to the optional, multi-select question (69.3%) selected plausible but incorrect code among the AI mistakes that cost them or their teams the most time in the prior year. The question measured selected sources of time loss, so frequency of encountering such mistakes cannot be inferred from that percentage. [Stack Overflow disruption question](https://survey.stackoverflow.co/2026/technology/data/disruption)
+
+The August 2026 Stanford study placed employment for 22–25-year-olds in AI-exposed occupations 19% below a benchmark in which it kept pace with their less-exposed peers. It presents descriptive evidence across occupations. The estimate does not establish a 19% fall in software vacancies or a causal effect of AI. This study gives context for the slide's career discussion, while the skill analysis below rests on concrete engineering outcomes. [Stanford Digital Economy Lab research](https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf)
+
+### 1. Strict Typing & Runtime Schemas
+
+Strict TypeScript exposes mismatched shapes and missing values while editing and compiling. It cannot validate JSON from the browser, Firebase, or Pusher at runtime. Ex0 and Ex1 use Zod for credentials and incoming post payloads. Ex1 applies a size and MIME schema before granting an upload URL. Ex2 uses Zod v4 for MCP tool arguments and structured output. Ex3 checks strict typing and reproduces malformed input and replayed deltas in Vitest, giving independent evidence at the static and runtime boundaries. GitHub ranked TypeScript first among languages by contributors in its 2026 Octoverse report. The slide's separate claim that 78% of modern React apps use Zod could not be verified from the cited survey ecosystem and is excluded from the conclusions. The State of JavaScript library survey measures respondent usage, without a denominator of React applications. [GitHub Octoverse 2026](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/) · [State of JavaScript 2026 other tools](https://2026.stateofjs.com/en-US/other-tools/)
+
+![Registration validation during the Ex3 browser run](ex3/ex0-validation.png)
+
+*Ex0 registration displays runtime validation errors before opening a demo session.*
+
+### 2. Modern Component Architectures
+
+React 19 with Vite supports explicit application and effect lifecycles. Ex0 uses `createRoot`, one Firebase observer with teardown, and stable post keys. Delta updates replace the matching post while preserving the surrounding feed. Ex1 retains the same interaction model while replacing the publishing service with an upload flow. Keeping UI feedback separate from upload transport makes the preview testable and preserves a consistent interface during the migration. React Server Components and Next.js 16 are concepts from the slide. Both feeds use client-rendered React with separate Express backends. State of JavaScript 2026 ranks Vite first for build-tool usage and Rolldown first for satisfaction. The slide's precise 92% Vite satisfaction figure remains unverified. [State of JavaScript 2026 build tools](https://2026.stateofjs.com/en-US/libraries/build-tools/)
+
+![React composer and preview in the earlier exercise](ex0/compose.png)
+
+*The existing Ex0 composer shows local media preview and a stable feed layout.*
+
+### 3. Robust Backend & Security
+
+Ex0 and Ex1 check Firebase ID tokens for writes. Ex1 gives an authenticated requester a narrowly scoped S3 PUT with signed MIME and size headers, a conditional write header, and a five-minute expiration. The application verifies the staged binary signature before publishing metadata, keeping upload bytes out of the application upload path. Mongoose stores metadata, and Multer limits avatar uploads and checks bytes. Ex3 verifies the size boundary, MIME mismatch, and offline signing contract. The live database and object storage integration require credentials for further verification. The 2026 Stack Overflow database question records PostgreSQL usage at 57.9% among the 12,061 respondents to that question. The project uses MongoDB. PostgreSQL, OAuth 2.1, and cookie session/CSRF patterns are study topics for other architectures. [Stack Overflow 2026 technology data](https://survey.stackoverflow.co/2026/technology/data)
+
+![Media selection and preview in the Ex3 browser run](ex3/ex1-preview.png)
+
+*Ex1 previews a selected file before publishing it through the demo flow.*
+
+### 4. Automated CI/CD & Observability
+
+Type checking catches interface errors, lint checks maintainability and hooks, Vitest tests contracts at the boundary, and Playwright observes the browser as users interact with it. Ex3 orchestrates these checks in the local command and GitHub Actions. Ex2 complements pass/fail evidence with local navigation and interaction traces, a network waterfall, payload sizes and console output. Those observations can help localize a performance change to a resource or request. They describe the measured browser session. Deployment automation, production telemetry, Sentry, and OpenTelemetry remain conceptual here. [GitHub Actions Node.js guidance](https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs)
+
+![Existing Ex2 local performance evidence](ex2/performance.png)
+
+*The Ex2 dashboard displays local Chromium trace evidence collected before Exercise 3.*
+
+### 5. AI Verification Discipline
+
+An AI-generated fix needs a reproducible failure, a scoped diff, an accountable reviewer, and a check that the edit still applies to the source the reviewer saw. Ex2 bounds the agent to twenty steps and exposes proposal tools. Explicit dashboard approval applies a pending replacement against the reviewed source. Ex3 tests that proposals and rejections preserve the file and retains the stale-source and approved-write regression tests. The Ex3 browser run uses demo proposals. A live Gemini run has not been exercised. The slide's claim about 48% of tech leads requiring automated audit of AI-authored pull requests could not be substantiated. Stack Overflow publishes a different 48% result about trusting easily validated AI answers. [Stack Overflow 2026 AI analysis](https://survey.stackoverflow.co/2026/ai)
+
+![MCP patch review in the Ex3 browser run](ex3/ex2-review.png)
+
+*The running Ex2 dashboard shows the exact demo replacement and explicit review controls.*
+
+### 6. MCP Tooling & Accessibility
+
+Ex2 uses typed, allowlisted MCP tools and separate stdio and loopback HTTP transports to inspect source and browser evidence. The dashboard examines Playwright's accessibility tree alongside Chrome DevTools findings. Ex0 supplies building blocks for that inspection through labels, native dialogs, semantic buttons, and form submission. Ex3 exercises labeled controls and visible validation through Playwright. The captured tree verifies selected semantics and supports targeted review. A full WCAG 2.2 conformance assessment would require additional manual and assistive-technology checks. The European Accessibility Act and the related EN 301 549 standards are legal and technical references, with applicability and harmonisation governed by their own scope and status. This lab makes no compliance claim. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [European Commission accessibility standards](https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-accessibility-standards_en)
+
+![Existing Ex2 Playwright accessibility tree](ex2/accessibility.png)
+
+*Ex2 displays the accessibility tree gathered from the Ex1 demo by Playwright MCP.*

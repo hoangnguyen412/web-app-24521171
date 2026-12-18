@@ -10,3 +10,5 @@
 Stdio command: `node mcp.mjs`. HTTP command: `node --env-file-if-exists=.env mcp.mjs --http` with MCP_TOKEN set. Default endpoint is http://127.0.0.1:4201/mcp. Send Authorization: Bearer followed by the token. Set MCP_ORIGIN if your browser client supplies Origin. Standalone servers queue proposals in their own process. Use the dashboard to review and apply patches.
 
 Run `npm test` and `npm run build`. The build checks syntax. The MCP v2.6 split SDK and Zod v4 handle structured tool schemas. See the [SDK tool registration docs](https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/servers/tools.md) and [ToolLoopAgent docs](https://ai-sdk.dev/docs/reference/ai-sdk-core/tool-loop-agent).
+
+See the [Exercise 2 screenshots](../docs/report/report.md#exercise-2) and [shared Lab 6 quality gates](../ex3/README.md).

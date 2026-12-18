@@ -1,0 +1,106 @@
+
+> verify
+> npm run typecheck && npm run lint && npm run test && npm run test:legacy && npm run test:e2e
+
+
+> typecheck
+> npm --prefix ex0 run typecheck -- --noEmit && npm --prefix ex1 run typecheck -- --noEmit
+
+
+> typecheck
+> tsc --noEmit
+
+
+> typecheck
+> tsc --noEmit
+
+
+> lint
+> eslint . --max-warnings 0
+
+
+> test
+> vitest run
+
+
+ RUN  v5.1.2 E:/report/web/lab/lab6
+
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  14:35:06
+   Duration  1.20s (import 83%, transform 14%, tests 3%, worker 1%)
+
+
+> test:legacy
+> npm --prefix ex0 test && npm --prefix ex1 test && npm --prefix ex2 test
+
+
+> test
+> node --experimental-strip-types --test
+
+✔ invalid credentials are rejected (5.5686ms)
+✔ delta replaces matching ID and preserves other posts (0.9959ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 267.8156
+
+> test
+> node --experimental-strip-types --test
+
+✔ invalid credentials are rejected (2.8074ms)
+✔ delta replaces matching ID and preserves other posts (0.8181ms)
+✔ signing rejects unsupported and oversized metadata (2.2203ms)
+✔ rejects bytes inconsistent with the submitted MIME type (2.9663ms)
+✔ S3 signer binds image MIME, size, and write-once header for five minutes (26.3577ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 260.7428
+
+> test
+> node --test
+
+✔ AI SDK step condition stops at the twentieth step (0.6783ms)
+✔ HTTP filters Origin and registers structured tools (155.1463ms)
+✔ stdio client can list tools and receive an expected MCP error (345.8373ms)
+✔ rejects paths outside the component allowlist (1.5828ms)
+✔ rejecting a proposal never writes and consumes its ID (7.3527ms)
+✔ explicit approval writes a unique replacement and protects stale proposals (29.9108ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 695.1079
+
+> test:e2e
+> playwright test
+
+[WebServer] .env not found. Continuing without it.
+[WebServer] QA dashboard at http://127.0.0.1:4200
+
+Running 3 tests using 1 worker
+
+(node:23556) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 ex3\e2e\core.spec.mjs:21:1 › Ex0 validates registration and publishes one previewed feed post (2.2s)
+  ok 2 ex3\e2e\core.spec.mjs:45:1 › Ex1 rejects oversized media and previews, publishes and updates an avatar (2.0s)
+[WebServer] chrome-devtools-mcp exposes content of the browser instance to the MCP clients allowing them to inspect,
+[WebServer] debug, and modify any data in the browser or DevTools.
+[WebServer] Avoid sharing sensitive or personal information that you do not want to share with MCP clients.
+[WebServer] [chrome-devtools-mcp] The connecting client did not negotiate the MCP roots capability. Tools that read or write local files will be restricted to the OS temp directory. To restore the previous unrestricted behavior, start the server with --allow-unrestricted-paths.
+  ok 3 ex3\e2e\core.spec.mjs:67:1 › Ex2 runs MCP inspection and review through the dashboard (10.6s)
+
+  3 passed (22.2s)

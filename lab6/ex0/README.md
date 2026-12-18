@@ -6,3 +6,5 @@ For live mode copy .env.example to .env, enable Firebase Email/Password, and con
 The API serves GET /posts and accepts authenticated multipart POST /posts with media and caption. It stores image files under .media and metadata in MongoDB. Each successful post can emit a post-updated delta on the feed channel.
 
 Run `npm test`, `npm run typecheck` and `npm run build`.
+
+See the [Exercise 0 screenshots](../docs/report/report.md#exercise-0) and [shared Lab 6 quality gates](../ex3/README.md).
