@@ -14,8 +14,10 @@ try {
     ]);
     root.render(<StrictMode><App auth={demoAuth()} client={demoFeed()} demo artwork={demoArtwork} /></StrictMode>);
   } else {
-    const [{ firebaseAuth }, { apiFeed }] = await Promise.all([import('./lib/auth'), import('./lib/api')]);
-    root.render(<StrictMode><App auth={firebaseAuth()} client={apiFeed} demo={false} /></StrictMode>);
+    const [{ firebaseAuth }, { apiFeed }, { withRealtime }] = await Promise.all([
+      import('./lib/auth'), import('./lib/api'), import('./lib/pusher'),
+    ]);
+    root.render(<StrictMode><App auth={firebaseAuth()} client={withRealtime(apiFeed)} demo={false} /></StrictMode>);
   }
 } catch {
   root.render(<main className="empty-state"><h1>Archive setup required</h1>
