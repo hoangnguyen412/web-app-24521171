@@ -1,0 +1,37 @@
+{
+  "name": "lab6-hw1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @hw1/web",
+    "dev:demo": "npm run dev:demo -w @hw1/web",
+    "dev:api": "npm run dev -w @hw1/api",
+    "start": "npm run start -w @hw1/api",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run --exclude 'tests/e2e/**'",
+    "test:e2e": "playwright test",
+    "build": "npm run build --workspaces",
+    "build:demo": "npm run build:demo -w @hw1/web",
+    "preview:demo": "npm run preview -w @hw1/web -- --mode hw1-demo --host 127.0.0.1 --port 4177 --strictPort"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9",
+    "@playwright/test": "^1",
+    "@axe-core/playwright": "^4",
+    "@types/node": "^24",
+    "eslint": "^9",
+    "eslint-plugin-react-hooks": "^7",
+    "globals": "^17",
+    "lighthouse": "^13",
+    "typescript": "~5.9.0",
+    "typescript-eslint": "^8",
+    "vitest": "^4"
+  }
+}
