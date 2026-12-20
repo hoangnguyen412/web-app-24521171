@@ -7,6 +7,7 @@ export default [
   { ignores: ['**/dist/**', '**/playwright-report/**', '**/test-results/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
+  { rules: { '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }] } },
   { languageOptions: { globals: { ...globals.node, ...globals.browser } } },
   {
     files: ['apps/web/src/**/*.{ts,tsx}'],

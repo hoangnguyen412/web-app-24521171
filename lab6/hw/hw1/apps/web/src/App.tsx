@@ -86,6 +86,7 @@ export function App({ auth, client, demo, artwork }: {
             <p>Follow photo stories and contribute media with context.</p>
           </div>
         </section>
+        {demo && <p className="mobile-about">Illustrative posts and images. Demo only.</p>}
         <IncidentStories posts={feed.posts} />
         <section aria-labelledby="newsfeed-title" className="newsfeed">
           <header className="section-header">
@@ -101,9 +102,6 @@ export function App({ auth, client, demo, artwork }: {
           {feed.pending && <EvidencePostCard key={feed.pending._id} post={feed.pending} pending />}
           {feed.posts.map((post) => <EvidencePostCard key={post._id} post={post} />)}
         </section>
-        <aside className="mobile-about" aria-label="About this archive">
-          {demo ? 'Demo content is illustrative.' : 'Posts are contributed by community members.'}
-        </aside>
       </main>
       <aside className="context" aria-label="About this archive">
         <div className="context-card">

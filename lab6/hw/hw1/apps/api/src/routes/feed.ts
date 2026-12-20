@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { Router } from 'express';
+import { json, Router } from 'express';
 import { mediaInputSchema, publishSchema, uploadTtl, type Post } from '../../../../shared/contracts';
 import { HttpError } from '../lib/errors';
 import type { Author, Media, Store } from '../lib/ports';
@@ -15,10 +15,11 @@ export type FeedDependencies = {
 export function feedRoutes({ store, media, verify, notify }: FeedDependencies) {
   const router = Router();
   const authenticate = verifyFirebaseToken(verify);
+  const readJson = json({ limit: '12kb' });
 
   router.get('/posts', async (_req, res) => { res.json(await store.list()); });
 
-  router.post('/media/sign', authenticate, async (req, res) => {
+  router.post('/media/sign', authenticate, readJson, async (req, res) => {
     const input = mediaInputSchema.parse(req.body);
     const author: Author = res.locals.author;
     const timestamp = Math.floor(Date.now() / 1000);
@@ -29,7 +30,7 @@ export function feedRoutes({ store, media, verify, notify }: FeedDependencies) {
     res.status(201).json(signature);
   });
 
-  router.post('/posts', authenticate, async (req, res) => {
+  router.post('/posts', authenticate, readJson, async (req, res) => {
     const input = publishSchema.parse(req.body);
     const author: Author = res.locals.author;
     const existing = await store.findPost(input.uploadId);

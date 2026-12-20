@@ -31,7 +31,7 @@ export function createApp(dependencies: FeedDependencies, webDirectory?: string)
     res.set('Cache-Control', 'no-store');
     next();
   });
-  app.use('/api/v2', express.json({ limit: '12kb' }), feedRoutes(dependencies));
+  app.use('/api/v2', feedRoutes(dependencies));
   app.use('/api', (_req, res) => { res.status(404).json({ error: 'Route not found.' }); });
   if (webDirectory) app.use(express.static(webDirectory));
   app.use(errors);
