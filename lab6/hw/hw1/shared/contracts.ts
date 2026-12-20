@@ -1,0 +1,39 @@
+import { z } from 'zod';
+
+export const mediaTypes = ['image/jpeg', 'image/png', 'image/webp'] as const;
+export const maxImageBytes = 5 * 1024 * 1024;
+export const uploadTtl = 3600;
+export const feedChannel = 'hw1-evidence-feed';
+export const postCreatedEvent = 'post-created';
+export const mediaInputSchema = z.strictObject({
+  mime: z.enum(mediaTypes, { error: 'Choose a JPG, PNG or WebP image.' }),
+  bytes: z.number().int().min(1).max(maxImageBytes, 'Images must be at most 5 MB.'),
+});
+export const captionSchema = z.string().trim().min(1, 'Enter a caption.').max(500);
+export const mediaIdSchema = z.uuid();
+export const publishSchema = z.strictObject({
+  uploadId: mediaIdSchema,
+  caption: captionSchema,
+});
+export const postSchema = z.object({
+  _id: z.string().min(1),
+  authorUid: z.string().min(1),
+  username: z.string().min(1).max(100),
+  mediaUrl: z.string().min(1),
+  caption: captionSchema,
+  createdAt: z.iso.datetime(),
+});
+export const signedUploadSchema = z.object({
+  uploadId: mediaIdSchema,
+  cloudName: z.string().regex(/^[a-zA-Z0-9_-]+$/),
+  apiKey: z.string().min(1),
+  folder: z.literal('evidence-feed'),
+  timestamp: z.number().int(),
+  ttl: z.literal(uploadTtl),
+  signature: z.string().min(1),
+  publicId: z.string().startsWith('evidence-feed/'),
+  allowedFormats: z.enum(['jpg', 'png', 'webp']),
+});
+export type SignedUpload = z.infer<typeof signedUploadSchema>;
+export type MediaInput = z.infer<typeof mediaInputSchema>;
+export type Post = z.infer<typeof postSchema>;
