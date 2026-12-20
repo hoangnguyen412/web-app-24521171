@@ -1,7 +1,7 @@
 import type { Post } from '../../../../shared/contracts';
 import type { Session } from './auth';
 
-export type Draft = { file: File; caption: string; preview: string };
+export type Draft = { file: File; caption: string };
 export type FeedClient = {
   list(signal?: AbortSignal): Promise<Post[]>;
   publish(session: Session, draft: Draft, progress: (value: number) => void): Promise<Post>;

@@ -47,7 +47,7 @@ export function useSocialFeed(client: FeedClient) {
       mediaUrl: preview, createdAt: new Date().toISOString(),
     });
     try {
-      const post = await client.publish(session, { file, caption, preview }, setProgress);
+      const post = await client.publish(session, { file, caption }, setProgress);
       setPosts((current) => mergePosts(current, [post]));
     } finally {
       setPending(null);
