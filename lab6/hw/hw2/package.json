@@ -1,0 +1,34 @@
+{
+  "name": "lab6-hw2",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @hw2/web && npm start",
+    "start": "node --env-file-if-exists=.env packages/mcp-audit-server/src/dashboard.ts",
+    "mcp": "node --env-file-if-exists=.env packages/mcp-audit-server/src/stdio.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "build": "npm run build --workspaces",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^24",
+    "eslint": "^9",
+    "eslint-plugin-react-hooks": "^7",
+    "globals": "^17",
+    "lighthouse": "^13",
+    "typescript": "~5.9.0",
+    "typescript-eslint": "^8",
+    "vitest": "^4"
+  }
+}
