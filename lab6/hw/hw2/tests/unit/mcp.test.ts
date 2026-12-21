@@ -135,3 +135,21 @@ it('distinguishes committed environment files from local or modified configurati
   expect(changed.findings.some((entry) => entry.file === '.env.local' && entry.rule === 'local-env')).toBe(true);
   expect(JSON.stringify(changed)).not.toContain('REVISED_FAKE_CREDENTIAL');
 });
+
+it('applies the reviewed native JSX changes and leaves spread props untouched', async () => {
+  const name = 'src/Feedback.tsx';
+  const original = 'export const Feedback = () => <main><h1>Form</h1><h3 id="part">Section</h3>'
+    + '<button id="save" data-qa-label="Save" />'
+    + '<button id="spread" data-qa-label="Skip" {...options} /></main>;';
+  await writeFile(join(root, name), original);
+  const reviews = reviewQueue(root, name);
+  const preview = await reviews.prepare([...repairs, { id: 'spread', tag: 'button', label: 'Skip' }]);
+  expect(preview.fixes).toBe(2);
+  expect(await readFile(join(root, name), 'utf8')).toBe(original);
+  reviews.decide(preview.proposalId, 'approve');
+  expect((await reviews.apply(preview.proposalId)).state).toBe('applied');
+  const patched = await readFile(join(root, name), 'utf8');
+  expect(patched).toContain('<h2 id="part">Section</h2>');
+  expect(patched).toContain('<button aria-label="Save" id="save"');
+  expect(patched).toContain('<button id="spread" data-qa-label="Skip" {...options} />');
+});

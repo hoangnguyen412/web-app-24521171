@@ -37,8 +37,8 @@ export async function loadConfig(): Promise<Configuration> {
   const url = env.HW2_AUDIT_URL ?? 'http://127.0.0.1:' + env.HW2_PORT + '/fixture';
   approvedUrl(url, url);
   const file = env.HW2_PATCH_FILE ?? (suppliedWorkspace ? null : 'index.html');
-  if (file && (!/\.html?$/i.test(file) || relativeName(file) === '.')) {
-    throw new ToolError('Set HW2_PATCH_FILE to one relative HTML source file.');
+  if (file && (!/\.(?:html?|[jt]sx)$/i.test(file) || relativeName(file) === '.')) {
+    throw new ToolError('Set HW2_PATCH_FILE to one relative HTML, JSX or TSX source file.');
   }
   return { port: env.HW2_PORT, root: await workspaceRoot(root), url, file,
     suppliedWorkspace, mode: env.HW2_MODE, geminiKey: env.GEMINI_API_KEY, geminiModel: env.GEMINI_MODEL };

@@ -8,6 +8,7 @@ import { ToolError } from '../errors.ts';
 import { readSource } from '../workspace.ts';
 import type { Repair } from './audit.ts';
 import { inspectCredentialLines } from './scan.ts';
+import { jsxTags } from './jsx.ts';
 
 type Node = DefaultTreeAdapterMap['node'];
 type Element = DefaultTreeAdapterMap['element'];
@@ -50,9 +51,35 @@ export function patchHtml(source: string, repairs: Repair[]) {
     } else continue;
     touched.add(repair.id);
   }
-  const updated = edits.sort((a, b) => b.start - a.start).reduce((text, edit) =>
+  return { updated: applyEdits(source, edits), fixes: touched.size };
+}
+
+function applyEdits(source: string, edits: Edit[]) {
+  return edits.sort((a, b) => b.start - a.start).reduce((text, edit) =>
     text.slice(0, edit.start) + edit.replacement + text.slice(edit.end), source);
-  return { updated, fixes: touched.size };
+}
+
+export function patchJsx(file: string, source: string, repairs: Repair[]) {
+  const tags = jsxTags(file, source);
+  const edits: Edit[] = [];
+  const touched = new Set<string>();
+  for (const repair of repairs) {
+    if (touched.has(repair.id)) continue;
+    const matches = tags.filter(({ id }) => id === repair.id);
+    const node = matches.length === 1 ? matches[0] : undefined;
+    if (!node || node.tag !== repair.tag || node.hasSpread) continue;
+    if (repair.heading && node.end !== undefined && /^h[2-6]$/.test(node.tag)
+      && repair.heading >= 1 && repair.heading < Number(node.tag[1])) {
+      edits.push({ start: node.start, end: node.start + 2, replacement: 'h' + repair.heading });
+      edits.push({ start: node.end, end: node.end + 2, replacement: 'h' + repair.heading });
+    } else if (repair.label && ['button', 'input', 'select', 'textarea'].includes(node.tag)
+      && !node.boundLabel && node.label === repair.label) {
+      const offset = node.start + node.tag.length;
+      edits.push({ start: offset, end: offset, replacement: ' aria-label="' + escapeAttribute(repair.label) + '"' });
+    } else continue;
+    touched.add(repair.id);
+  }
+  return { updated: applyEdits(source, edits), fixes: touched.size };
 }
 
 type Record = {
@@ -73,11 +100,11 @@ export function reviewQueue(root: string, file: string | null) {
 
   return {
     async prepare(repairs: Repair[]): Promise<Proposal> {
-      if (!file) throw new ToolError('No HTML source file has been approved for patching.');
+      if (!file) throw new ToolError('No HTML or JSX source file has been approved for patching.');
       const original = await readSource(root, file);
       const source = original.data.toString('utf8');
-      const { updated, fixes } = patchHtml(source, repairs);
-      if (!fixes || updated === source) throw new ToolError('No supported fixes match the approved HTML source.');
+      const { updated, fixes } = /\.html?$/i.test(file) ? patchHtml(source, repairs) : patchJsx(file, source, repairs);
+      if (!fixes || updated === source) throw new ToolError('No supported fixes match the approved source file.');
       // A unified diff includes removed lines, so check both versions before serializing a preview.
       if (inspectCredentialLines(file, source).length || inspectCredentialLines(file, updated).length) {
         throw new ToolError('This file contains a credential-like value. Review it outside the patch tool.');
