@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { resolve } from 'node:path';
-import season from '../../apps/web/public/data/season.json';
+import season from '../../apps/web/public/data/season.json' with { type: 'json' };
 
 async function capture(page: Page, name: string) {
   const directory = process.env.HW3_CAPTURE;
