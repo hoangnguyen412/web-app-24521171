@@ -1,107 +1,107 @@
 {
-  "teams": [
-    {
-      "id": "harbor",
-      "name": "Harbor Athletic",
-      "short": "HA",
-      "points": 42,
-      "gd": 19
-    },
-    {
-      "id": "united",
-      "name": "Northbridge United",
-      "short": "NU",
-      "points": 36,
-      "gd": 10
-    },
-    {
-      "id": "park",
-      "name": "Victoria Park",
-      "short": "VP",
-      "points": 32,
-      "gd": 6
-    },
-    {
-      "id": "riverside",
-      "name": "Riverside City",
-      "short": "RC",
-      "points": 26,
-      "gd": 2
-    },
-    {
-      "id": "town",
-      "name": "Eastbank Town",
-      "short": "ET",
-      "points": 20,
-      "gd": -3
-    },
-    {
-      "id": "md",
-      "name": "Man Dan FC",
-      "short": "MD",
-      "points": 14,
-      "gd": -4
-    },
-    {
-      "id": "vale",
-      "name": "South Vale",
-      "short": "SV",
-      "points": 16,
-      "gd": -11
-    },
-    {
-      "id": "rovers",
-      "name": "Old Mill Rovers",
-      "short": "OR",
-      "points": 11,
-      "gd": -15
-    }
-  ],
-  "matches": [
-    {
-      "id": "m0",
-      "revision": 1,
-      "at": "2026-11-01T15:00:00Z",
-      "opponent": "park",
-      "status": "final",
-      "goals": 2,
-      "against": 1
-    },
-    {
-      "id": "m1",
-      "revision": 1,
-      "at": "2026-11-06T15:00:00Z",
-      "opponent": "town",
-      "status": "final",
-      "goals": 1,
-      "against": 1
-    },
-    {
-      "id": "m2",
-      "revision": 1,
-      "at": "2026-11-11T15:00:00Z",
-      "opponent": "united",
-      "status": "final",
-      "goals": 0,
-      "against": 2
-    },
-    {
-      "id": "m3",
-      "revision": 1,
-      "at": "2026-11-16T15:00:00Z",
-      "opponent": "harbor",
-      "status": "final",
-      "goals": 1,
-      "against": 3
-    },
-    {
-      "id": "m4",
-      "revision": 1,
-      "at": "2026-11-21T15:00:00Z",
-      "opponent": "riverside",
-      "status": "final",
-      "goals": 0,
-      "against": 1
-    }
-  ]
+    "teams":  [
+                  {
+                      "id":  "harbor",
+                      "name":  "Harbor Athletic",
+                      "short":  "HA",
+                      "points":  42,
+                      "gd":  19
+                  },
+                  {
+                      "id":  "united",
+                      "name":  "Northbridge United",
+                      "short":  "NU",
+                      "points":  36,
+                      "gd":  10
+                  },
+                  {
+                      "id":  "park",
+                      "name":  "Victoria Park",
+                      "short":  "VP",
+                      "points":  32,
+                      "gd":  6
+                  },
+                  {
+                      "id":  "riverside",
+                      "name":  "Riverside City",
+                      "short":  "RC",
+                      "points":  26,
+                      "gd":  2
+                  },
+                  {
+                      "id":  "town",
+                      "name":  "Eastbank Town",
+                      "short":  "ET",
+                      "points":  20,
+                      "gd":  -3
+                  },
+                  {
+                      "id":  "md",
+                      "name":  "Man Dan FC",
+                      "short":  "MD",
+                      "points":  12,
+                      "gd":  -4
+                  },
+                  {
+                      "id":  "vale",
+                      "name":  "South Vale",
+                      "short":  "SV",
+                      "points":  17,
+                      "gd":  -11
+                  },
+                  {
+                      "id":  "rovers",
+                      "name":  "Old Mill Rovers",
+                      "short":  "OR",
+                      "points":  11,
+                      "gd":  -15
+                  }
+              ],
+    "matches":  [
+                    {
+                        "id":  "m0",
+                        "revision":  1,
+                        "at":  "2026-11-01T15:00:00Z",
+                        "opponent":  "park",
+                        "status":  "final",
+                        "goals":  2,
+                        "against":  1
+                    },
+                    {
+                        "id":  "m1",
+                        "revision":  1,
+                        "at":  "2026-11-06T15:00:00Z",
+                        "opponent":  "town",
+                        "status":  "final",
+                        "goals":  1,
+                        "against":  1
+                    },
+                    {
+                        "id":  "m2",
+                        "revision":  1,
+                        "at":  "2026-11-11T15:00:00Z",
+                        "opponent":  "united",
+                        "status":  "final",
+                        "goals":  0,
+                        "against":  2
+                    },
+                    {
+                        "id":  "m3",
+                        "revision":  1,
+                        "at":  "2026-11-16T15:00:00Z",
+                        "opponent":  "harbor",
+                        "status":  "final",
+                        "goals":  1,
+                        "against":  3
+                    },
+                    {
+                        "id":  "m4",
+                        "revision":  1,
+                        "at":  "2026-11-21T15:00:00Z",
+                        "opponent":  "riverside",
+                        "status":  "final",
+                        "goals":  0,
+                        "against":  1
+                    }
+                ]
 }
