@@ -24,7 +24,8 @@ test('demo dashboard, standings, stories, matchday burst and disabled telemetry'
   await capture(page, '02-streak-and-standings');
   await page.getByRole('link', { name: 'Results' }).click();
   await expect(page.getByRole('heading', { name: 'Match history' })).toBeVisible();
-  await capture(page, '03-match-history');
+  const directory = process.env.HW3_CAPTURE;
+  if (directory) await page.locator('#matches').screenshot({ path: resolve(directory, '03-match-history.png') });
   await page.getByRole('link', { name: 'Stories' }).click();
   const next = page.getByRole('button', { name: 'Next story' });
   await next.focus();
