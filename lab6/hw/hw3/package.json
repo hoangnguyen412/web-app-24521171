@@ -1,0 +1,33 @@
+{
+  "name": "lab6-hw3",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @hw3/web",
+    "build": "npm run build -w @hw3/web",
+    "preview": "npm run preview -w @hw3/web",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^24",
+    "@axe-core/playwright": "^4",
+    "eslint": "^9",
+    "eslint-plugin-react-hooks": "^7",
+    "globals": "^17",
+    "lighthouse": "^13",
+    "typescript": "~5.9.0",
+    "typescript-eslint": "^8",
+    "vitest": "^4"
+  }
+}
