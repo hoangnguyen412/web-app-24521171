@@ -1,0 +1,24 @@
+{
+  "name": "@hw1/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --import tsx --watch src/index.ts",
+    "start": "node --env-file-if-exists=.env dist/index.mjs",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/index.mjs"
+  },
+  "dependencies": {
+    "cloudinary": "^2",
+    "express": "^5",
+    "firebase-admin": "^13",
+    "helmet": "^8",
+    "mongoose": "^8",
+    "pusher": "^5",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@types/express": "^5",
+    "esbuild": "^0.27",
+    "tsx": "^4"
+  }
+}

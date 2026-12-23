@@ -1,0 +1,26 @@
+{
+  "name": "@hw1/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5177 --strictPort",
+    "dev:demo": "vite --mode hw1-demo --host 127.0.0.1 --port 5177 --strictPort",
+    "build": "vite build",
+    "build:demo": "vite build --mode hw1-demo",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "firebase": "^12",
+    "lucide-react": "^0.577",
+    "pusher-js": "^8",
+    "react": "^19",
+    "react-dom": "^19",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5",
+    "vite": "8"
+  }
+}
