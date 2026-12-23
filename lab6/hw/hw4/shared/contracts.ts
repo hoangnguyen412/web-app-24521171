@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 export const mediaTypes = ['image/jpeg', 'image/png', 'image/webp'] as const;
 export const maxImageBytes = 5 * 1024 * 1024;
+export const mediaFormats = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' } as const;
 export const uploadTtl = 3600;
 export const feedChannel = 'hw4-evidence-feed';
 export const postCreatedEvent = 'post-created';
@@ -28,12 +29,18 @@ export const signedUploadSchema = z.object({
   cloudName: z.string().regex(/^[a-zA-Z0-9_-]+$/),
   apiKey: z.string().min(1),
   folder: z.literal('evidence-feed'),
-  timestamp: z.number().int(),
+  timestamp: z.number().int().positive(),
   ttl: z.literal(uploadTtl),
-  signature: z.string().min(1),
+  signature: z.string().regex(/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/),
   publicId: z.string().startsWith('evidence-feed/'),
   allowedFormats: z.enum(['jpg', 'png', 'webp']),
-});
+}).refine((ticket) => ticket.publicId === ticket.folder + '/' + ticket.uploadId, 'Invalid signed asset ID.');
 export type SignedUpload = z.infer<typeof signedUploadSchema>;
 export type MediaInput = z.infer<typeof mediaInputSchema>;
 export type Post = z.infer<typeof postSchema>;
+
+export function assertFreshUpload(ticket: SignedUpload, now = Date.now()) {
+  if (now >= (ticket.timestamp + ticket.ttl) * 1000) {
+    throw new Error('The upload signature expired. Select Publish photo to get a new one.');
+  }
+}

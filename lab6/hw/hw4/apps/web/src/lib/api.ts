@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import {
-  mediaInputSchema, postSchema, publishSchema, signedUploadSchema, type SignedUpload,
+  assertFreshUpload, mediaFormats, mediaInputSchema, postSchema, publishSchema, signedUploadSchema, type SignedUpload,
 } from '../../../../shared/contracts';
 import type { FeedClient } from './feed';
 
@@ -18,7 +18,8 @@ function upload(ticket: SignedUpload, file: File, progress: (value: number) => v
   form.set('file', file);
   form.set('api_key', ticket.apiKey);
   form.set('timestamp', String(ticket.timestamp));
-  form.set('public_id', ticket.publicId);
+  form.set('folder', ticket.folder);
+  form.set('public_id', ticket.uploadId);
   form.set('overwrite', 'false');
   form.set('allowed_formats', ticket.allowedFormats);
   form.set('signature', ticket.signature);
@@ -49,6 +50,8 @@ export const apiFeed: FeedClient = {
     const headers = { 'Content-Type': 'application/json', Authorization: 'Bearer ' + await session.token() };
     const sign = await fetch('/api/v2/media/sign', { method: 'POST', headers, body: JSON.stringify(input) });
     const ticket = signedUploadSchema.parse(await json(sign));
+    assertFreshUpload(ticket);
+    if (ticket.allowedFormats !== mediaFormats[input.mime]) throw new Error('The signature does not match this image type.');
     await upload(ticket, draft.file, progress);
     progress(100);
     const payload = publishSchema.parse({ uploadId: ticket.uploadId, caption: draft.caption });
