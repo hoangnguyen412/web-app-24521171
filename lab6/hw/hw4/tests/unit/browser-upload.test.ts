@@ -7,7 +7,7 @@ it('uses native FormData for storage and sends only metadata to Express', async 
   const uploadId = '95d91c9c-75aa-44de-8d30-08454db1218b';
   const upload = {
     uploadId, cloudName: 'test-cloud', apiKey: 'test-key', folder: 'evidence-feed',
-    timestamp: 1779105600, ttl: 3600, signature: 'fixture-signature',
+    timestamp: Math.floor(Date.now() / 1000), ttl: 3600, signature: 'a'.repeat(40),
     publicId: 'evidence-feed/' + uploadId, allowedFormats: 'webp',
   };
   const post = {
@@ -43,7 +43,9 @@ it('uses native FormData for storage and sends only metadata to Express', async 
   expect(open).toHaveBeenCalledExactlyOnceWith('POST', 'https://api.cloudinary.com/v1_1/test-cloud/image/upload');
   expect(sentForms[0]).toBeInstanceOf(FormData);
   expect(sentForms[0]?.get('file')).toBe(file);
-  expect(sentForms[0]?.get('public_id')).toBe(upload.publicId);
+  expect(sentForms[0]?.get('public_id')).toBe(upload.uploadId);
+  expect(sentForms[0]?.get('folder')).toBe(upload.folder);
+  expect(sentForms[0]?.get('timestamp')).toBe(String(upload.timestamp));
   expect(sentForms[0]?.get('overwrite')).toBe('false');
   expect(sentForms[0]?.get('allowed_formats')).toBe('webp');
   expect(progress.mock.calls).toEqual([[50], [100]]);
@@ -52,4 +54,21 @@ it('uses native FormData for storage and sends only metadata to Express', async 
     ['/api/v2/media/sign', { method: 'POST', headers, body: JSON.stringify({ mime: file.type, bytes: file.size }) }],
     ['/api/v2/posts', { method: 'POST', headers, body: JSON.stringify({ uploadId, caption: 'Sample photo' }) }],
   ]);
+});
+
+it('never starts XHR or posts metadata after an expired signature', async () => {
+  const uploadId = '95d91c9c-75aa-44de-8d30-08454db1218b';
+  const sign = vi.fn().mockResolvedValue(Response.json({
+    uploadId, cloudName: 'test-cloud', apiKey: 'test-key', folder: 'evidence-feed',
+    timestamp: Math.floor(Date.now() / 1000) - 3600, ttl: 3600, signature: 'a'.repeat(40),
+    publicId: 'evidence-feed/' + uploadId, allowedFormats: 'webp',
+  }));
+  const xhr = vi.fn();
+  vi.stubGlobal('fetch', sign);
+  vi.stubGlobal('XMLHttpRequest', xhr);
+  await expect(apiFeed.publish({ name: 'Demo', token: async () => 'test-token' },
+    { file: new File(['image'], 'sample.webp', { type: 'image/webp' }), caption: 'Fixture' }, vi.fn()))
+    .rejects.toThrow('signature expired');
+  expect(xhr).not.toHaveBeenCalled();
+  expect(sign).toHaveBeenCalledOnce();
 });

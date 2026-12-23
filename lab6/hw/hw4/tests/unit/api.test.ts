@@ -29,7 +29,7 @@ beforeEach(async () => {
     media: {
       sign: ({ uploadId }, timestamp) => ({
         uploadId, timestamp, cloudName: 'sample', apiKey: 'sample', folder: 'evidence-feed',
-        publicId: 'evidence-feed/' + uploadId, signature: 'fixture-signature', ttl: uploadTtl,
+        publicId: 'evidence-feed/' + uploadId, signature: 'a'.repeat(40), ttl: uploadTtl,
         allowedFormats: 'jpg',
       }),
       verify: mediaVerify,
@@ -131,4 +131,23 @@ describe('signed media API on loopback', () => {
     expect(notify).toHaveBeenCalledExactlyOnceWith(post);
     expect(await (await fetch(endpoint + '/posts')).json()).toEqual([post]);
   });
+});
+
+it('serves both signing aliases with the same authentication and validation', async () => {
+  for (const path of ['/api/v2/sign-cloudinary', '/sign-cloudinary']) {
+    const url = new URL(path, endpoint);
+    const send = (body: unknown, token?: string) => fetch(url, {
+      method: 'POST', body: JSON.stringify(body),
+      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+    });
+    expect((await send(metadata)).status).toBe(401);
+    expect((await send(metadata, 'invalid')).status).toBe(401);
+    expect((await send({ ...metadata, folder: 'user-controlled' }, 'fixture-alice')).status).toBe(400);
+    const response = await send(metadata, 'fixture-alice');
+    expect(response.status).toBe(201);
+    expect(response.headers.get('cache-control')).toBe('no-store');
+    const signed = signedUploadSchema.parse(await response.json());
+    expect(signed.folder).toBe('evidence-feed');
+    expect(tickets.get(signed.uploadId)?.expiresAt.getTime()).toBe((signed.timestamp + 3600) * 1000);
+  }
 });

@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { resolve } from 'node:path';
 
-const reportDirectory = process.env.HW1_CAPTURE;
+const reportDirectory = process.env.HW4_CAPTURE;
 const image = resolve('apps/web/src/assets/waterfront.webp');
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
@@ -31,7 +31,7 @@ test('desktop feed, sign in and registration, keyboard stories, and review toggl
   });
   await page.goto('/');
   await expect(page.getByRole('article')).toHaveCount(5);
-  await capture(page, '03-newsfeed');
+  await capture(page, '01-newsfeed');
   await audit(page);
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
@@ -46,21 +46,23 @@ test('desktop feed, sign in and registration, keyboard stories, and review toggl
   await page.getByRole('button', { name: 'Previous stories' }).click();
 
   const card = page.getByRole('article').first();
-  const review = card.getByRole('button', { name: 'Mark as reviewed' });
+  const review = card.getByRole('button', { name: /^(Verify Evidence|Evidence Verified)$/ });
   await review.focus();
   await page.keyboard.press('Space');
   await expect(review).toHaveAttribute('aria-pressed', 'true');
   await card.scrollIntoViewIfNeeded();
   await page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
-  await capture(page, '04-reviewed-post');
+  await expect(review).toHaveAccessibleName('Evidence Verified');
+  await capture(page, '06-verified');
+  await review.focus();
+  await page.keyboard.press('Space');
+  await expect(review).toHaveAttribute('aria-pressed', 'false');
 
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   await expect(page.getByLabel('Email address')).toBeFocused();
-  await capture(page, '01-login');
   await audit(page);
   await page.getByRole('button', { name: 'Create an account' }).click();
   await expect(page.getByRole('heading', { name: 'Create an account' })).toBeVisible();
-  await capture(page, '02-register');
   await audit(page);
   await page.getByRole('button', { name: 'Create account', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('valid email');
@@ -79,23 +81,25 @@ test('upload validates files, shows progress, publishes one post and rolls back 
   await page.getByRole('button', { name: 'New post' }).first().click();
   const dialog = page.getByRole('dialog', { name: 'Publish a photo' });
   await expect(dialog).toBeVisible();
-  await capture(page, '05-upload-modal');
+  await capture(page, '02-upload-modal');
   await audit(page);
   await dialog.locator('input[type=file]').setInputFiles({
     name: 'invalid.txt', mimeType: 'text/plain', buffer: Buffer.from('text'),
   });
   await expect(dialog.getByRole('alert')).toContainText('Choose a JPG');
   await dialog.locator('input[type=file]').setInputFiles(image);
-  await dialog.getByLabel('Caption').fill('Sample waterfront upload for HW1.');
+  await expect(dialog.getByAltText('Selected image preview')).toBeVisible();
+  await capture(page, '03-preview');
+  await dialog.getByLabel('Caption').fill('Sample waterfront upload for HW4.');
   await dialog.getByRole('button', { name: 'Publish photo' }).click();
   await expect(dialog.getByRole('progressbar')).toBeVisible();
   await expect(dialog.getByRole('progressbar')).toHaveAttribute('value', /^[1-9][0-9]$/);
-  await capture(page, '06-upload-progress');
+  await capture(page, '04-upload-progress');
   await expect(dialog).toHaveCount(0);
-  const published = page.getByRole('article').filter({ hasText: 'Sample waterfront upload for HW1.' });
+  const published = page.getByRole('article').filter({ hasText: 'Sample waterfront upload for HW4.' });
   await expect(published).toHaveCount(1);
   await published.scrollIntoViewIfNeeded();
-  await capture(page, '07-published-post');
+  await capture(page, '05-published-post');
 
   await page.getByRole('button', { name: 'New post' }).first().click();
   await dialog.locator('input[type=file]').setInputFiles({
@@ -119,6 +123,6 @@ test('mobile feed has no horizontal overflow and passes automated accessibility 
   await expect(page.getByRole('article')).toHaveCount(5);
   await expect(page.getByText('Illustrative posts and images. Demo only.')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
-  await capture(page, '08-mobile');
+  await capture(page, '07-mobile');
   await audit(page);
 });
