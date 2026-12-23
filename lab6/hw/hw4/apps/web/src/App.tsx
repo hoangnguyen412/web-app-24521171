@@ -117,7 +117,7 @@ export function App({ auth, client, demo, artwork }: {
         </button>}
       </aside>
     </div>}
-    {showUpload && session && <UploadModal progress={feed.progress} onClose={() => setShowUpload(false)}
+    {showUpload && session && <UploadModal demo={demo} progress={feed.progress} onClose={() => setShowUpload(false)}
       onPublish={async (file, caption) => {
         await feed.publish(session, file, caption);
         setNotice(demo ? 'Photo published in demo mode.' : 'Photo published.');

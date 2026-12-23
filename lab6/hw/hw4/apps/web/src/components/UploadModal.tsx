@@ -1,12 +1,20 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { ImagePlus, X } from 'lucide-react';
 import { captionSchema, mediaInputSchema, mediaTypes } from '../../../../shared/contracts';
 import { Modal } from './Modal';
 
-export function UploadModal({ onClose, onPublish, progress }: {
-  onClose: () => void; onPublish: (file: File, caption: string) => Promise<void>; progress: number | null;
+export function UploadModal({ onClose, onPublish, progress, demo }: {
+  onClose: () => void; onPublish: (file: File, caption: string) => Promise<void>; progress: number | null; demo: boolean;
 }) {
   const [file, setFile] = useState<File | null>(null);
+  const [preview, setPreview] = useState('');
+  useEffect(() => {
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    setPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+
   const [error, setError] = useState('');
   const busy = progress !== null;
 
@@ -28,7 +36,7 @@ export function UploadModal({ onClose, onPublish, progress }: {
   return <Modal title="Publish a photo" onClose={() => { if (!busy) onClose(); }}>
     <button type="button" className="icon-button dialog-close" onClick={onClose} disabled={busy}
       aria-label="Close upload"><X size={20} aria-hidden="true" /></button>
-    <p>Choose an image and add context for people reading the archive.</p>
+    <p>{demo ? 'Demo upload. Transfer progress is simulated in this tab.' : 'Your browser sends the image directly to Cloudinary using a signed upload.'}</p>
     <form onSubmit={submit} noValidate>
       <label className="file-picker" htmlFor="photo">
         <ImagePlus aria-hidden="true" size={24} />
@@ -39,6 +47,7 @@ export function UploadModal({ onClose, onPublish, progress }: {
         aria-describedby="file-hint" onChange={(event) => {
           const candidate = event.currentTarget.files?.[0];
           setError('');
+          setPreview('');
           if (!candidate) { setFile(null); return; }
           const metadata = mediaInputSchema.safeParse({ mime: candidate.type, bytes: candidate.size });
           if (!metadata.success) {
@@ -49,12 +58,15 @@ export function UploadModal({ onClose, onPublish, progress }: {
           }
           setFile(candidate);
         }} />
+      {preview && <figure className="upload-preview">
+        <img src={preview} alt="Selected image preview" />
+      </figure>}
       <label htmlFor="caption">Caption</label>
       <textarea id="caption" name="caption" placeholder="Describe what this photo shows" rows={3}
         maxLength={500} disabled={busy} />
       {error && <p className="form-error" role="alert">{error}</p>}
       {progress !== null && <div className="progress">
-        <label htmlFor="upload-progress">{progress === 100 ? 'Saving post…' : 'Uploading photo · ' + progress + '%'}</label>
+        <label htmlFor="upload-progress">{progress === 100 ? 'Saving evidence metadata…' : 'Uploading photo · ' + progress + '%'}</label>
         <progress id="upload-progress" max="100" value={progress} />
       </div>}
       <div className="dialog-actions">
