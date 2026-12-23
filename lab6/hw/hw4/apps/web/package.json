@@ -1,12 +1,12 @@
 {
-  "name": "@hw1/web",
+  "name": "@hw4/web",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 5177 --strictPort",
-    "dev:demo": "vite --mode hw1-demo --host 127.0.0.1 --port 5177 --strictPort",
+    "dev": "vite --host 127.0.0.1 --port 5184 --strictPort",
+    "dev:demo": "vite --mode hw4-demo --host 127.0.0.1 --port 5184 --strictPort",
     "build": "vite build",
-    "build:demo": "vite build --mode hw1-demo",
+    "build:demo": "vite build --mode hw4-demo",
     "preview": "vite preview"
   },
   "dependencies": {

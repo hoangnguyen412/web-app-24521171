@@ -8,7 +8,7 @@ if (!container) throw new Error('Missing application mount point.');
 const root = createRoot(container);
 
 try {
-  if (import.meta.env.MODE === 'hw1-demo') {
+  if (import.meta.env.MODE === 'hw4-demo') {
     const [{ demoAuth }, { demoFeed, demoArtwork }] = await Promise.all([
       import('./lib/demoAuth'), import('./lib/demoFeed'),
     ]);

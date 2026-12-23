@@ -3,7 +3,7 @@ import { z } from 'zod';
 export const mediaTypes = ['image/jpeg', 'image/png', 'image/webp'] as const;
 export const maxImageBytes = 5 * 1024 * 1024;
 export const uploadTtl = 3600;
-export const feedChannel = 'hw1-evidence-feed';
+export const feedChannel = 'hw4-evidence-feed';
 export const postCreatedEvent = 'post-created';
 export const mediaInputSchema = z.strictObject({
   mime: z.enum(mediaTypes, { error: 'Choose a JPG, PNG or WebP image.' }),

@@ -3,6 +3,6 @@ import { defineConfig } from 'vite';
 
 export default defineConfig(({ mode }) => ({
   plugins: [react()],
-  server: { proxy: { '/api': 'http://127.0.0.1:3071' } },
-  build: { outDir: mode === 'hw1-demo' ? 'dist/demo' : 'dist/production' },
+  server: { proxy: { '/api': 'http://127.0.0.1:3074' } },
+  build: { outDir: mode === 'hw4-demo' ? 'dist/demo' : 'dist/production' },
 }));
