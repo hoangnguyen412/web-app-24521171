@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Check, Eye, Image as ImageIcon } from 'lucide-react';
 import type { Post } from '../../../../shared/contracts';
 
@@ -10,6 +10,7 @@ interface PostCardProps {
 }
 
 export function EvidencePostCard({ post, pending }: PostCardProps) {
+  const scope = useId();
   const [verified, setVerified] = useState(false);
   return <article className="post-card">
     <header className="post-header">
@@ -26,12 +27,12 @@ export function EvidencePostCard({ post, pending }: PostCardProps) {
     <img className="post-image" src={post.mediaUrl} alt={post.caption} loading="lazy"
       width="1120" height="620" />
     <footer className="post-footer">
-      <button type="button" className="review-button" aria-pressed={verified}
+      <button type="button" className="review-button" aria-pressed={verified} aria-describedby={scope}
         disabled={pending} onClick={() => setVerified(!verified)}>
         {verified ? <Check size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
         {verified ? 'Evidence Verified' : 'Verify Evidence'}
       </button>
-      <span>{verified ? 'Local review recorded. Authenticity is unconfirmed.' : 'Local review only'}</span>
+      <span id={scope}>{verified ? 'Local review recorded. Authenticity is unconfirmed.' : 'Local review only'}</span>
     </footer>
   </article>;
 }
