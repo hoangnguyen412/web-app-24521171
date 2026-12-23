@@ -1,8 +1,5 @@
-# HW1 AI failure audit
+# HW4 AI failure audit
 
-| Observed failure | Cause | Repair | Verification |
-| --- | --- | --- | --- |
-| Initial typecheck reported TS2769 for the React plugin in vite.config.ts. | The HW1 web workspace resolved Vite 7 while the root test dependency resolved Vite 8. The plugin and the configuration imported incompatible Vite types. | Aligned the web workspace with Vite 8 and refreshed the lockfile. | npm run typecheck and both production and demo builds passed. |
-| The first HW1 Vitest run exited with “No test files found.” | Vitest discovered the ancestor Lab 6 config, whose include pattern only matches Exercise 3. | Added an HW1-local config for tests/unit. | npm test discovers the HW1 suites and passes. |
-| First attempt to start Lighthouse's preview server exited with a Vite command-lock error. | Playwright already ran a preview of the same Vite project. | Waited for Playwright to release its server and then started the audit preview. | Lighthouse completed on desktop and mobile and reported 100/100 for Accessibility. |
-| The report rendering attempt failed with missing pdf2image, then the Word automation export stalled. | The packaged renderer lacked dependencies on this Windows host. The fallback Word process held the report open without completing the export. | Stopped the task-owned Word process and used the independent Aspose layout preview. Adjusted screenshot widths after a preview showed the final image row wrapping. | The final preview shows four pages with all nine images within the margins. The DOCX contains only the HW1 bullet and byte-identical screenshots. |
+| Observed failure | Cause | Repair and verification |
+| --- | --- | --- |
+| The first attempt to start the MongoDB integration fixture through a shell-launched helper was rejected by the execution environment. | The launch and cleanup command was blocked before the test ran. | Moved startup into the test using Node child_process.spawn with a random loopback port and a fresh temporary data directory. The test passed on MongoDB 8.2.6 and reconnected to confirm metadata persistence. |
