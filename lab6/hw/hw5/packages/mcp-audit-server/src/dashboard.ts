@@ -36,7 +36,7 @@ export async function createDashboard(config: Configuration) {
   app.use('/api', (req, res, next) => {
     res.set('Cache-Control', 'no-store');
     if (req.method !== 'GET' && (req.method !== 'POST' || req.get('origin') !== origin
-      || req.get('x-hw2-form') !== csrf || !req.is('application/json'))) {
+      || req.get('x-hw5-form') !== csrf || !req.is('application/json'))) {
       res.status(403).json({ error: 'The dashboard request could not be verified.' });
       return;
     }
@@ -110,7 +110,7 @@ export async function createDashboard(config: Configuration) {
     } else if (error instanceof ToolError) {
       res.status(422).json({ error: detail(error) });
     } else {
-      process.stderr.write('HW2: a dashboard request failed.\n');
+      process.stderr.write('HW5: a dashboard request failed.\n');
       res.status(500).json({ error: detail(error) });
     }
   };
@@ -123,9 +123,9 @@ async function main() {
     const config = await loadConfig();
     const dashboard = await createDashboard(config);
     const server = dashboard.app.listen(config.port, '127.0.0.1',
-      () => process.stderr.write('HW2 dashboard at http://127.0.0.1:' + config.port + '/\n'));
+      () => process.stderr.write('HW5 dashboard at http://127.0.0.1:' + config.port + '/\n'));
     server.on('error', () => {
-      process.stderr.write('HW2: could not listen on the configured port.\n');
+      process.stderr.write('HW5: could not listen on the configured port.\n');
       void dashboard.close();
       process.exitCode = 1;
     });
@@ -133,7 +133,7 @@ async function main() {
       process.once(signal, () => server.close(() => { void dashboard.close(); }));
     }
   } catch (error) {
-    process.stderr.write('HW2: ' + detail(error) + '\n');
+    process.stderr.write('HW5: ' + detail(error) + '\n');
     process.exitCode = 1;
   }
 }

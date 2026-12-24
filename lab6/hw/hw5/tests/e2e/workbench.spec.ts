@@ -1,8 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import { resolve } from 'node:path';
 
-const origin = 'http://127.0.0.1:4312';
-const evidence = process.env.HW2_CAPTURE;
+const origin = 'http://127.0.0.1:4315';
+const evidence = process.env.HW5_CAPTURE;
 async function capture(page: Page, name: string) {
   if (evidence) await page.screenshot({ path: resolve(evidence, name + '.png') });
 }
@@ -14,8 +14,8 @@ test('loopback dashboard rejects foreign origins and missing approval headers', 
   const setup = await request.get('/api/state');
   const { csrf } = await setup.json();
   const response = await request.post('/api/audit', {
-    headers: { Origin: origin, 'X-HW2-Form': csrf },
-    data: { url: 'http://127.0.0.1:4312/another-route' },
+    headers: { Origin: origin, 'X-HW5-Form': csrf },
+    data: { url: 'http://127.0.0.1:4315/another-route' },
   });
   expect(response.status()).toBe(422);
   expect(await response.json()).toMatchObject({ error: expect.stringMatching(/operator-approved/) });

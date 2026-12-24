@@ -33,7 +33,7 @@ export function approvedUrl(raw: string, allowed: string) {
 
 export async function auditRoute(url: URL, auditId: string): Promise<Evidence> {
   const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH });
-  const client = new Client({ name: 'hw2-accessibility', version: '1.0.0' });
+  const client = new Client({ name: 'hw5-accessibility', version: '1.0.0' });
   try {
     const context = await browser.newContext({ serviceWorkers: 'block', bypassCSP: true, acceptDownloads: false });
     await context.routeWebSocket('**/*', (socket) => socket.close());

@@ -1,5 +1,5 @@
 {
-  "name": "@hw2/mcp-audit-server",
+  "name": "@hw5/mcp-audit-server",
   "private": true,
   "type": "module",
   "scripts": {

@@ -17,7 +17,7 @@ const localUsage: LanguageModelV4Usage = {
 export function localPlan(next: (step: number) => { name: ToolName; args: Record<string, unknown> } | undefined): LanguageModelV4 {
   let step = 0;
   return {
-    specificationVersion: 'v4', provider: 'hw2-local-scenario', modelId: 'scripted-qa', supportedUrls: {},
+    specificationVersion: 'v4', provider: 'hw5-local-scenario', modelId: 'scripted-qa', supportedUrls: {},
     async doGenerate() {
       const action = next(++step);
       const content: LanguageModelV4Content[] = action ? [{
@@ -113,6 +113,6 @@ export async function runAgent(
     run.state = run.proposal ? 'awaiting-review' : run.steps.some((step) => step.status === 'Tool error') ? 'failed' : 'complete';
   } catch {
     run.state = 'failed';
-    process.stderr.write('HW2: QA agent run failed.\n');
+    process.stderr.write('HW5: QA agent run failed.\n');
   }
 }

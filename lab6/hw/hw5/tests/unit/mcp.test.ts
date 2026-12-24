@@ -22,13 +22,13 @@ let root: string;
 let config: Configuration;
 
 beforeEach(async () => {
-  root = await workspaceRoot(await mkdtemp(join(tmpdir(), 'hw2-contract-')));
+  root = await workspaceRoot(await mkdtemp(join(tmpdir(), 'hw5-contract-')));
   await mkdir(join(root, 'src'));
   await writeFile(join(root, 'src', 'keys.ts'), 'const API_KEY = "' + planted + '";\n');
   await writeFile(join(root, '.env.local'), 'SERVICE_TOKEN=' + planted + '\n');
   await writeFile(join(root, 'index.html'), source);
-  config = { root, url: 'http://127.0.0.1:4312/fixture', file: 'index.html', mode: 'demo',
-    port: 4312, geminiModel: 'fixture', suppliedWorkspace: true };
+  config = { root, url: 'http://127.0.0.1:4315/fixture', file: 'index.html', mode: 'demo',
+    port: 4315, geminiModel: 'fixture', suppliedWorkspace: true };
 });
 afterEach(async () => { await rm(root, { recursive: true, force: true }); });
 
@@ -39,7 +39,7 @@ function services() {
 it('registers typed tools over stdio, masks values, and survives tool errors', async () => {
   const transport = new StdioClientTransport({
     command: process.execPath, args: ['packages/mcp-audit-server/src/stdio.ts'],
-    env: { HW2_WORKSPACE: root, HW2_AUDIT_URL: config.url, HW2_MODE: 'demo' }, stderr: 'pipe',
+    env: { HW5_WORKSPACE: root, HW5_AUDIT_URL: config.url, HW5_MODE: 'demo' }, stderr: 'pipe',
   });
   const client = new Client({ name: 'contract-tests', version: '1.0.0' });
   const errors: Error[] = [];
@@ -126,7 +126,7 @@ it('distinguishes committed environment files from local or modified configurati
   const git = (...args: string[]) => execFileSync('git', args, { cwd: root, stdio: 'ignore' });
   git('init', '--quiet');
   git('add', '-f', '.env.local');
-  git('-c', 'user.name=HW2 Fixture', '-c', 'user.email=fixture@example.test', '-c', 'commit.gpgSign=false',
+  git('-c', 'user.name=HW5 Fixture', '-c', 'user.email=fixture@example.test', '-c', 'commit.gpgSign=false',
     'commit', '--quiet', '-m', 'Fixture baseline');
   const committed = await scanWorkspace(root, '.');
   expect(committed.findings.some((entry) => entry.file === '.env.local' && entry.rule === 'local-env')).toBe(false);

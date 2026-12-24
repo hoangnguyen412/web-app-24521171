@@ -137,7 +137,7 @@ export function reviewQueue(root: string, file: string | null) {
       try {
         const { path, data } = await readSource(root, record.proposal.file);
         if (!data.equals(record.before)) throw new ToolError('Source changed since review. Generate a fresh preview.');
-        temporary = join(dirname(path), '.' + basename(path) + '.hw2-' + randomUUID());
+        temporary = join(dirname(path), '.' + basename(path) + '.hw5-' + randomUUID());
         const { mode } = await lstat(path);
         await writeFile(temporary, record.updated, { flag: 'wx', mode: mode & 0o777 });
         const latest = await readSource(root, record.proposal.file);

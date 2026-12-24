@@ -5,7 +5,7 @@ export async function request<S extends z.ZodType>(
 ): Promise<z.infer<S>> {
   const response = await fetch('/api/' + path, options ? {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-HW2-Form': options.csrf },
+    headers: { 'Content-Type': 'application/json', 'X-HW5-Form': options.csrf },
     body: JSON.stringify(options.body),
   } : { signal });
   const data: unknown = await response.json();

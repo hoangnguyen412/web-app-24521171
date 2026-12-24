@@ -10,6 +10,6 @@ try {
   const server = createToolServer({ ...config, evidence: evidenceStore(), reviews });
   await server.connect(new StdioServerTransport());
 } catch (error) {
-  process.stderr.write('HW2 MCP: ' + detail(error) + '\n');
+  process.stderr.write('HW5 MCP: ' + detail(error) + '\n');
   process.exitCode = 1;
 }

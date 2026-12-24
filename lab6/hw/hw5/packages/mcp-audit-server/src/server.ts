@@ -46,7 +46,7 @@ export function createToolServer(context: ToolContext, reviewChannel = false) {
         const structuredContent = outputSchema.parse(await run(inputSchema.parse(input))) as Record<string, unknown>;
         return { structuredContent, content: [{ type: 'text', text: JSON.stringify(structuredContent) }] };
       } catch (error) {
-        if (!(error instanceof ToolError)) process.stderr.write('HW2 MCP: a tool failed.\n');
+        if (!(error instanceof ToolError)) process.stderr.write('HW5 MCP: a tool failed.\n');
         return { isError: true, content: [{ type: 'text', text: detail(error) }] };
       }
     });
@@ -69,7 +69,7 @@ export function createToolServer(context: ToolContext, reviewChannel = false) {
 
 export async function connectTools(context: ToolContext, reviewChannel = false) {
   const server = createToolServer(context, reviewChannel);
-  const client = new Client({ name: 'hw2-workbench', version: '1.0.0' });
+  const client = new Client({ name: 'hw5-workbench', version: '1.0.0' });
   const [serverSide, clientSide] = InMemoryTransport.createLinkedPair();
   await server.connect(serverSide);
   await client.connect(clientSide);

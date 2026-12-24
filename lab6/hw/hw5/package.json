@@ -1,5 +1,5 @@
 {
-  "name": "lab6-hw2",
+  "name": "lab6-hw5",
   "private": true,
   "type": "module",
   "engines": {
@@ -10,7 +10,7 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "npm run build -w @hw2/web && npm start",
+    "dev": "npm run build -w @hw5/web && npm start",
     "start": "node --env-file-if-exists=.env packages/mcp-audit-server/src/dashboard.ts",
     "mcp": "node --env-file-if-exists=.env packages/mcp-audit-server/src/stdio.ts",
     "typecheck": "tsc --noEmit",

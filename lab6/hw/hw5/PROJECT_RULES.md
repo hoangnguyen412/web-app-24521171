@@ -1,4 +1,4 @@
-# Lab 6 HW2 project rules
+# Lab 6 HW5 project rules
 
 The Homework 2 specification defines the project. The Homework 5 Code Contract covers the same three MCP tools, read-only annotations and approval rules. The evaluation rubric provides the QA checks and the repo tree places the server under packages/mcp-audit-server. The dashboard is in apps/web.
 
