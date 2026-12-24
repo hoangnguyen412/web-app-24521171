@@ -44,6 +44,7 @@ export function Workbench() {
   const [scan, setScan] = useState<Scan | null>(null);
   const [audit, setAudit] = useState<Audit | null>(null);
   const [run, setRun] = useState<Run | null>(null);
+  const [afterPatch, setAfterPatch] = useState<{ proposalId: string; audit: Audit } | null>(null);
   const [proposal, setProposal] = useState<Proposal | null>(null);
   const [review, setReview] = useState(false);
   const runId = run?.state === 'running' ? run.id : null;
@@ -122,6 +123,16 @@ export function Workbench() {
     void perform('preview', (csrf) => request('preview', proposalOutput, { csrf, body: { auditId: audit.auditId } }),
       (value) => { setProposal(value); navigate('patch'); });
   }
+  function verifyPatch() {
+    if (proposal?.state !== 'applied' || !proposal.baseline) return;
+    const { proposalId, baseline } = proposal;
+    void perform('audit', (csrf) => request('audit', auditOutput, { csrf, body: { url: baseline.url } }),
+      (value) => {
+        setAudit(value);
+        setAfterPatch({ proposalId, audit: value });
+      });
+  }
+
   function startRun() {
     void perform('run', (csrf) => request('runs', runOutput, { csrf, body: {} }), setRun);
   }
@@ -146,6 +157,7 @@ export function Workbench() {
     patch: 'Inspect the exact source changes before making a decision.',
   };
   const active = pages.find((item) => item.id === page);
+  const comparison = afterPatch?.proposalId === proposal?.proposalId ? afterPatch?.audit : undefined;
   const running = run?.state === 'running';
   return <>
     <a className="skip" href="#main-content">Skip to content</a>
@@ -215,7 +227,7 @@ export function Workbench() {
               {registry.map(({ name, description, color, icon: Icon }, i) => <div className="tool-row" key={name}>
                 <span className={'tile-icon compact ' + color}><Icon size={18} aria-hidden="true" /></span>
                 <div><code>{name}</code><p>{description}</p></div>
-                <span className={'badge ' + (i === 2 ? 'warning' : 'success')}>{i === 2 ? 'Human approval' : 'Read only'}</span>
+                <span className={'badge ' + (i === 2 ? 'warning' : 'success')}>{i === 2 ? 'Write ? human approval' : 'Read only ? autonomous'}</span>
               </div>)}
             </section>
             <div className="shell-note"><Activity size={18} aria-hidden="true" />
@@ -313,6 +325,13 @@ export function Workbench() {
             {proposal ? <>
               <pre className="diff" aria-label="Proposed source changes"><code>{proposal.diff.trimEnd().split('\n').map((line, index) =>
                 <span className={line.startsWith('+') ? 'add' : line.startsWith('-') ? 'remove' : undefined} key={index}>{line}{'\n'}</span>)}</code></pre>
+              {proposal.state === 'applied' && proposal.baseline && <div className="audit-comparison">
+                <h3>Accessibility before and after</h3>
+                <dl><div><dt>Before patch</dt><dd>{proposal.baseline.violationCount} rules flagged</dd></div>
+                  <div><dt>After patch</dt><dd aria-live="polite">{comparison
+                    ? comparison.violationCount + ' rules flagged' : 'Awaiting re-audit'}</dd></div></dl>
+                <button className="secondary" onClick={verifyPatch} disabled={Boolean(busy)}>Re-audit route</button>
+              </div>}
               {proposal.state === 'pending' && <div className="result-footer"><p>Review the changes before writing to the workspace.</p>
                 <button className="primary" onClick={() => { setError(''); setReview(true); }} disabled={Boolean(busy)}>
                   <ShieldCheck size={17} aria-hidden="true" /> Review decision
