@@ -56,6 +56,11 @@ it('registers typed tools over stdio, masks values, and survives tool errors', a
     expect(output.findings.map((item) => item.source)).toEqual(expect.arrayContaining(['AST', 'Regex', 'Git']));
     expect(output.findings.every((item) => item.preview === '[REDACTED]')).toBe(true);
     expect(JSON.stringify(output)).not.toContain(planted);
+    const wire = await client.callTool({ name: 'scan_env_secrets', arguments: { directory: '.' } });
+    const message = wire.content[0];
+    expect(message?.type).toBe('text');
+    if (message?.type === 'text') expect(JSON.parse(message.text)).toEqual(wire.structuredContent);
+    expect(await readFile(join(root, 'src', 'keys.ts'), 'utf8')).toBe('const API_KEY = "' + planted + '";\n');
     const invalid = await client.callTool({ name: 'scan_env_secrets', arguments: { directory: '../' } });
     expect(invalid.isError).toBe(true);
     const patch = await client.callTool({ name: 'propose_a11y_patch', arguments: patchInput.parse({ proposalId: randomUUID() }) });
@@ -152,4 +157,12 @@ it('applies the reviewed native JSX changes and leaves spread props untouched', 
   expect(patched).toContain('<h2 id="part">Section</h2>');
   expect(patched).toContain('<button aria-label="Save" id="save"');
   expect(patched).toContain('<button id="spread" data-qa-label="Skip" {...options} />');
+});
+
+
+it('continues scanning after skipping an oversized file', async () => {
+  await writeFile(join(root, 'aaa.ts'), Buffer.alloc(280 * 1024, 65));
+  const result = await scanWorkspace(root, '.');
+  expect(result.limited).toBe(true);
+  expect(result.findings).toEqual(expect.arrayContaining([expect.objectContaining({ file: 'src/keys.ts' })]));
 });

@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { resolve } from 'node:path';
 
@@ -29,6 +30,11 @@ test('dashboard calls real MCP tools, pauses for review, and audits the applied 
   await page.goto('/');
   await expect(page.getByText('MCP connected', { exact: true })).toBeVisible();
   await capture(page, '01-dashboard');
+  expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
+  const registry = page.getByRole('region', { name: 'MCP tool registry' });
+  await expect(registry.getByText('Read only ? autonomous')).toHaveCount(2);
+  await expect(registry.getByText('Write ? human approval')).toBeVisible();
+  if (evidence) await registry.screenshot({ path: resolve(evidence, '01b-tool-permissions.png') });
 
   await page.getByRole('button', { name: 'Secret scan', exact: true }).click();
   await page.getByRole('button', { name: 'Run scan' }).click();
@@ -40,6 +46,8 @@ test('dashboard calls real MCP tools, pauses for review, and audits the applied 
   await page.getByRole('button', { name: 'Run audit' }).click();
   await expect(page.getByText('3 rules flagged')).toBeVisible({ timeout: 35_000 });
   for (const rule of ['heading-order', 'label', 'button-name']) await expect(page.getByText(rule, { exact: true })).toBeVisible();
+  await expect(page.getByText(/[1-9][0-9]* snapshot entries/)).toBeVisible();
+  expect(await (await request.get('/fixture')).text()).toBe(baseline);
   await capture(page, '03-wcag-audit');
 
   await page.getByRole('button', { name: 'QA agent', exact: true }).click();
@@ -71,8 +79,9 @@ test('dashboard calls real MCP tools, pauses for review, and audits the applied 
   await expect(page.getByText('Patch applied to the workspace.')).toBeVisible();
   await capture(page, '08-applied');
   expect(await (await request.get('/fixture')).text()).toContain('<h2 id="form-heading">');
-  await page.getByRole('button', { name: 'Route audit', exact: true }).click();
-  await page.getByRole('button', { name: 'Run audit' }).click();
+  await expect(page.getByText('Awaiting re-audit')).toBeVisible();
+  await page.getByRole('button', { name: 'Re-audit route' }).click();
+  await expect(page.getByText('3 rules flagged')).toBeVisible();
   await expect(page.getByText('0 rules flagged')).toBeVisible({ timeout: 35_000 });
   await capture(page, '09-verification');
   expect(runtime).toEqual([]);
