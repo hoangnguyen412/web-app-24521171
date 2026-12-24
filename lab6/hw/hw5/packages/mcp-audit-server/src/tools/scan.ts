@@ -86,7 +86,7 @@ export async function scanWorkspace(root: string, directory: string): Promise<Sc
       try { relativeName(name); } catch { continue; }
       if (entry.isDirectory()) {
         await walk(await checkedPath(root, name), name);
-        if (state.limited) return;
+        if (entries > maxEntries || state.filesChecked >= maxFiles || bytes >= maxBytes || state.findings.length >= 100) return;
         continue;
       }
       const isEnv = envFile.test(entry.name);
@@ -97,7 +97,8 @@ export async function scanWorkspace(root: string, directory: string): Promise<Sc
       }
       const canonical = await checkedPath(root, name);
       const info = await lstat(canonical);
-      if (info.size > maxFileSize || bytes + info.size > maxBytes) { state.limited = true; return; }
+      if (bytes + info.size > maxBytes) { state.limited = true; return; }
+      if (info.size > maxFileSize) { state.limited = true; continue; }
       const { data } = await readSource(root, name);
       bytes += data.byteLength;
       state.filesChecked++;
