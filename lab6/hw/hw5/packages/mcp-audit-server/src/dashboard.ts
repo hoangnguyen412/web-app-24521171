@@ -56,7 +56,8 @@ export async function createDashboard(config: Configuration) {
   });
   app.post('/api/preview', async (req, res) => {
     const { auditId } = auditRef.parse(req.body);
-    res.json(await reviews.prepare(evidence.read(auditId).repairs));
+    const snapshot = evidence.read(auditId);
+    res.json(await reviews.prepare(snapshot.repairs, snapshot.audit));
   });
   app.post('/api/review', async (req, res) => {
     const { proposalId, decision } = decisionInput.parse(req.body);

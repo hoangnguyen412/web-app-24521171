@@ -3,7 +3,7 @@ import { lstat, rename, unlink, writeFile } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 import { createTwoFilesPatch } from 'diff';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
-import type { Proposal } from '../../../../shared/contracts.ts';
+import { auditBaseline, type AuditBaseline, type Proposal } from '../../../../shared/contracts.ts';
 import { ToolError } from '../errors.ts';
 import { readSource } from '../workspace.ts';
 import type { Repair } from './auditWcag.ts';
@@ -99,7 +99,7 @@ export function reviewQueue(root: string, file: string | null) {
   }
 
   return {
-    async prepare(repairs: Repair[]): Promise<Proposal> {
+    async prepare(repairs: Repair[], baseline?: AuditBaseline): Promise<Proposal> {
       if (!file) throw new ToolError('No HTML or JSX source file has been approved for patching.');
       const original = await readSource(root, file);
       const source = original.data.toString('utf8');
@@ -110,7 +110,7 @@ export function reviewQueue(root: string, file: string | null) {
         throw new ToolError('This file contains a credential-like value. Review it outside the patch tool.');
       }
       const diff = createTwoFilesPatch('a/' + file, 'b/' + file, source, updated, '', '', { context: 2 });
-      const proposal = { proposalId: randomUUID(), file, diff, fixes, state: 'pending' } as const;
+      const proposal = { proposalId: randomUUID(), file, diff, fixes, baseline: baseline && auditBaseline.parse(baseline), state: 'pending' } as const;
       if (records.size >= 40) {
         const oldest = records.keys().next().value;
         if (oldest) records.delete(oldest);
