@@ -1,6 +1,6 @@
 # Lab 6 HW5 project rules
 
-The Homework 2 specification defines the project. The Homework 5 Code Contract covers the same three MCP tools, read-only annotations and approval rules. The evaluation rubric provides the QA checks and the repo tree places the server under packages/mcp-audit-server. The dashboard is in apps/web.
+The Homework 2 specification provides the baseline and the Homework 5 Code Contract is the target. The Homework 5 Code Contract covers the same three MCP tools, read-only annotations and approval rules. The evaluation rubric provides the QA checks and the repo tree places the server under packages/mcp-audit-server. The dashboard is in apps/web.
 
 Use the MCP v2 registerTool API with Zod v4 input and output schemas. Scanner and audit tools return typed evidence with no raw credentials or page snapshot text. Scan only the configured authorized workspace. Audit only the exact operator-configured loopback route in a fresh browser context.
 
