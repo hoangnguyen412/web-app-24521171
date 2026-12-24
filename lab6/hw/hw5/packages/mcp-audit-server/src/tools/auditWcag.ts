@@ -3,6 +3,7 @@ import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { createConnection } from '@playwright/mcp';
 import axe from 'axe-core';
 import { chromium } from 'playwright';
+import { z } from 'zod';
 import type { Audit } from '../../../../shared/contracts.ts';
 import { ToolError } from '../errors.ts';
 
@@ -61,7 +62,9 @@ export async function auditRoute(url: URL, auditId: string): Promise<Evidence> {
     const page = context.pages().find((candidate) => candidate.url() === url.href);
     if (!page) throw new ToolError('The audit route did not load or attempted to redirect.');
     // Count tree rows from the text payload without returning page text or labels.
-    const entries = snapshot.content.reduce((count, item) => item.type === 'text'
+    const parts = z.array(z.object({ type: z.string(), text: z.string().optional() })).safeParse(snapshot.content);
+    if (!parts.success) throw new ToolError('Playwright MCP returned an unexpected snapshot format.');
+    const entries = parts.data.reduce((count, item) => item.type === 'text' && item.text
       ? count + (item.text.match(/^\s*-\s+\S/gm)?.length ?? 0)
       : count, 0);
     await page.addScriptTag({ content: axe.source });
