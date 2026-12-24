@@ -62,8 +62,7 @@ export async function auditRoute(url: URL, auditId: string): Promise<Evidence> {
     if (!page) throw new ToolError('The audit route did not load or attempted to redirect.');
     // Count tree rows from the text payload without returning page text or labels.
     const entries = snapshot.content.reduce((count, item) => item.type === 'text'
-      ? count + item.text.split(/?
-/).filter((line) => /^\s*-\s+\S/.test(line)).length
+      ? count + (item.text.match(/^\s*-\s+\S/gm)?.length ?? 0)
       : count, 0);
     await page.addScriptTag({ content: axe.source });
     const result = await page.evaluate(async (ruleIds) => {
