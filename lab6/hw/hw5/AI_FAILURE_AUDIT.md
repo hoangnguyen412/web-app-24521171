@@ -1,0 +1,7 @@
+# HW2 AI failure audit
+
+| Observed failure | Cause | Repair | Verification |
+| --- | --- | --- | --- |
+| Strict typecheck failed on the generic MCP callback and callTool signature. | The SDK v2 generic callback conditional type did not resolve inside the generic helper. The older three-argument client invocation also differed from the installed v2 API. | Used the SDK's object schema overload with a CallToolResult boundary, validated the payload with the specific schemas and passed request options in the second argument. | Typecheck passed and the real STDIO client listed all tools and received typed results and tool errors. |
+| The local agent adapter failed typecheck. | Its provider result omitted the required warnings field, and the patch tool's throw-only handler led to an incorrectly inferred input schema. | Supplied the required provider fields and typed the handler input explicitly. | The scripted ToolLoopAgent ran the three-tool approval flow, and the always-call fixture stopped at 15 real tool steps. |
+| Initial browser E2E could not inspect the route. | Playwright MCP tried to create another isolated context through the simple supplied-context factory. That factory only reuses the context given by the host. | Reused the fresh context created by the audit tool with its network guards in place. | Chromium returned the snapshot and three fixture violations. Reject kept the original source, Approve applied the diff, and the next audit returned zero flagged rules. |

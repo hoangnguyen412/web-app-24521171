@@ -1,0 +1,29 @@
+{
+  "name": "@hw2/mcp-audit-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/dashboard.ts src/stdio.ts --bundle --platform=node --format=esm --packages=external --outdir=dist --out-extension:.js=.mjs"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "4.0.145",
+    "@ai-sdk/provider": "4.0.43",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/server": "2.6.0",
+    "@modelcontextprotocol/sdk": "^1.32",
+    "@playwright/mcp": "0.0.88",
+    "ai": "7.1.14",
+    "axe-core": "^4",
+    "diff": "^8",
+    "express": "^5",
+    "helmet": "^8",
+    "parse5": "^8",
+    "playwright": "1.67.0-alpha-2026-12-17",
+    "typescript": "~5.9.0",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@types/express": "^5",
+    "esbuild": "^0.27"
+  }
+}
