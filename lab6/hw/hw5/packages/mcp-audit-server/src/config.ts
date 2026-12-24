@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { z } from 'zod';
 import { ToolError } from './errors.ts';
-import { approvedUrl } from './tools/audit.ts';
+import { approvedUrl } from './tools/auditWcag.ts';
 import { relativeName, workspaceRoot } from './workspace.ts';
 
 export type Configuration = {

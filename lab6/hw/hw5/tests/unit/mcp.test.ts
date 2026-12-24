@@ -12,7 +12,7 @@ import type { Configuration } from '../../packages/mcp-audit-server/src/config.t
 import { callTool, connectTools, evidenceStore } from '../../packages/mcp-audit-server/src/server.ts';
 import { scanWorkspace } from '../../packages/mcp-audit-server/src/tools/scan.ts';
 import { reviewQueue } from '../../packages/mcp-audit-server/src/tools/patch.ts';
-import type { Repair } from '../../packages/mcp-audit-server/src/tools/audit.ts';
+import type { Repair } from '../../packages/mcp-audit-server/src/tools/auditWcag.ts';
 import { workspaceRoot } from '../../packages/mcp-audit-server/src/workspace.ts';
 
 const planted = 'DELIBERATELY_FAKE_CREDENTIAL_FOR_TESTS';

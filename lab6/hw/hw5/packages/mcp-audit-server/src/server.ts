@@ -6,7 +6,7 @@ import {
   auditInput, auditOutput, patchInput, proposalOutput, scanInput, scanOutput, type ToolName,
 } from '../../../shared/contracts.ts';
 import { detail, ToolError } from './errors.ts';
-import { approvedUrl, auditRoute, type Evidence } from './tools/audit.ts';
+import { approvedUrl, auditRoute, type Evidence } from './tools/auditWcag.ts';
 import { scanWorkspace } from './tools/scan.ts';
 import type { reviewQueue } from './tools/patch.ts';
 

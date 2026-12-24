@@ -6,7 +6,7 @@ import { parse, type DefaultTreeAdapterMap } from 'parse5';
 import type { Proposal } from '../../../../shared/contracts.ts';
 import { ToolError } from '../errors.ts';
 import { readSource } from '../workspace.ts';
-import type { Repair } from './audit.ts';
+import type { Repair } from './auditWcag.ts';
 import { inspectCredentialLines } from './scan.ts';
 import { jsxTags } from './jsx.ts';
 
