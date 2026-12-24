@@ -4,7 +4,7 @@ export const maxSteps = 15;
 export const names = ['scan_env_secrets', 'audit_wcag_route', 'propose_a11y_patch'] as const;
 export const toolName = z.enum(names);
 export const scanInput = z.strictObject({ directory: z.string().trim().min(1).max(160) });
-export const auditInput = z.strictObject({ url: z.url().max(400) });
+export const auditInput = z.strictObject({ url: z.string().max(400).pipe(z.url()) });
 export const patchInput = z.strictObject({ proposalId: z.uuid() });
 export const auditRef = z.strictObject({ auditId: z.uuid() });
 export const decisionInput = patchInput.extend({ decision: z.enum(['approve', 'reject']) });
@@ -32,11 +32,14 @@ export const auditOutput = z.object({
     elements: z.number().int().positive(),
   })),
 });
+export const auditBaseline = auditOutput.pick({ auditId: true, url: true, violationCount: true });
+export type AuditBaseline = z.infer<typeof auditBaseline>;
 export const proposalOutput = z.object({
   proposalId: z.uuid(),
   file: z.string(),
   diff: z.string(),
   fixes: z.number().int().positive(),
+  baseline: auditBaseline.optional(),
   state: z.enum(['pending', 'rejected', 'applied']),
 });
 export const runOutput = z.object({
