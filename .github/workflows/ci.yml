@@ -1,26 +1,24 @@
-name: Lab 6 HW3 quality gates
+name: Lab 6 final quality gates
 on:
   push:
-    paths:
-      - 'lab6/hw/hw3/**'
-      - 'lab6/hw/hw6/**'
-      - '.github/workflows/ci.yml'
+    paths: ['lab6/**', '.github/workflows/**', 'AGENTS.md']
   pull_request:
-    paths:
-      - 'lab6/hw/hw3/**'
-      - 'lab6/hw/hw6/**'
-      - '.github/workflows/ci.yml'
-
+    paths: ['lab6/**', '.github/workflows/**', 'AGENTS.md']
+  workflow_dispatch:
 permissions:
   contents: read
-
 jobs:
-  hw3:
+  homework:
+    name: Homework ${{ matrix.hw }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        hw: [hw1, hw2, hw3, hw4, hw5, hw6]
     defaults:
       run:
-        working-directory: lab6/hw/hw3
+        working-directory: lab6/hw/${{ matrix.hw }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -29,34 +27,11 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-          cache-dependency-path: lab6/hw/hw3/package-lock.json
+          cache-dependency-path: lab6/hw/${{ matrix.hw }}/package-lock.json
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
-      - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
-
-  hw6:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: lab6/hw/hw6
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version: '24'
-          cache: npm
-          cache-dependency-path: lab6/hw/hw6/package-lock.json
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npm test
-      - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test
+      - run: npm run build
