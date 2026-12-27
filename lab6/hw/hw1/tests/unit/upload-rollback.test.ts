@@ -27,9 +27,9 @@ it.each(['http', 'network', 'timeout', 'abort'] as const)(
       timestamp: Math.floor(Date.now() / 1000), ttl: 3600, signature: 'a'.repeat(40),
       publicId: 'evidence-feed/' + uploadId, allowedFormats: 'webp',
     }));
-    let request!: ControlledRequest;
+    const instances: ControlledRequest[] = [];
     class ControlledRequest {
-      constructor() { request = this; }
+      constructor() { instances.push(this); }
       open = vi.fn();
       send = vi.fn();
       status = 503;
@@ -55,12 +55,12 @@ it.each(['http', 'network', 'timeout', 'abort'] as const)(
     });
     expect(state.pending?.caption).toBe('Pending fixture');
     expect(state.progress).toBe(0);
-    expect(request.send).toHaveBeenCalledOnce();
+    expect(instances.at(-1)?.send).toHaveBeenCalledOnce();
     await act(async () => {
-      if (kind === 'http') request.onload?.();
-      if (kind === 'network') request.onerror?.();
-      if (kind === 'timeout') request.ontimeout?.();
-      if (kind === 'abort') request.onabort?.();
+      if (kind === 'http') instances.at(-1)?.onload?.();
+      if (kind === 'network') instances.at(-1)?.onerror?.();
+      if (kind === 'timeout') instances.at(-1)?.ontimeout?.();
+      if (kind === 'abort') instances.at(-1)?.onabort?.();
       await expect(flight).rejects.toThrow();
     });
     expect(state.pending).toBeNull();
@@ -74,7 +74,7 @@ it.each(['http', 'network', 'timeout', 'abort'] as const)(
         new File(['image'], 'sample.webp', { type: 'image/webp' }), 'Retry fixture');
     });
     expect(state.pending?.caption).toBe('Retry fixture');
-    await act(async () => { request.onerror?.(); await expect(flight).rejects.toThrow('connection failed'); });
+    await act(async () => { instances.at(-1)?.onerror?.(); await expect(flight).rejects.toThrow('connection failed'); });
     expect(state.pending).toBeNull();
     expect(revoke).toHaveBeenCalledTimes(2);
   },
