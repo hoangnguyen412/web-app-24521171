@@ -186,7 +186,7 @@ export function Workbench() {
             <span className="badge neutral">{hostedPreview ? 'Public UI preview' : connection?.mode === 'gemini' ? 'Gemini mode' : 'Local demo'}</span>
             <span role="status" className={'badge ' + (connection?.connected ? 'success' : 'neutral')}>
               <span className="status-dot" aria-hidden="true" />
-              {connection?.connected ? 'MCP connected' : loadError ? 'MCP disconnected' : 'Connecting…'}
+              {hostedPreview ? 'Local MCP required' : connection?.connected ? 'MCP connected' : loadError ? 'MCP disconnected' : 'Connecting…'}
             </span>
           </div>
         </header>
@@ -224,7 +224,7 @@ export function Workbench() {
             </section>
             <section className="panel registry" aria-labelledby="registry-title">
               <div className="panel-head"><div><h2 id="registry-title">MCP tool registry</h2>
-                <p>{connection ? connection.tools.length + ' tools registered' : 'Waiting for MCP'}</p></div>
+                <p>{connection ? connection.tools.length + ' tools registered' : hostedPreview ? 'Run locally to connect' : 'Waiting for MCP'}</p></div>
                 <span className="badge neutral">MCP v2</span>
               </div>
               {registry.map(({ name, description, color, icon: Icon }, i) => <div className="tool-row" key={name}>
