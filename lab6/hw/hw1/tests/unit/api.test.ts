@@ -151,3 +151,10 @@ it('serves both signing aliases with the same authentication and validation', as
     expect(tickets.get(signed.uploadId)?.expiresAt.getTime()).toBe((signed.timestamp + 3600) * 1000);
   }
 });
+
+it('provides a cache-free health response without exposing configuration', async () => {
+  const response = await fetch(endpoint + '/health');
+  expect(response.status).toBe(200);
+  expect(response.headers.get('cache-control')).toBe('no-store');
+  expect(await response.json()).toEqual({ status: 'ok' });
+});

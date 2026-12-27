@@ -42,3 +42,7 @@ npm run test:e2e
 The unit tests cover real STDIO discovery and error handling, redaction, actual 15-step termination, path restrictions, one-use approval, stale files and rejection. Playwright runs the live local dashboard from a fresh fixture. It checks host/origin guards, the three tool workflows, legal keyboard focus and the post-approval re-audit. You can set HW2_CAPTURE to the absolute report screenshot directory before running Playwright.
 
 Lighthouse Accessibility scored 100/100 on desktop and mobile for the local dashboard overview. The fixture went from three flagged rules to zero after an approved patch. A full WCAG review still requires manual checks. Gemini live calls were unavailable during verification. The [combined report](../../docs/report/report.docx) preserves the HW1 images and appends the HW2 screenshots.
+
+## Hosted preview boundary
+
+The `public-preview` Vite mode serves the interface only. It skips the loopback API connection and explicitly displays Public UI preview and Local MCP required. Tool execution stays disabled until the local service is used. The real scanner, browser audit and human-approved workspace writer are intentionally confined to the local dashboard. No live AI output is simulated on the public host. The final hosted URL and verification evidence are in [FINAL_VERIFICATION.md](../../docs/FINAL_VERIFICATION.md).
