@@ -1,12 +1,12 @@
 {
   "date": "2026-12-27",
-  "homeworkSourceGateCommit": "f281ed1371f94e97373689b5fe285b9d9b7f2e8f",
-  "finalExecutableInputFingerprint": "db1243d56fe1684119dbe581aa211733f8511ba5fea6187c386ce489070c9fb1",
+  "homeworkSourceGateCommit": "a4287893206e3486db05f6fa75a850b3ef6e5ff6",
+  "finalExecutableInputFingerprint": "72feafb0c6c93c01d1d1df63db98c7dcee9cb0951b325ac57a01161367a86c75",
   "fingerprintMethod": "SHA-256 of sorted tracked executable/configuration paths and SHA-256 bytes, excluding documentation/media artifacts. Inputs include workflow/deployment scripts; application source matches the passed gates even when later docs-only commits follow.",
   "inputFiles": [
     [
       ".github/workflows/ci.yml",
-      "3d60a14a0e8987684aeac9aa3ac5312e781bfc6309e02ba6e22e31e488f045c8"
+      "7053ccdb23730172a9590fcf55518ccba3ebb5896f7c24d445bb3bc817d0a4bd"
     ],
     [
       ".github/workflows/lab6-hw1.yml",
@@ -274,7 +274,7 @@
     ],
     [
       "lab6/hw/hw1/apps/web/src/lib/api.ts",
-      "fe935787559d3df67293187dd36884729f2a0295dc5ac68a8bdb04f0afc6bf7b"
+      "2be1f429cac736dab2fad2e8329634098ae63bf1e8c1732bcb38456a49c99893"
     ],
     [
       "lab6/hw/hw1/apps/web/src/lib/auth.ts",
@@ -314,11 +314,11 @@
     ],
     [
       "lab6/hw/hw1/package-lock.json",
-      "036844abae6016a837f6587a29b308f87dd987125544d95ce07f3d5b6cd894c1"
+      "7baf539e7f44e15fc42513fc38f6766276647dc9525547f53f2b4ea35587bd7e"
     ],
     [
       "lab6/hw/hw1/package.json",
-      "25c07d5b8737d9c62ec5b0a30c4935b3ced7e232764f084ad0e8a36c1350ff20"
+      "81417d06c1027f2f76cb6832ce93657561dd9c0852123af6c9e98b7edd11c831"
     ],
     [
       "lab6/hw/hw1/playwright.config.ts",
@@ -338,7 +338,7 @@
     ],
     [
       "lab6/hw/hw1/tests/unit/browser-upload.test.ts",
-      "a006e229265c1f62cdf0cf1024d8d72d0d9224858958d8110ba4da597d9dcd3e"
+      "7bb2932845e94049dd3e2553145b1f15c3776cebb6281f38e09fc62d7b468022"
     ],
     [
       "lab6/hw/hw1/tests/unit/cloudinary-live.test.ts",
@@ -359,6 +359,10 @@
     [
       "lab6/hw/hw1/tests/unit/sync.test.ts",
       "abad37f5f053e6266fadc972e2931e8a8042344915f583f17eef32a2cfc6c847"
+    ],
+    [
+      "lab6/hw/hw1/tests/unit/upload-rollback.test.ts",
+      "6f2a2c74d406abf6fdb28a8e6e1591e30ff964972df898b18c0287d3f382d6d1"
     ],
     [
       "lab6/hw/hw1/tsconfig.json",
@@ -694,7 +698,7 @@
     ],
     [
       "lab6/hw/hw4/apps/web/src/lib/api.ts",
-      "fe935787559d3df67293187dd36884729f2a0295dc5ac68a8bdb04f0afc6bf7b"
+      "2be1f429cac736dab2fad2e8329634098ae63bf1e8c1732bcb38456a49c99893"
     ],
     [
       "lab6/hw/hw4/apps/web/src/lib/auth.ts",
@@ -734,11 +738,11 @@
     ],
     [
       "lab6/hw/hw4/package-lock.json",
-      "d644370141bcce4c79731be3926966ab2ebe49a4ddce4683c8a4590ec750f3ed"
+      "f12fbb00aa780279c9712674b419370ceccd7bc26d163119eead940df474f621"
     ],
     [
       "lab6/hw/hw4/package.json",
-      "dedcbb2138fb01ead4821433cd64478055dde3c2f1478191f081992ab01acee1"
+      "f74532377c14183b24608dc59dff913314bd1f8b60ceb66dc16fe90032829156"
     ],
     [
       "lab6/hw/hw4/playwright.config.ts",
@@ -758,7 +762,7 @@
     ],
     [
       "lab6/hw/hw4/tests/unit/browser-upload.test.ts",
-      "a006e229265c1f62cdf0cf1024d8d72d0d9224858958d8110ba4da597d9dcd3e"
+      "7bb2932845e94049dd3e2553145b1f15c3776cebb6281f38e09fc62d7b468022"
     ],
     [
       "lab6/hw/hw4/tests/unit/cloudinary-live.test.ts",
@@ -779,6 +783,10 @@
     [
       "lab6/hw/hw4/tests/unit/sync.test.ts",
       "68f9ecd2bd442afccce5cd97d91c718524a9740baa608bd19cfaf9142376d73f"
+    ],
+    [
+      "lab6/hw/hw4/tests/unit/upload-rollback.test.ts",
+      "6f2a2c74d406abf6fdb28a8e6e1591e30ff964972df898b18c0287d3f382d6d1"
     ],
     [
       "lab6/hw/hw4/tsconfig.json",
@@ -810,7 +818,7 @@
     ],
     [
       "lab6/hw/hw5/apps/web/src/Workbench.tsx",
-      "5c2aa8175cbba5e18972c040cfef93cbd5ee905ad5d821c465bc8924a8e58204"
+      "1dbd1923893fef10174b5cf4714961129063e14dd65f86c7322631fde2bd1eee"
     ],
     [
       "lab6/hw/hw5/apps/web/src/api.ts",
@@ -914,7 +922,7 @@
     ],
     [
       "lab6/hw/hw5/tests/e2e/workbench.spec.ts",
-      "bbf840aba380228caf1ac5bd818a6b46f7fa74472ff417a693b78ba5bec1ad08"
+      "2ea95ec9a13669b0e81bbfd14aaaabe2a1317507d17ef8754064a061f56bba72"
     ],
     [
       "lab6/hw/hw5/tests/unit/mcp.test.ts",
@@ -1055,25 +1063,29 @@
   ],
   "homeworkGates": {
     "hw1": {
+      "ci": {
+        "exit": 0,
+        "scope": "Cleanup affected-project local run, with explicit HW1 final rerun after lint correction"
+      },
       "run typecheck": {
         "exit": 0,
-        "seconds": 26.39
+        "scope": "Cleanup affected-project local run, with explicit HW1 final rerun after lint correction"
       },
       "run lint": {
         "exit": 0,
-        "seconds": 29.5
+        "scope": "Cleanup affected-project local run, with explicit HW1 final rerun after lint correction"
       },
       "test": {
         "exit": 0,
-        "seconds": 16.17
+        "scope": "Cleanup affected-project local run, with explicit HW1 final rerun after lint correction"
       },
       "run build": {
         "exit": 0,
-        "seconds": 15.73
+        "scope": "Cleanup affected-project local run, with explicit HW1 final rerun after lint correction"
       },
       "run test:e2e": {
         "exit": 0,
-        "seconds": 31.75
+        "scope": "Cleanup affected-project local run, with explicit HW1 final rerun after lint correction"
       }
     },
     "hw2": {
@@ -1121,47 +1133,55 @@
       }
     },
     "hw4": {
+      "ci": {
+        "exit": 0,
+        "scope": "Cleanup affected-project local run, with explicit HW1 final rerun after lint correction"
+      },
       "run typecheck": {
         "exit": 0,
-        "seconds": 23.11
+        "scope": "Cleanup affected-project local run, with explicit HW1 final rerun after lint correction"
       },
       "run lint": {
         "exit": 0,
-        "seconds": 24.47
+        "scope": "Cleanup affected-project local run, with explicit HW1 final rerun after lint correction"
       },
       "test": {
         "exit": 0,
-        "seconds": 19.06
+        "scope": "Cleanup affected-project local run, with explicit HW1 final rerun after lint correction"
       },
       "run build": {
         "exit": 0,
-        "seconds": 12.26
+        "scope": "Cleanup affected-project local run, with explicit HW1 final rerun after lint correction"
       },
       "run test:e2e": {
         "exit": 0,
-        "seconds": 30.33
+        "scope": "Cleanup affected-project local run, with explicit HW1 final rerun after lint correction"
       }
     },
     "hw5": {
+      "ci": {
+        "exit": 0,
+        "scope": "Cleanup affected-project local run, with explicit HW1 final rerun after lint correction"
+      },
       "run typecheck": {
         "exit": 0,
-        "seconds": 24.32
+        "scope": "Cleanup affected-project local run, with explicit HW1 final rerun after lint correction"
       },
       "run lint": {
         "exit": 0,
-        "seconds": 34.1
+        "scope": "Cleanup affected-project local run, with explicit HW1 final rerun after lint correction"
       },
       "test": {
         "exit": 0,
-        "seconds": 24.61
+        "scope": "Cleanup affected-project local run, with explicit HW1 final rerun after lint correction"
       },
       "run build": {
         "exit": 0,
-        "seconds": 3.26
+        "scope": "Cleanup affected-project local run, with explicit HW1 final rerun after lint correction"
       },
       "run test:e2e": {
         "exit": 0,
-        "seconds": 38.92
+        "scope": "Cleanup affected-project local run, with explicit HW1 final rerun after lint correction"
       }
     },
     "hw6": {
@@ -1197,7 +1217,7 @@
   },
   "counts": {
     "hw1": {
-      "vitestPassed": 17,
+      "vitestPassed": 25,
       "liveSkipped": 1,
       "e2ePassed": 3
     },
@@ -1212,7 +1232,7 @@
       "e2ePassed": 4
     },
     "hw4": {
-      "vitestPassed": 17,
+      "vitestPassed": 25,
       "liveSkipped": 1,
       "e2ePassed": 3
     },
@@ -1799,7 +1819,7 @@
       "AGENTS.md",
       "AI_FAILURE_AUDIT.md"
     ],
-    "textSnapshots": 718,
+    "textSnapshots": 746,
     "rules": [
       "github-token",
       "aws-access-key",
@@ -1898,22 +1918,29 @@
   "publicDeployment": {
     "provider": "Sites Cloudflare",
     "projectId": "appgprj_6b3079f046a881918e0a48c05344b5ee",
-    "siteSourceCommit": "606917f3d7ee444dcdc4f64dd17a1a187e3c04f3",
-    "version": 3,
-    "deploymentId": "appgdep_6b30da062f6081919c922d047c2763be",
+    "siteSourceCommit": "f270e9b4fee469053d40121d721cac3ca0431566",
+    "version": 4,
+    "deploymentId": "appgdep_6b30e7de00c481919ab02a66494b8fc1",
     "url": "https://lab6-homework-demos-24521171.kh-ng-gian-l-1276.chatgpt.site",
     "scope": "Public demos only. No Cloudinary/Firebase/Pusher/MongoDB/Gemini/Sentry live provider claims.",
     "customSecurityHeaders": "Cloudflare _headers prepared. Sites asset wrapper did not expose custom headers in the observed response."
   },
   "remoteCI": {
     "pullRequest": "https://github.com/hoangnguyen412/web-app-24521171/pull/1",
-    "passedCodeCommit": "47470d9",
-    "homeworkPushRun": "https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52048612973",
-    "homeworkPrRun": "https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52048616892",
-    "exercisePrRun": "https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52048616863",
-    "finalDocumentationCommit": "See PR checks for the latest report-only commit; final response records its actual CI outcome."
+    "passedCodeCommit": "a4287893206e3486db05f6fa75a850b3ef6e5ff6",
+    "homeworkPushRun": "https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52093157146",
+    "homeworkPrRun": "https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52093161662",
+    "exercisePrRun": "https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52093161614",
+    "finalDocumentationCommit": "Final report/evidence commit is checked after push; latest actual PR #1 checks and delivery message record its outcome, avoiding a self-referential commit hash."
   },
   "commits": [
+    "bab053a65e76a301bcacd6949784e3c95c2c3e69 Reduce the Word submission to eleven pages and six homework bullets",
+    "0d280adc7d342a020538339e5602ca8280e5ebcf Select 24 focused UI exhibits for the compact Lab 6 report",
+    "a4287893206e3486db05f6fa75a850b3ef6e5ff6 Track controlled XHR instances without aliasing this",
+    "7e8a7a5f12bf2b959f07cdbf81569989db46a831 Add an always-reported submission gate with scoped homework checks",
+    "ac86122b0e9e7b486fe707f58da8beda662f1609 Reject aborted media uploads and cover every upload failure rollback",
+    "ac5257b4708d75ab5d0be823ea40efd50938b02b Correct submission text encoding and verification source references",
+    "dd935fd2ef4b1b1611847dc51f45a74d7b740cec Record final rubric evidence and refresh 25-page homework report",
     "dccbd69527808ccb79b7901c13388b4086cb6a0b Include current working files in the redacted history security review",
     "47470d9ee1145a88c9e028ca6be566c978f594c1 Prepare static-host security headers and uncached tracker feeds",
     "f281ed1371f94e97373689b5fe285b9d9b7f2e8f Make public builds repeatable and add redacted scoped history scan",
@@ -1946,8 +1973,16 @@
     "CLS": 0
   },
   "wordReport": {
-    "pages": 25,
-    "imageReferences": 53,
+    "pages": 11,
+    "imageReferences": 24,
+    "byHomework": {
+      "hw1": 4,
+      "hw2": 4,
+      "hw3": 3,
+      "hw4": 4,
+      "hw5": 5,
+      "hw6": 4
+    },
     "bulletTexts": [
       "HW1",
       "HW2",
@@ -1960,7 +1995,1560 @@
     "captions": 0,
     "embeddedImagesMatchFinalFiles": true,
     "offPageImages": [],
-    "sha256": "a8dcabd78a7a0cdb567b506f0516c084f4450c17e243c96bceb3a1b7a2943eda",
-    "previewNote": "Aspose evaluation watermark exists only in ignored internal PDF render, not in delivered DOCX."
+    "sha256": "276501db9c14c9e44d28c9dab5dd6a8a02af5041dc7689d588f07020f9f79b7f",
+    "selectionManifest": "lab6/docs/report/compact/selection.json",
+    "removedImageOccurrences": 29,
+    "exactDuplicatePairsInSelectedReport": 0,
+    "nearDuplicateReview": "15 visually similar Lighthouse pairs inspected: distinct actual homework URL on each report. Other captures show distinct components or workflow states.",
+    "previewNote": "All 11 pages rendered and visually inspected. Aspose evaluation watermark exists only in ignored internal render, absent from delivered DOCX and original screenshot bytes."
+  },
+  "verificationHistory": [
+    {
+      "scope": "Pre-cleanup final verification retained without modification",
+      "homeworkSourceGateCommit": "f281ed1371f94e97373689b5fe285b9d9b7f2e8f",
+      "finalExecutableInputFingerprint": "db1243d56fe1684119dbe581aa211733f8511ba5fea6187c386ce489070c9fb1",
+      "inputFiles": [
+        [
+          ".github/workflows/ci.yml",
+          "3d60a14a0e8987684aeac9aa3ac5312e781bfc6309e02ba6e22e31e488f045c8"
+        ],
+        [
+          ".github/workflows/lab6-hw1.yml",
+          "f7c12b8c032ff1bc592e9bc81f9438eb7ba148cb13caa6c28a18b8101bc4c352"
+        ],
+        [
+          ".github/workflows/lab6-pages.yml",
+          "a16894c03f1b4713dbb553cb231a578a66db2c76d4b9f4e47e0a819c4161e24b"
+        ],
+        [
+          ".github/workflows/lab6-verification.yml",
+          "66cefb2e4f2fa8c06c5ab5b715315636e5f8f351a17b2b255f4af942de943757"
+        ],
+        [
+          "lab6/eslint.config.mjs",
+          "ac5ca27de4e18ea4cca73f9d2cbd825b08ceffc3b74ecbe8a1ed1f21f19b3ca7"
+        ],
+        [
+          "lab6/ex/ex0/.env.example",
+          "3622d9a96924ea9e8043c69a76e0f2dd9afa0c39f2c6521f1f322909ac747081"
+        ],
+        [
+          "lab6/ex/ex0/feed.test.mjs",
+          "9c8c21ddffbe39d0f4f078d97bbbb5a8a9059d78975ab0fa1b34f8ebfb97462b"
+        ],
+        [
+          "lab6/ex/ex0/index.html",
+          "4a8cc3da35908ca0f2d0d2ffac5cb8b98a0ba42f2c21fab5c7f7ea66aac6f91f"
+        ],
+        [
+          "lab6/ex/ex0/package-lock.json",
+          "c0518d39541f7351f8e0f4bf6572a74b57333b862c7b5b30deee69309823a680"
+        ],
+        [
+          "lab6/ex/ex0/package.json",
+          "8de3104b4563e9535cd61f3939a2b9619b39832af080a59b2bd97f5e44f87dfb"
+        ],
+        [
+          "lab6/ex/ex0/server.mjs",
+          "d09fc749d57e0ad424da368757b841ef593b50ec4646e567bad5cf4e824c74ff"
+        ],
+        [
+          "lab6/ex/ex0/src/feed.ts",
+          "4e2754d66cc8d1fbc79daa93147c502333f9ee7ce623e1d4f99df4064b9a428e"
+        ],
+        [
+          "lab6/ex/ex0/src/main.tsx",
+          "320ea5b4fe74173e3849e84aaa7cfeb4826d2aa38751ab054dfab9efe6394e96"
+        ],
+        [
+          "lab6/ex/ex0/src/services.ts",
+          "97d634765ab035c05790b06c46107579b3d800c89dc98226a58db24e2a03d76b"
+        ],
+        [
+          "lab6/ex/ex0/src/style.css",
+          "87287080743f0117e6577fe61c4afc56dd87822628bf71e7e2b04188f25272d8"
+        ],
+        [
+          "lab6/ex/ex0/tsconfig.json",
+          "13d0edea827c6a442204094a510e461c1a2220e6d23ebeabe01bfb5eecf5455c"
+        ],
+        [
+          "lab6/ex/ex1/.env.example",
+          "464b858a2665097fe6360091302ea686eaed859b77d624e06a47cb7d2f627e48"
+        ],
+        [
+          "lab6/ex/ex1/feed.test.mjs",
+          "9c8c21ddffbe39d0f4f078d97bbbb5a8a9059d78975ab0fa1b34f8ebfb97462b"
+        ],
+        [
+          "lab6/ex/ex1/index.html",
+          "4a8cc3da35908ca0f2d0d2ffac5cb8b98a0ba42f2c21fab5c7f7ea66aac6f91f"
+        ],
+        [
+          "lab6/ex/ex1/media.mjs",
+          "814bcc6c11e512b358d1fe3f4973d0096b241919eda3f466ff54722d11d3ea2f"
+        ],
+        [
+          "lab6/ex/ex1/media.test.mjs",
+          "2b000f621f18222866af68403039b16295141eefa0e07895e72cf42002540120"
+        ],
+        [
+          "lab6/ex/ex1/package-lock.json",
+          "f402be127b958ddff69e970cadab12cc3c6e6963c575ee646955b97f47b72e06"
+        ],
+        [
+          "lab6/ex/ex1/package.json",
+          "d83fb1c0b34bdb8d0d8c27c9c5a7cc73cdcd793a4082d49c66110e5bdb5057ac"
+        ],
+        [
+          "lab6/ex/ex1/server.mjs",
+          "cbc5bd736eef9cb1651fec8e293b02619a0ba361bd0b02d56988b631243f4f11"
+        ],
+        [
+          "lab6/ex/ex1/src/feed.ts",
+          "4e2754d66cc8d1fbc79daa93147c502333f9ee7ce623e1d4f99df4064b9a428e"
+        ],
+        [
+          "lab6/ex/ex1/src/main.tsx",
+          "8f4e78984bc058a6e3435d0ac511a523ca2890a31b28c025f1a2e5390a85671b"
+        ],
+        [
+          "lab6/ex/ex1/src/services.ts",
+          "9fec4ea290f2c5eb9816f3de6069150c80e96ecc95e0e1742cf999a9956089bf"
+        ],
+        [
+          "lab6/ex/ex1/src/style.css",
+          "d763faca23b60fc18a48c8120693e051b54a8822e2b4c90a3cd4bacca28baa28"
+        ],
+        [
+          "lab6/ex/ex1/storage.mjs",
+          "a1e459c0c2469279b95800e804bcc1f62ac3042346b0a161ac7e09dcf948d892"
+        ],
+        [
+          "lab6/ex/ex1/storage.test.mjs",
+          "6c59c8ca0c22252fcf0aef7002ffdb59afdbd2b688e1a87b6dca676fb0716508"
+        ],
+        [
+          "lab6/ex/ex1/tsconfig.json",
+          "13d0edea827c6a442204094a510e461c1a2220e6d23ebeabe01bfb5eecf5455c"
+        ],
+        [
+          "lab6/ex/ex2/.env.example",
+          "b7c7e82c54c9b54af0a1548e4ff012d49b45382bdc9d3bc7e30c537fe4f8f515"
+        ],
+        [
+          "lab6/ex/ex2/agent.mjs",
+          "5c79812afd1897ed778ec38b587bfc64a2f64916fec59d12f1ae8b2c7ea4cf91"
+        ],
+        [
+          "lab6/ex/ex2/agent.test.mjs",
+          "4a7a248fd2d14d81d1ad1e20359e8228e1b127ed8493bc7a50f0b74bd0c8eb82"
+        ],
+        [
+          "lab6/ex/ex2/dashboard.mjs",
+          "d91bacd721330193cd4e0e61e35934c25dd5e6e550e5f8e664855b768dabbb85"
+        ],
+        [
+          "lab6/ex/ex2/mcp.mjs",
+          "daf1188f0fe0df9d795718c4e20c44053491210cddc2ce7dcc4d9c384099a2be"
+        ],
+        [
+          "lab6/ex/ex2/mcp.test.mjs",
+          "574cb4c3d7e10a22ec8b24ac039c3c2b8aa05973592d758fc72bcb2f59b19558"
+        ],
+        [
+          "lab6/ex/ex2/package-lock.json",
+          "c178b31f6f688dcb0023634dfe2ea57e63e34132e5ece5dc3f786cf5192f7bc4"
+        ],
+        [
+          "lab6/ex/ex2/package.json",
+          "7b131b90fa2c5beb127a8cb2b8266ef5576e476ebc346a4cca4b99a8ff94071a"
+        ],
+        [
+          "lab6/ex/ex2/public/app.js",
+          "d1eb248a00d92d76323b4238a3250e42c6ee16667f969060289063d040782d1b"
+        ],
+        [
+          "lab6/ex/ex2/public/index.html",
+          "b8e1d8e9ce6c120d959c9732fa4019462c9f428383970478bc74c16654d2c7e4"
+        ],
+        [
+          "lab6/ex/ex2/public/style.css",
+          "065822a4bb69731ff3e84cbb7770b0fd465625036b6b8349b8219ca7f245ee92"
+        ],
+        [
+          "lab6/ex/ex2/stdio.test.mjs",
+          "afbf62b665f3b16a3593f389a3b0394c32749f322fb70ea44ee7bf1210b71344"
+        ],
+        [
+          "lab6/ex/ex2/workspace.mjs",
+          "12540f6e895f0b16838630a198d4b6fcfec347ce11e4b2ad21bc40c49e287536"
+        ],
+        [
+          "lab6/ex/ex2/workspace.test.mjs",
+          "01a8b2b6fbfd6d79790670a38c45d899e106e09a38f719de2bc3914cb41e3ca8"
+        ],
+        [
+          "lab6/ex/ex3/e2e/core.spec.mjs",
+          "3974d0f0420014fd57be6efcc269272bef2ebe5b4975b8ee6c7d65a95a1bb459"
+        ],
+        [
+          "lab6/ex/ex3/unit/regressions.test.mjs",
+          "54f498953baaff786614ed34b358f265354ce86b211f72e59ea5c5e9880626e6"
+        ],
+        [
+          "lab6/hw/hw1/.env.example",
+          "05ecce50dba3ff571784cd8f9b9c6c46ec3b1aecffa50620c12d28055fa5a579"
+        ],
+        [
+          "lab6/hw/hw1/apps/api/package.json",
+          "f933c97bdc3284446efcb6f53440f02e37914a47faafc2fcae1beeeeeca6a3dd"
+        ],
+        [
+          "lab6/hw/hw1/apps/api/src/app.ts",
+          "81e33927010c4b9c4e3b677d2f5e51ddddc276d876c40dbb99653e6e27895a25"
+        ],
+        [
+          "lab6/hw/hw1/apps/api/src/index.ts",
+          "eb929398f7cd44d7e85746347900fb969fc9aa7d1dea1694d62866b6ebccb6e9"
+        ],
+        [
+          "lab6/hw/hw1/apps/api/src/lib/cloudinary.ts",
+          "dc5c1b1d80835a396e820106236b70f11ab0358fc5d877b25df0cdc4a48fe5b7"
+        ],
+        [
+          "lab6/hw/hw1/apps/api/src/lib/errors.ts",
+          "bab0892b398aa23d77a9ef890f001691c25b2832b1092ebadf9bdc8ea8df6bda"
+        ],
+        [
+          "lab6/hw/hw1/apps/api/src/lib/mongoConfig.ts",
+          "4b2a951cde600901755bd3223bdf03ae8a517a869f3876ddd5b031d8318399e7"
+        ],
+        [
+          "lab6/hw/hw1/apps/api/src/lib/ports.ts",
+          "c064693add5d79228ad0978f6a0a09cd9a6e1922f411850cf133b8500e57d557"
+        ],
+        [
+          "lab6/hw/hw1/apps/api/src/middleware/auth.ts",
+          "21c792d0e025a74fb3eb4e4066f1946732755354bf7bca0f3e91edc78f58a0bb"
+        ],
+        [
+          "lab6/hw/hw1/apps/api/src/models/store.ts",
+          "f946df971e7ee5b09b5cbd5924aba0bb69c96328f3e4719fe8014796ade12038"
+        ],
+        [
+          "lab6/hw/hw1/apps/api/src/routes/feed.ts",
+          "7f0d966b5764ac51265536288ff7dd9f0534fc3a112d3b0812feb8a7e851ea5d"
+        ],
+        [
+          "lab6/hw/hw1/apps/web/index.html",
+          "07cc9a06ea01abeeb375117d3e02b35575ccc5e3300d34edb021c2c8743c54b2"
+        ],
+        [
+          "lab6/hw/hw1/apps/web/package.json",
+          "1a5823e1ea22ed8ca0938fb6de498c765cf72656e4b412646801a7225ed4e55e"
+        ],
+        [
+          "lab6/hw/hw1/apps/web/src/App.tsx",
+          "8bb9ce9e2514aba4922f1ef0808b5a10f58d0c8ea05ab4bf47191767b0ac7328"
+        ],
+        [
+          "lab6/hw/hw1/apps/web/src/components/AuthPanel.tsx",
+          "2feba6a51a9e8d11e73c22d248ba998510a343149f08fc825415a0024a253c16"
+        ],
+        [
+          "lab6/hw/hw1/apps/web/src/components/EvidencePostCard.tsx",
+          "13736ccd78b05e90e84f42dbea9821e6c9a552a22f950bc099de4fb9f9c6a472"
+        ],
+        [
+          "lab6/hw/hw1/apps/web/src/components/IncidentStories.tsx",
+          "e856172801b8cfac765b6a6fcc38557760b8d3a732e3a8456aee3a57555b8854"
+        ],
+        [
+          "lab6/hw/hw1/apps/web/src/components/Modal.tsx",
+          "9950582f044f129b2102e943afef3a0ab4270162e9f6fdadbc18d0d43b683429"
+        ],
+        [
+          "lab6/hw/hw1/apps/web/src/components/UploadModal.tsx",
+          "8bfaa54be6e2231785c855929a5ea426b313a96f9b6783aa7d61362e1e5c5e2b"
+        ],
+        [
+          "lab6/hw/hw1/apps/web/src/hooks/useSocialFeed.ts",
+          "8348231386a13079933d5b0f29dbe50fe8fbf9613b7ff00292412753941a9b4f"
+        ],
+        [
+          "lab6/hw/hw1/apps/web/src/lib/api.ts",
+          "fe935787559d3df67293187dd36884729f2a0295dc5ac68a8bdb04f0afc6bf7b"
+        ],
+        [
+          "lab6/hw/hw1/apps/web/src/lib/auth.ts",
+          "51db8a2e4d60ccace47da9bdde3b1be9cd5ae39a73b10d706f41a15213834d82"
+        ],
+        [
+          "lab6/hw/hw1/apps/web/src/lib/demoAuth.ts",
+          "ab55fd1b1e744ef23c2d95b68c8bbc919c94a6ba37ff8b6e9f2024a7b6fdda27"
+        ],
+        [
+          "lab6/hw/hw1/apps/web/src/lib/demoFeed.ts",
+          "29771b444ec7717642552f503897185c59f258aa0d92c975c8c3a034cf7c32cc"
+        ],
+        [
+          "lab6/hw/hw1/apps/web/src/lib/feed.ts",
+          "e6eddc2decaf1062e1fc25736d1d2c33e462ff02aa8e5b67edafd8b6f0e1abd1"
+        ],
+        [
+          "lab6/hw/hw1/apps/web/src/lib/pusher.ts",
+          "3baa4d9904ad4d0cd590046758396819342e23c5dff7317540c123c07afe68d0"
+        ],
+        [
+          "lab6/hw/hw1/apps/web/src/main.tsx",
+          "075c1fb7e6a7a9fe463e6ec23ebe01423fbfc9cd8fc6162e89dcdeffe2dca685"
+        ],
+        [
+          "lab6/hw/hw1/apps/web/src/style.css",
+          "f7c59ed3a94a42cb948cccf07463e5d553169da5bda289d9eeba0bdc0d2933d0"
+        ],
+        [
+          "lab6/hw/hw1/apps/web/vite.config.ts",
+          "e37d89675b9e828fb2639a2660c25805a089f4e0e58ea028b5a15062f02871bb"
+        ],
+        [
+          "lab6/hw/hw1/eslint.config.mjs",
+          "4cbf24f042c0132682aae326b92f8dbe4fe39edd00619afc1b2301e615476649"
+        ],
+        [
+          "lab6/hw/hw1/package-lock.json",
+          "036844abae6016a837f6587a29b308f87dd987125544d95ce07f3d5b6cd894c1"
+        ],
+        [
+          "lab6/hw/hw1/package.json",
+          "25c07d5b8737d9c62ec5b0a30c4935b3ced7e232764f084ad0e8a36c1350ff20"
+        ],
+        [
+          "lab6/hw/hw1/playwright.config.ts",
+          "61f30d0b3d22784c1a63fe56f451b3b8f7af6e105573b46c31f6be93374ed1b3"
+        ],
+        [
+          "lab6/hw/hw1/shared/contracts.ts",
+          "0941fa04f3535fa7b99c465bed57dc0b23dd55cdbd549db238dbd86ce2c73ae0"
+        ],
+        [
+          "lab6/hw/hw1/tests/e2e/archive.spec.ts",
+          "bbff506d095f4b5e7105c8d2be38051d2b0ed99255e86dc58211ee7d6fbe381e"
+        ],
+        [
+          "lab6/hw/hw1/tests/unit/api.test.ts",
+          "85f68fdd633316e80a96a9ea00a1ebe51c32087fb281cedcf5736a7576c180b2"
+        ],
+        [
+          "lab6/hw/hw1/tests/unit/browser-upload.test.ts",
+          "a006e229265c1f62cdf0cf1024d8d72d0d9224858958d8110ba4da597d9dcd3e"
+        ],
+        [
+          "lab6/hw/hw1/tests/unit/cloudinary-live.test.ts",
+          "7fecb8bbbc3f57c00db352acb66be079db158ccd82eae97987f7e89b23079627"
+        ],
+        [
+          "lab6/hw/hw1/tests/unit/cloudinary.test.ts",
+          "2e74f036408594c5706128882e6b1de4710a3cd10354395d117e6e075bd27827"
+        ],
+        [
+          "lab6/hw/hw1/tests/unit/mongo-config.test.ts",
+          "f8153088d9b674983d40e5fb4912efaeade521a32aa9fa9e9a6453db91e944c2"
+        ],
+        [
+          "lab6/hw/hw1/tests/unit/mongo.test.ts",
+          "2e904deb1946f1513ab191daadc3e36cd08d77fd78c004918d3aed3d856c9526"
+        ],
+        [
+          "lab6/hw/hw1/tests/unit/sync.test.ts",
+          "abad37f5f053e6266fadc972e2931e8a8042344915f583f17eef32a2cfc6c847"
+        ],
+        [
+          "lab6/hw/hw1/tsconfig.json",
+          "a44a9b0e4de8e10304b7035c10d2cde11df838be03c1024d7dadcad745c5cde0"
+        ],
+        [
+          "lab6/hw/hw1/vitest.config.ts",
+          "4ed5d3c889ad205596b69fd1bc88be75187df3b549ab966a9d2f42200321a3f4"
+        ],
+        [
+          "lab6/hw/hw2/.env.example",
+          "f68791450da7b81527d29e66e59f8470432b57b1b674c354c4e3ab1fbafc051e"
+        ],
+        [
+          "lab6/hw/hw2/.gitkeep",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "lab6/hw/hw2/apps/web/index.html",
+          "5648aa01f0846d43f45c12ddec307d36cb79011fbcc344b9032df846913e3239"
+        ],
+        [
+          "lab6/hw/hw2/apps/web/package.json",
+          "bf6ae15f857c1c8c4c0036442aa659280de86235e5eecb5faf1b2ef1d6b32540"
+        ],
+        [
+          "lab6/hw/hw2/apps/web/src/ReviewDialog.tsx",
+          "6d62102683ba35e6f1ba383ae703d663a914bbddae2e19e5dc808a30da13dd59"
+        ],
+        [
+          "lab6/hw/hw2/apps/web/src/Workbench.tsx",
+          "774e49ba8530ecc0907b384bc2764d2a18d49cbac21bc71d17ecb2bc6eff39fc"
+        ],
+        [
+          "lab6/hw/hw2/apps/web/src/api.ts",
+          "94f9e68f2e85ac6021d7b3b2fc8ba3975cd66a7d62ab2ae2816df786356d72af"
+        ],
+        [
+          "lab6/hw/hw2/apps/web/src/main.tsx",
+          "4f85dba09aa529a32aef2fa19e776ab193ee377ff28b6af04ddda4038a404a03"
+        ],
+        [
+          "lab6/hw/hw2/apps/web/src/style.css",
+          "df0ab1f6936346774eab7789424c468aef96d4850cc300beed32ea6b37064c6b"
+        ],
+        [
+          "lab6/hw/hw2/apps/web/src/vite-env.d.ts",
+          "424faf9241dd699dda995b367ed36665732da1e6ec1f33b2fd40394488ecac92"
+        ],
+        [
+          "lab6/hw/hw2/apps/web/vite.config.ts",
+          "613b9220286a358262d15a319519ed8f53f7e57ee86f1abcb061b6a7379c95a6"
+        ],
+        [
+          "lab6/hw/hw2/eslint.config.mjs",
+          "7e2a8bb60861d100182221e2c442d8f8d465380d12fb7685749676e65491f98b"
+        ],
+        [
+          "lab6/hw/hw2/fixtures/workspace/config/service.json",
+          "36d62b3ccc9d7ae1731236ceaeec63a9087b32dbaa1a3c356d0db07e2186ef66"
+        ],
+        [
+          "lab6/hw/hw2/fixtures/workspace/index.html",
+          "369e0f641f5acf667e18d1ae4f359cbb4e8330e6aa04bd5b61b8ea1dfe2e4aa8"
+        ],
+        [
+          "lab6/hw/hw2/fixtures/workspace/src/settings.ts",
+          "3c2179d4d95c548d4b5fb0e1be2ea2f784cddbe86aa390196c95211df93a0147"
+        ],
+        [
+          "lab6/hw/hw2/package-lock.json",
+          "896d83eeaec79a57fa10be2097c8f202107bbed1cc415d07845330c62d7349dc"
+        ],
+        [
+          "lab6/hw/hw2/package.json",
+          "a0d1f4ad80ad5841b05d3e1e6abe5bc23cb50e9807fe30754b5befd3038e992d"
+        ],
+        [
+          "lab6/hw/hw2/packages/mcp-audit-server/package.json",
+          "a42e2fde638a24766008b2bc00e23c9292a17fb2ece76f9b0f15bd034302ffb4"
+        ],
+        [
+          "lab6/hw/hw2/packages/mcp-audit-server/src/agent.ts",
+          "99fc7d8faf46fb7d377296f390ef279042d6c152b200eec32fb128c52d37514f"
+        ],
+        [
+          "lab6/hw/hw2/packages/mcp-audit-server/src/config.ts",
+          "43a28325821dbdd680952de4a2785b9fc9c2cffcf2f859c01964981a439c56db"
+        ],
+        [
+          "lab6/hw/hw2/packages/mcp-audit-server/src/dashboard.ts",
+          "97f050cf2d14e61fa38e12103d5d8e23e4b19c7cb85512ee26ca5f222ffda1a1"
+        ],
+        [
+          "lab6/hw/hw2/packages/mcp-audit-server/src/errors.ts",
+          "26a1007fb8dde5c2e153d36ff7608e308537310dec6ba050846125ac53030cf1"
+        ],
+        [
+          "lab6/hw/hw2/packages/mcp-audit-server/src/server.ts",
+          "8882fe9d4841bd30fad746c6b3ffa2a39b27d3a8a3ea28b468203ab65670ecdc"
+        ],
+        [
+          "lab6/hw/hw2/packages/mcp-audit-server/src/stdio.ts",
+          "6905ea2ca4d41303b174e08b50fc6b1ab64c05658924929116fc347598cb7893"
+        ],
+        [
+          "lab6/hw/hw2/packages/mcp-audit-server/src/tools/audit.ts",
+          "5474e009e4d068aabfe2288b99511c7d4c394280ff879b85622fe4ea9d02cf2c"
+        ],
+        [
+          "lab6/hw/hw2/packages/mcp-audit-server/src/tools/jsx.ts",
+          "98bf18e40a496e9277536c78abae86153cab493130128b028dd74e7b07b22d7d"
+        ],
+        [
+          "lab6/hw/hw2/packages/mcp-audit-server/src/tools/patch.ts",
+          "16da6bc3a4361378e6b3cd8c1f8ba9ec351a54baf58259de38a96c57773a58d0"
+        ],
+        [
+          "lab6/hw/hw2/packages/mcp-audit-server/src/tools/scan.ts",
+          "1573a1926c00fe98e90055f1451065f1a6878ba752e993b5a6d9be0d8032ee1c"
+        ],
+        [
+          "lab6/hw/hw2/packages/mcp-audit-server/src/workspace.ts",
+          "bdeb724226acfb7c2dd71c2d78e2a7d5f4cd467c2b970e0957154b3b506d94a0"
+        ],
+        [
+          "lab6/hw/hw2/playwright.config.ts",
+          "9a45b799a178c7ac6ef0be1991ce3fb7d668ad26b5b7ad22f29ca1fa0b4d1080"
+        ],
+        [
+          "lab6/hw/hw2/shared/contracts.ts",
+          "eb25e9d6c1338af7fef5a39468f8b551f8689676764c8118e98236daf6df875b"
+        ],
+        [
+          "lab6/hw/hw2/tests/e2e/workbench.spec.ts",
+          "add37af0a97baeea7313988d50673443170eb7dc7cc5d2f15cbc0e6717b74d12"
+        ],
+        [
+          "lab6/hw/hw2/tests/unit/mcp.test.ts",
+          "45648fcb40ec8c652eca02c09ca796098d0c92b9baaa4de13e54c7d24777c479"
+        ],
+        [
+          "lab6/hw/hw2/tsconfig.json",
+          "9f3231af5bbab18ade989659b62d3c9a6b01412002ded1ba8aae9ac951685b22"
+        ],
+        [
+          "lab6/hw/hw2/vitest.config.ts",
+          "06d6aa9d79385896dcbe836ad7b786260505c644f2481db8fc5983e1278489c9"
+        ],
+        [
+          "lab6/hw/hw3/.env.example",
+          "b341dc6ec41dd3607210ee38ce19e723e810af5a81a5631d7f8d1dacdbe377e9"
+        ],
+        [
+          "lab6/hw/hw3/.gitkeep",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "lab6/hw/hw3/apps/web/index.html",
+          "750d0addb0f497bc152ec3957fa5f5bcfb97047beb66609781b8bafdfcb1a26c"
+        ],
+        [
+          "lab6/hw/hw3/apps/web/package.json",
+          "2776b827b568c79277376b7d0216f032a501faeded62268fea94e6d462d7c981"
+        ],
+        [
+          "lab6/hw/hw3/apps/web/public/data/season.json",
+          "5ab8f3ddeef55d033a54d66dfbd92766af8640b1a260a14a20aa0d9786d55a0f"
+        ],
+        [
+          "lab6/hw/hw3/apps/web/src/App.tsx",
+          "1393370fd913827c5dcb757a8cb727a4e26469175890a8e0b0e1e0c4042e89de"
+        ],
+        [
+          "lab6/hw/hw3/apps/web/src/components/Stories.tsx",
+          "6174da110e80ab791d692c4595f34cb34e873a8ae47152c561974d468a49a7fa"
+        ],
+        [
+          "lab6/hw/hw3/apps/web/src/hooks/useSeason.ts",
+          "fafde7d9a329c625d4a72a5e127c8cc750293fa58ff8a56aa0d0ee46f60558f3"
+        ],
+        [
+          "lab6/hw/hw3/apps/web/src/lib/feed.ts",
+          "4b9cfa5e28bcdc76e8d57a6450530d8216d53c27b4ffd518885d556542b583f6"
+        ],
+        [
+          "lab6/hw/hw3/apps/web/src/lib/models.ts",
+          "66614b0badf192767decee029b238a3e21c0b2bfebe9d202074d70d212c724d0"
+        ],
+        [
+          "lab6/hw/hw3/apps/web/src/lib/observability.ts",
+          "ffd5f5fe3ffd9e475119a20d41a9c3907e566ce35fa6c5cf1893ddb94473405e"
+        ],
+        [
+          "lab6/hw/hw3/apps/web/src/lib/standings.ts",
+          "b10cadecc671f3d48864d2188cf8a52b9cbf6e0e82a5d25cb2e907da31a4ace7"
+        ],
+        [
+          "lab6/hw/hw3/apps/web/src/lib/streak.ts",
+          "884a385c29c0747e5ddd4d42507bfbfb07f194e812cb76d7687aa8fcb27995c4"
+        ],
+        [
+          "lab6/hw/hw3/apps/web/src/main.tsx",
+          "0a8662be0464b7ff204566dbc701db9e64f88140afabb9ecabe74116bdd37c4b"
+        ],
+        [
+          "lab6/hw/hw3/apps/web/src/style.css",
+          "6db9976605f953d262a0228a105809bcf831c6eaf83cd915dd704be97e560481"
+        ],
+        [
+          "lab6/hw/hw3/apps/web/vite.config.ts",
+          "613b9220286a358262d15a319519ed8f53f7e57ee86f1abcb061b6a7379c95a6"
+        ],
+        [
+          "lab6/hw/hw3/eslint.config.mjs",
+          "6fac828f78f96631920b2b41e0ab5a9fcbc7f63499b52e2c5e2f672eafd5c1b6"
+        ],
+        [
+          "lab6/hw/hw3/package-lock.json",
+          "2fc28f8329a6c350e309123a42a91545506ec70eceaaff0e2a831a0e327f7eb2"
+        ],
+        [
+          "lab6/hw/hw3/package.json",
+          "ceaca2f89da25bb287934e52c5083ef9828bd166576c18b4154c4b42bcde6db7"
+        ],
+        [
+          "lab6/hw/hw3/playwright.config.ts",
+          "a92051172e74578d45889dba285211832fff075cd0e774fdde8569c8f7116959"
+        ],
+        [
+          "lab6/hw/hw3/tests/e2e/dashboard.spec.ts",
+          "a123fc969d7679cd5d599b6f0ed7f335aa37e2150f6b1112144cacb23e4724ea"
+        ],
+        [
+          "lab6/hw/hw3/tests/unit/observability.test.ts",
+          "4190a6730fbd98b09c895add8396bdf9099f61715ebdcf6eb3d65e417bf4c051"
+        ],
+        [
+          "lab6/hw/hw3/tests/unit/tracker.test.ts",
+          "0bfb6296c9cc0a47610f56c23eb0275527121fc9dee11ef3eb41bc403ba930a1"
+        ],
+        [
+          "lab6/hw/hw3/tsconfig.json",
+          "c8829518f5da6469db4852908ab1e35cbd62b8b61e0229aa06fa554009e3956a"
+        ],
+        [
+          "lab6/hw/hw3/vitest.config.ts",
+          "06d6aa9d79385896dcbe836ad7b786260505c644f2481db8fc5983e1278489c9"
+        ],
+        [
+          "lab6/hw/hw4/.env.example",
+          "156203b2ba836b1e86498f489694020fcea688369868652b360e0569af2bb865"
+        ],
+        [
+          "lab6/hw/hw4/.gitkeep",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "lab6/hw/hw4/apps/api/package.json",
+          "56ff0e7011ad1b11b90681d5affc4250aabd4afcc979645f5aac69395af2273b"
+        ],
+        [
+          "lab6/hw/hw4/apps/api/src/app.ts",
+          "89ea123c721964253a818976152d90281acb75ef0ba2dda12383c1a7327a2df2"
+        ],
+        [
+          "lab6/hw/hw4/apps/api/src/index.ts",
+          "7c24da7acc943451386075f48f0cc5fd2a14cab1a03748dd0fad13df667cf55f"
+        ],
+        [
+          "lab6/hw/hw4/apps/api/src/lib/cloudinary.ts",
+          "dc5c1b1d80835a396e820106236b70f11ab0358fc5d877b25df0cdc4a48fe5b7"
+        ],
+        [
+          "lab6/hw/hw4/apps/api/src/lib/errors.ts",
+          "525484ce59167a65483473d3f39f2cd03ea15654f0466ec658eba577a5cdba4f"
+        ],
+        [
+          "lab6/hw/hw4/apps/api/src/lib/mongoConfig.ts",
+          "4b2a951cde600901755bd3223bdf03ae8a517a869f3876ddd5b031d8318399e7"
+        ],
+        [
+          "lab6/hw/hw4/apps/api/src/lib/ports.ts",
+          "006eb1cc5ba515f2e1bd700bebb6e0e1e16a0e26970b847c9f498345665fde21"
+        ],
+        [
+          "lab6/hw/hw4/apps/api/src/middleware/auth.ts",
+          "e404af794ca3767da551031f8b458ce2916747023571c9d1dddd1176b03ff1ab"
+        ],
+        [
+          "lab6/hw/hw4/apps/api/src/models/store.ts",
+          "f946df971e7ee5b09b5cbd5924aba0bb69c96328f3e4719fe8014796ade12038"
+        ],
+        [
+          "lab6/hw/hw4/apps/api/src/routes/feed.ts",
+          "80b48a524fdbb3c9d364f44d208fc37920726cffe0da055c9e2ba27aeaf1390c"
+        ],
+        [
+          "lab6/hw/hw4/apps/web/index.html",
+          "77e318b091f9f85f097c3000bf14ae0bf7b3c72ffebf434618bb3db6c3b250ea"
+        ],
+        [
+          "lab6/hw/hw4/apps/web/package.json",
+          "7067b95f9d459793559d374130defb19ea7294a526ef710f720908a4bc5400ca"
+        ],
+        [
+          "lab6/hw/hw4/apps/web/src/App.tsx",
+          "9ac340ae5df5c6a919e043afb84a296935763b6ed07cc281779aee314d277ef7"
+        ],
+        [
+          "lab6/hw/hw4/apps/web/src/components/AuthPanel.tsx",
+          "f2b579ed6363b90e239a16a4c49927595c1fb160bc3ff0141958f77d1f8e7339"
+        ],
+        [
+          "lab6/hw/hw4/apps/web/src/components/EvidencePostCard.tsx",
+          "13736ccd78b05e90e84f42dbea9821e6c9a552a22f950bc099de4fb9f9c6a472"
+        ],
+        [
+          "lab6/hw/hw4/apps/web/src/components/IncidentStories.tsx",
+          "982f0c032491929a14b2d3c3ec7f0f80cbff4f9d874828ec1a023d1963b7a9b6"
+        ],
+        [
+          "lab6/hw/hw4/apps/web/src/components/Modal.tsx",
+          "80dca723a96f67b42da04efaec68dfbbf201528263cc3fffe5af6cbcd5c6dcb3"
+        ],
+        [
+          "lab6/hw/hw4/apps/web/src/components/UploadModal.tsx",
+          "959bee9af720cdc83226462212619176887f83bc1e5c8066c83b2bbcc1644a4d"
+        ],
+        [
+          "lab6/hw/hw4/apps/web/src/hooks/useSocialFeed.ts",
+          "8194486c0b7a385da1e2c1d5b0c150b04e4913c8a4e48540759af1444872e291"
+        ],
+        [
+          "lab6/hw/hw4/apps/web/src/lib/api.ts",
+          "fe935787559d3df67293187dd36884729f2a0295dc5ac68a8bdb04f0afc6bf7b"
+        ],
+        [
+          "lab6/hw/hw4/apps/web/src/lib/auth.ts",
+          "bfd26ffba1aabbdf36e9d39d915b8154be6e71ef59ad4b3856c96e167adcb942"
+        ],
+        [
+          "lab6/hw/hw4/apps/web/src/lib/demoAuth.ts",
+          "e5523e4dc1fc8c6319c34ccf329b598b60f87ce93e68d47c62319df1badec4b6"
+        ],
+        [
+          "lab6/hw/hw4/apps/web/src/lib/demoFeed.ts",
+          "322da6ec1993602ba493fab262acf885ef5372f3466460455fab0a8effe04b22"
+        ],
+        [
+          "lab6/hw/hw4/apps/web/src/lib/feed.ts",
+          "7b6489cbd7879fb7a3488d99377bbaff31d8844765b27dbafdba754b2b3139a1"
+        ],
+        [
+          "lab6/hw/hw4/apps/web/src/lib/pusher.ts",
+          "007d16004751b9ec4bbac4e310b9d44d62986a18527d4fa6beba22ddc661fdd1"
+        ],
+        [
+          "lab6/hw/hw4/apps/web/src/main.tsx",
+          "cf532cb2d33a47d50c199f21e3e2e6f682e114afbce1482159cdd50452111975"
+        ],
+        [
+          "lab6/hw/hw4/apps/web/src/style.css",
+          "66aa58953a5d4c6bdcf1286f6301a521133eb771a440e7e1b794dfd158d07dff"
+        ],
+        [
+          "lab6/hw/hw4/apps/web/vite.config.ts",
+          "5121a551a53be866bf042a2554728354227c05499890a5cab63c4680d9791bcf"
+        ],
+        [
+          "lab6/hw/hw4/eslint.config.mjs",
+          "4cbf24f042c0132682aae326b92f8dbe4fe39edd00619afc1b2301e615476649"
+        ],
+        [
+          "lab6/hw/hw4/package-lock.json",
+          "d644370141bcce4c79731be3926966ab2ebe49a4ddce4683c8a4590ec750f3ed"
+        ],
+        [
+          "lab6/hw/hw4/package.json",
+          "dedcbb2138fb01ead4821433cd64478055dde3c2f1478191f081992ab01acee1"
+        ],
+        [
+          "lab6/hw/hw4/playwright.config.ts",
+          "6006769611c3aae47d9c183999e2975d37545c7de8f7e2e51fa704e919672e3d"
+        ],
+        [
+          "lab6/hw/hw4/shared/contracts.ts",
+          "2d436420e6967488027483b299900fcca9fc6be1a73f656ef5894fdc740010bc"
+        ],
+        [
+          "lab6/hw/hw4/tests/e2e/archive.spec.ts",
+          "c2e81093ee51f399f9969b773122bd796bb3b1aa73de4b25e435b1279e6e5beb"
+        ],
+        [
+          "lab6/hw/hw4/tests/unit/api.test.ts",
+          "85f68fdd633316e80a96a9ea00a1ebe51c32087fb281cedcf5736a7576c180b2"
+        ],
+        [
+          "lab6/hw/hw4/tests/unit/browser-upload.test.ts",
+          "a006e229265c1f62cdf0cf1024d8d72d0d9224858958d8110ba4da597d9dcd3e"
+        ],
+        [
+          "lab6/hw/hw4/tests/unit/cloudinary-live.test.ts",
+          "35be3efb095edef485eca76d196dbeaf7979ee91844334cbd3aa4d9b7cec9730"
+        ],
+        [
+          "lab6/hw/hw4/tests/unit/cloudinary.test.ts",
+          "2e74f036408594c5706128882e6b1de4710a3cd10354395d117e6e075bd27827"
+        ],
+        [
+          "lab6/hw/hw4/tests/unit/mongo-config.test.ts",
+          "f8153088d9b674983d40e5fb4912efaeade521a32aa9fa9e9a6453db91e944c2"
+        ],
+        [
+          "lab6/hw/hw4/tests/unit/mongo.test.ts",
+          "f32a9582915de88bc1467bf8911cf02cb430f5622353da128df7ce646e8d91a5"
+        ],
+        [
+          "lab6/hw/hw4/tests/unit/sync.test.ts",
+          "68f9ecd2bd442afccce5cd97d91c718524a9740baa608bd19cfaf9142376d73f"
+        ],
+        [
+          "lab6/hw/hw4/tsconfig.json",
+          "ca1a2049a43b2c1953eb92fd361371fa581e8004c5312792ad6c609756258599"
+        ],
+        [
+          "lab6/hw/hw4/vitest.config.ts",
+          "76c294817af2b341264b862855b82e08bbfd41dbe8f95a36ba865fb37fb429ee"
+        ],
+        [
+          "lab6/hw/hw5/.env.example",
+          "a580c7808aba2caad19a521f1ebc93eaec11e5303e692d36a50e5da8d61b8f5e"
+        ],
+        [
+          "lab6/hw/hw5/.gitkeep",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "lab6/hw/hw5/apps/web/index.html",
+          "5648aa01f0846d43f45c12ddec307d36cb79011fbcc344b9032df846913e3239"
+        ],
+        [
+          "lab6/hw/hw5/apps/web/package.json",
+          "c6908fe036da8b4c56d88ec27424d18b1b6d263d9769daf31edab1da75791564"
+        ],
+        [
+          "lab6/hw/hw5/apps/web/src/ReviewDialog.tsx",
+          "6d62102683ba35e6f1ba383ae703d663a914bbddae2e19e5dc808a30da13dd59"
+        ],
+        [
+          "lab6/hw/hw5/apps/web/src/Workbench.tsx",
+          "5c2aa8175cbba5e18972c040cfef93cbd5ee905ad5d821c465bc8924a8e58204"
+        ],
+        [
+          "lab6/hw/hw5/apps/web/src/api.ts",
+          "c47e1cf3d98da8b0dd51e663e73a183a46098059d9911b1dbac6b854e80ea176"
+        ],
+        [
+          "lab6/hw/hw5/apps/web/src/main.tsx",
+          "4f85dba09aa529a32aef2fa19e776ab193ee377ff28b6af04ddda4038a404a03"
+        ],
+        [
+          "lab6/hw/hw5/apps/web/src/style.css",
+          "c0b795077bf91af00bb0840a09da88cbf8718a69f0bc4f9ffc2a967eb7f4d937"
+        ],
+        [
+          "lab6/hw/hw5/apps/web/src/vite-env.d.ts",
+          "424faf9241dd699dda995b367ed36665732da1e6ec1f33b2fd40394488ecac92"
+        ],
+        [
+          "lab6/hw/hw5/apps/web/vite.config.ts",
+          "613b9220286a358262d15a319519ed8f53f7e57ee86f1abcb061b6a7379c95a6"
+        ],
+        [
+          "lab6/hw/hw5/eslint.config.mjs",
+          "7e2a8bb60861d100182221e2c442d8f8d465380d12fb7685749676e65491f98b"
+        ],
+        [
+          "lab6/hw/hw5/fixtures/workspace/config/service.json",
+          "36d62b3ccc9d7ae1731236ceaeec63a9087b32dbaa1a3c356d0db07e2186ef66"
+        ],
+        [
+          "lab6/hw/hw5/fixtures/workspace/index.html",
+          "369e0f641f5acf667e18d1ae4f359cbb4e8330e6aa04bd5b61b8ea1dfe2e4aa8"
+        ],
+        [
+          "lab6/hw/hw5/fixtures/workspace/src/settings.ts",
+          "3c2179d4d95c548d4b5fb0e1be2ea2f784cddbe86aa390196c95211df93a0147"
+        ],
+        [
+          "lab6/hw/hw5/package-lock.json",
+          "c2eba5c0b62c2b4b64a523adb5d0b12ad78b90fcb0ed46ec66391c61fa80ec2b"
+        ],
+        [
+          "lab6/hw/hw5/package.json",
+          "05c1acd82bc4be4412375c46de8414bebbbcbd83905da85c4486a836d8aa55ec"
+        ],
+        [
+          "lab6/hw/hw5/packages/mcp-audit-server/package.json",
+          "fe72ff607281de0313a4076d7305c57be2bb18b82fa59b5c7cc8b7114afb6ad6"
+        ],
+        [
+          "lab6/hw/hw5/packages/mcp-audit-server/src/agent.ts",
+          "694c5b9baedd2015081490c0ff0cdec46cf19a0de0c43fdcb1d72e1a111fbacc"
+        ],
+        [
+          "lab6/hw/hw5/packages/mcp-audit-server/src/config.ts",
+          "15872a012c390b5ff3ba5dc116cdddb576b4502c519b5fdd6b74910110405300"
+        ],
+        [
+          "lab6/hw/hw5/packages/mcp-audit-server/src/dashboard.ts",
+          "e4036fde6995b0aa7fc3bd652d184c3f2cd0ce6dfda91d745823d1c319f3f7eb"
+        ],
+        [
+          "lab6/hw/hw5/packages/mcp-audit-server/src/errors.ts",
+          "26a1007fb8dde5c2e153d36ff7608e308537310dec6ba050846125ac53030cf1"
+        ],
+        [
+          "lab6/hw/hw5/packages/mcp-audit-server/src/server.ts",
+          "e67a554ddee155081c1d46f0f9894f13f346fd5c09f6fbf55d9550f2bfb7d20e"
+        ],
+        [
+          "lab6/hw/hw5/packages/mcp-audit-server/src/stdio.ts",
+          "a3ca6707d799f1290ee6d4caf17e614aeaeb37e9694758a58bd3e8946a77a612"
+        ],
+        [
+          "lab6/hw/hw5/packages/mcp-audit-server/src/tools/auditWcag.ts",
+          "a4e8298b4a9a88902ff3094956e3e49a8444d2c37be35e44a623e0b9608b4c2a"
+        ],
+        [
+          "lab6/hw/hw5/packages/mcp-audit-server/src/tools/jsx.ts",
+          "98bf18e40a496e9277536c78abae86153cab493130128b028dd74e7b07b22d7d"
+        ],
+        [
+          "lab6/hw/hw5/packages/mcp-audit-server/src/tools/patch.ts",
+          "e27d878b4fca249431cfc2336503f9bcae76d8bb19cd3c1e662412a1cefd32ff"
+        ],
+        [
+          "lab6/hw/hw5/packages/mcp-audit-server/src/tools/scan.ts",
+          "587079c41db55c0e17fcd6d4e6d80f9389f9cbca6706cce61dc7a5626d7d3b90"
+        ],
+        [
+          "lab6/hw/hw5/packages/mcp-audit-server/src/workspace.ts",
+          "bdeb724226acfb7c2dd71c2d78e2a7d5f4cd467c2b970e0957154b3b506d94a0"
+        ],
+        [
+          "lab6/hw/hw5/playwright.config.ts",
+          "d764b8923817372a484bd8c1c827d9df80b9aee82c452d65c0a8ba4d69e0be45"
+        ],
+        [
+          "lab6/hw/hw5/shared/contracts.ts",
+          "a124120628ed353e72461463299cc37563fc5ad1d76e39f9ebdef4a910316e1d"
+        ],
+        [
+          "lab6/hw/hw5/tests/e2e/workbench.spec.ts",
+          "bbf840aba380228caf1ac5bd818a6b46f7fa74472ff417a693b78ba5bec1ad08"
+        ],
+        [
+          "lab6/hw/hw5/tests/unit/mcp.test.ts",
+          "ce807342948eb2c1d2007d87e382397722a3da155a71420e8c3e42473df3b8d8"
+        ],
+        [
+          "lab6/hw/hw5/tsconfig.json",
+          "9f3231af5bbab18ade989659b62d3c9a6b01412002ded1ba8aae9ac951685b22"
+        ],
+        [
+          "lab6/hw/hw5/vitest.config.ts",
+          "06d6aa9d79385896dcbe836ad7b786260505c644f2481db8fc5983e1278489c9"
+        ],
+        [
+          "lab6/hw/hw6/.env.example",
+          "ef682c02de0968ef6c4811f389a590edd2ab45ec655efae82df8497eda512035"
+        ],
+        [
+          "lab6/hw/hw6/.gitkeep",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "lab6/hw/hw6/apps/web/index.html",
+          "750d0addb0f497bc152ec3957fa5f5bcfb97047beb66609781b8bafdfcb1a26c"
+        ],
+        [
+          "lab6/hw/hw6/apps/web/package.json",
+          "ec4cfdca71251bc5995c790791a7c610406ccfd9979a588828077fd0850b98c7"
+        ],
+        [
+          "lab6/hw/hw6/apps/web/public/data/season.json",
+          "5ab8f3ddeef55d033a54d66dfbd92766af8640b1a260a14a20aa0d9786d55a0f"
+        ],
+        [
+          "lab6/hw/hw6/apps/web/src/App.tsx",
+          "f945f4429ca6c1a02cd4c441b887af5c81a409ea94881a7c959c58b23cd110ad"
+        ],
+        [
+          "lab6/hw/hw6/apps/web/src/components/Stories.tsx",
+          "6174da110e80ab791d692c4595f34cb34e873a8ae47152c561974d468a49a7fa"
+        ],
+        [
+          "lab6/hw/hw6/apps/web/src/hooks/useSeason.ts",
+          "62f199d5809cc6e95c3aa571fefd6f84ff8f2e0798a3f922c56d49c6f9da1520"
+        ],
+        [
+          "lab6/hw/hw6/apps/web/src/lib/feed.ts",
+          "896fef216fb3ce1979f3beb53b30e18b405501b527a97c9ff21f828172840c72"
+        ],
+        [
+          "lab6/hw/hw6/apps/web/src/lib/models.ts",
+          "66614b0badf192767decee029b238a3e21c0b2bfebe9d202074d70d212c724d0"
+        ],
+        [
+          "lab6/hw/hw6/apps/web/src/lib/observability.ts",
+          "6d96565d6dfb2ab2dabc385a205dfa4656cabca9536ea8a7ad619d1fd332c651"
+        ],
+        [
+          "lab6/hw/hw6/apps/web/src/lib/standings.ts",
+          "b10cadecc671f3d48864d2188cf8a52b9cbf6e0e82a5d25cb2e907da31a4ace7"
+        ],
+        [
+          "lab6/hw/hw6/apps/web/src/lib/streak.ts",
+          "884a385c29c0747e5ddd4d42507bfbfb07f194e812cb76d7687aa8fcb27995c4"
+        ],
+        [
+          "lab6/hw/hw6/apps/web/src/main.tsx",
+          "f19bb39f395711c8659dbfba525f8618c4cf25ddf5002126c97673f53c707241"
+        ],
+        [
+          "lab6/hw/hw6/apps/web/src/style.css",
+          "6db9976605f953d262a0228a105809bcf831c6eaf83cd915dd704be97e560481"
+        ],
+        [
+          "lab6/hw/hw6/apps/web/vite.config.ts",
+          "613b9220286a358262d15a319519ed8f53f7e57ee86f1abcb061b6a7379c95a6"
+        ],
+        [
+          "lab6/hw/hw6/eslint.config.mjs",
+          "6fac828f78f96631920b2b41e0ab5a9fcbc7f63499b52e2c5e2f672eafd5c1b6"
+        ],
+        [
+          "lab6/hw/hw6/package-lock.json",
+          "7775a747753eac83869847745027871f485908088d36790073b76100e6727431"
+        ],
+        [
+          "lab6/hw/hw6/package.json",
+          "c440021869f5a6d4ff63d918a817f2f8e39df7218f985f1086989dd10ecf39e0"
+        ],
+        [
+          "lab6/hw/hw6/playwright.config.ts",
+          "ba6850e9064244f2f6be6e4806309e42537d36feecac43076baf2e7addbf4886"
+        ],
+        [
+          "lab6/hw/hw6/tests/e2e/dashboard.spec.ts",
+          "098d2554cc12ccc2acbcaaef0e3c3750e6b198de8f8a55418af8e0395b13508b"
+        ],
+        [
+          "lab6/hw/hw6/tests/e2e/vitals.spec.ts",
+          "fb5a6c92cc4b0393541b989b5fce7efc7116351d17927eee762b824110405493"
+        ],
+        [
+          "lab6/hw/hw6/tests/unit/observability.test.ts",
+          "eded899b3e3869117b1d210e5776bba06679bc51fe6dc856323dad120a3d0686"
+        ],
+        [
+          "lab6/hw/hw6/tests/unit/tracker.test.ts",
+          "76dd49669d680a22562e3411d08251be42e3496b0222a9b36a7153a7523382e6"
+        ],
+        [
+          "lab6/hw/hw6/tsconfig.json",
+          "c8829518f5da6469db4852908ab1e35cbd62b8b61e0229aa06fa554009e3956a"
+        ],
+        [
+          "lab6/hw/hw6/vitest.config.ts",
+          "06d6aa9d79385896dcbe836ad7b786260505c644f2481db8fc5983e1278489c9"
+        ],
+        [
+          "lab6/package-lock.json",
+          "451f76a78d072b6b2a2e81ac05513073084169e0427793979a24879f1c11e799"
+        ],
+        [
+          "lab6/package.json",
+          "3427b4bab2a31cf838ebe771ebac3e607cfd75a1bdc5642cdfe4d4ed5ec2cbaa"
+        ],
+        [
+          "lab6/playwright.config.mjs",
+          "c369552b8621708b8e5ee68a46f5dea665ae73f32ce388441424cc72a31009d9"
+        ],
+        [
+          "lab6/scripts/build-public.mjs",
+          "7ea95db60a2073f0f5ece6d39dbc9d62445c3ec6d8fa7e18acba6a9b884b4c91"
+        ],
+        [
+          "lab6/scripts/security-review.py",
+          "ea4e133539d65f78c626c6991b332a21739fd869275e80058229b94c02402d12"
+        ]
+      ],
+      "homeworkGates": {
+        "hw1": {
+          "run typecheck": {
+            "exit": 0,
+            "seconds": 26.39
+          },
+          "run lint": {
+            "exit": 0,
+            "seconds": 29.5
+          },
+          "test": {
+            "exit": 0,
+            "seconds": 16.17
+          },
+          "run build": {
+            "exit": 0,
+            "seconds": 15.73
+          },
+          "run test:e2e": {
+            "exit": 0,
+            "seconds": 31.75
+          }
+        },
+        "hw2": {
+          "run typecheck": {
+            "exit": 0,
+            "seconds": 19.0
+          },
+          "run lint": {
+            "exit": 0,
+            "seconds": 26.76
+          },
+          "test": {
+            "exit": 0,
+            "seconds": 25.62
+          },
+          "run build": {
+            "exit": 0,
+            "seconds": 11.3
+          },
+          "run test:e2e": {
+            "exit": 0,
+            "seconds": 31.84
+          }
+        },
+        "hw3": {
+          "run typecheck": {
+            "exit": 0,
+            "seconds": 20.43
+          },
+          "run lint": {
+            "exit": 0,
+            "seconds": 35.19
+          },
+          "test": {
+            "exit": 0,
+            "seconds": 10.45
+          },
+          "run build": {
+            "exit": 0,
+            "seconds": 13.19
+          },
+          "run test:e2e": {
+            "exit": 0,
+            "seconds": 28.42
+          }
+        },
+        "hw4": {
+          "run typecheck": {
+            "exit": 0,
+            "seconds": 23.11
+          },
+          "run lint": {
+            "exit": 0,
+            "seconds": 24.47
+          },
+          "test": {
+            "exit": 0,
+            "seconds": 19.06
+          },
+          "run build": {
+            "exit": 0,
+            "seconds": 12.26
+          },
+          "run test:e2e": {
+            "exit": 0,
+            "seconds": 30.33
+          }
+        },
+        "hw5": {
+          "run typecheck": {
+            "exit": 0,
+            "seconds": 24.32
+          },
+          "run lint": {
+            "exit": 0,
+            "seconds": 34.1
+          },
+          "test": {
+            "exit": 0,
+            "seconds": 24.61
+          },
+          "run build": {
+            "exit": 0,
+            "seconds": 3.26
+          },
+          "run test:e2e": {
+            "exit": 0,
+            "seconds": 38.92
+          }
+        },
+        "hw6": {
+          "run typecheck": {
+            "exit": 0,
+            "seconds": 20.06
+          },
+          "run lint": {
+            "exit": 0,
+            "seconds": 25.53
+          },
+          "test": {
+            "exit": 0,
+            "seconds": 5.79
+          },
+          "run build": {
+            "exit": 0,
+            "seconds": 3.55
+          },
+          "run test:e2e": {
+            "exit": 0,
+            "seconds": 24.27
+          }
+        }
+      },
+      "counts": {
+        "hw1": {
+          "vitestPassed": 17,
+          "liveSkipped": 1,
+          "e2ePassed": 3
+        },
+        "hw2": {
+          "vitestPassed": 6,
+          "liveSkipped": 0,
+          "e2ePassed": 3
+        },
+        "hw3": {
+          "vitestPassed": 17,
+          "liveSkipped": 0,
+          "e2ePassed": 4
+        },
+        "hw4": {
+          "vitestPassed": 17,
+          "liveSkipped": 1,
+          "e2ePassed": 3
+        },
+        "hw5": {
+          "vitestPassed": 7,
+          "liveSkipped": 0,
+          "e2ePassed": 3
+        },
+        "hw6": {
+          "vitestPassed": 19,
+          "liveSkipped": 0,
+          "e2ePassed": 6
+        }
+      },
+      "publicDeployment": {
+        "provider": "Sites Cloudflare",
+        "projectId": "appgprj_6b3079f046a881918e0a48c05344b5ee",
+        "siteSourceCommit": "606917f3d7ee444dcdc4f64dd17a1a187e3c04f3",
+        "version": 3,
+        "deploymentId": "appgdep_6b30da062f6081919c922d047c2763be",
+        "url": "https://lab6-homework-demos-24521171.kh-ng-gian-l-1276.chatgpt.site",
+        "scope": "Public demos only. No Cloudinary/Firebase/Pusher/MongoDB/Gemini/Sentry live provider claims.",
+        "customSecurityHeaders": "Cloudflare _headers prepared. Sites asset wrapper did not expose custom headers in the observed response."
+      },
+      "remoteCI": {
+        "pullRequest": "https://github.com/hoangnguyen412/web-app-24521171/pull/1",
+        "passedCodeCommit": "47470d9",
+        "homeworkPushRun": "https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52048612973",
+        "homeworkPrRun": "https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52048616892",
+        "exercisePrRun": "https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52048616863",
+        "finalDocumentationCommit": "See PR checks for the latest report-only commit; final response records its actual CI outcome."
+      },
+      "wordReport": {
+        "pages": 25,
+        "imageReferences": 53,
+        "bulletTexts": [
+          "HW1",
+          "HW2",
+          "HW3",
+          "HW4",
+          "HW5",
+          "HW6"
+        ],
+        "tables": 0,
+        "captions": 0,
+        "embeddedImagesMatchFinalFiles": true,
+        "offPageImages": [],
+        "sha256": "a8dcabd78a7a0cdb567b506f0516c084f4450c17e243c96bceb3a1b7a2943eda",
+        "previewNote": "Aspose evaluation watermark exists only in ignored internal PDF render, not in delivered DOCX."
+      },
+      "security": {
+        "scope": [
+          "lab6",
+          ".github/workflows",
+          "AGENTS.md",
+          "AI_FAILURE_AUDIT.md"
+        ],
+        "textSnapshots": 718,
+        "rules": [
+          "github-token",
+          "aws-access-key",
+          "google-api-key",
+          "private-key",
+          "slack-token",
+          "dead-heroku-url",
+          "gridfs-import",
+          "legacy-render"
+        ],
+        "findings": [],
+        "trackedPrivateEnv": [],
+        "trackedLab6BuildArtifacts": [],
+        "limitation": "Heuristic pattern scan of tracked text and reachable scoped history. Not a proof of absence of secrets."
+      }
+    }
+  ],
+  "submissionCleanup": {
+    "date": "2026-12-27",
+    "sourceCorrections": [
+      "Correct Ex1 server.mjs and scoped source references",
+      "Fix targeted encoding in HW5 UI/tests, root AGENTS/audit and HW5 README",
+      "Handle XHR abort rejection in HW1/HW4, without adding cancel UI",
+      "Add HTTP/network/timeout/abort browser failure and React hook optimistic rollback regressions",
+      "Correct HW4 rules to reference Part 1 HW1 feature brief"
+    ],
+    "initialAffectedGateResults": {
+      "hw1": {
+        "ci": 0,
+        "run typecheck": 0,
+        "run lint": 1,
+        "test": 0,
+        "run build": 0,
+        "run test:e2e": 0
+      },
+      "hw4": {
+        "ci": 0,
+        "run typecheck": 0,
+        "run lint": 0,
+        "test": 0,
+        "run build": 0,
+        "run test:e2e": 0
+      },
+      "hw5": {
+        "ci": 0,
+        "run typecheck": 0,
+        "run lint": 0,
+        "test": 0,
+        "run build": 0,
+        "run test:e2e": 0
+      }
+    },
+    "hw1CorrectedRerun": {
+      "run-typecheck": 0,
+      "run-lint": 0,
+      "test": 0
+    },
+    "localGateLogs": "Ignored lab6/.verification/prompt8/hwN-*.log; reproducible npm commands listed in FINAL_VERIFICATION.md",
+    "remoteCodeRuns": [
+      {
+        "id": 52093161614,
+        "name": "Lab 6 verification",
+        "event": "pull_request",
+        "conclusion": "success",
+        "url": "https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52093161614"
+      },
+      {
+        "id": 52093161640,
+        "name": "Lab 6 HW1 quality checks",
+        "event": "pull_request",
+        "conclusion": "success",
+        "url": "https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52093161640"
+      },
+      {
+        "id": 52093161662,
+        "name": "Lab 6 final quality gates",
+        "event": "pull_request",
+        "conclusion": "success",
+        "url": "https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52093161662"
+      },
+      {
+        "id": 52093157265,
+        "name": "Lab 6 HW1 quality checks",
+        "event": "push",
+        "conclusion": "success",
+        "url": "https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52093157265"
+      },
+      {
+        "id": 52093157164,
+        "name": "Lab 6 public demos",
+        "event": "push",
+        "conclusion": "success",
+        "url": "https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52093157164"
+      },
+      {
+        "id": 52093157133,
+        "name": "Lab 6 verification",
+        "event": "push",
+        "conclusion": "success",
+        "url": "https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52093157133"
+      },
+      {
+        "id": 52093157146,
+        "name": "Lab 6 final quality gates",
+        "event": "push",
+        "conclusion": "success",
+        "url": "https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52093157146"
+      }
+    ],
+    "mainProtection": {
+      "branch": "main",
+      "previouslyProtected": false,
+      "requiredStatusChecks": [
+        {
+          "context": "Lab 6 submission gate",
+          "app_id": 15368
+        }
+      ],
+      "strict": true,
+      "enforceAdmins": true,
+      "pullRequestRequired": true,
+      "requiredApprovingReviews": 0,
+      "dismissStaleReviews": true,
+      "conversationResolution": true,
+      "allowForcePushes": false,
+      "allowDeletions": false,
+      "pagesEnvironmentPolicy": "Unchanged, deploy restricted to main",
+      "verifiedBy": "Authenticated GitHub REST GET /branches/main/protection after successful PUT; no merge performed"
+    },
+    "publicSmoke": [
+      {
+        "homework": 1,
+        "url": "https://lab6-homework-demos-24521171.kh-ng-gian-l-1276.chatgpt.site/hw1/",
+        "status": 200,
+        "runtimeErrors": [],
+        "labelsVerified": true
+      },
+      {
+        "homework": 4,
+        "url": "https://lab6-homework-demos-24521171.kh-ng-gian-l-1276.chatgpt.site/hw4/",
+        "status": 200,
+        "runtimeErrors": [],
+        "labelsVerified": true
+      },
+      {
+        "homework": 5,
+        "url": "https://lab6-homework-demos-24521171.kh-ng-gian-l-1276.chatgpt.site/hw5/",
+        "status": 200,
+        "runtimeErrors": [],
+        "labelsVerified": true
+      }
+    ],
+    "freshLighthouse": {
+      "homework": 5,
+      "url": "https://lab6-homework-demos-24521171.kh-ng-gian-l-1276.chatgpt.site/hw5/",
+      "score": 100,
+      "fetchTime": "2026-12-27T10:28:32.568Z",
+      "version": "13.9.1",
+      "scope": "Fresh desktop audit of changed UI after version 4 deployment. Unchanged homework Lighthouse observations retained, not relabeled as fresh."
+    },
+    "reportSelection": {
+      "manifest": "lab6/docs/report/compact/selection.json",
+      "beforePages": 25,
+      "beforeImageReferences": 53,
+      "afterPages": 11,
+      "afterImageReferences": 24,
+      "original53ImagesPreserved": true,
+      "fourOriginalExactDuplicatePairsExcluded": true,
+      "fullAndCropDuplicateExhibits": false,
+      "workingInputBackup": "Ignored original-working-report.docx preserves user input; only the official report.docx is submitted."
+    },
+    "regressionBoundary": "git diff dd935fd -- lab1 lab2 lab3 lab4 lab5 lab6/ex is empty; unchanged checks reused, not falsely reported as rerun.",
+    "mongoose8PatchReview": "npm view mongoose@8 version checked; latest compatible major line and installed version both 8.24.15. Two critical inherited production package entries remain per media app; direct-seed workarounds unchanged.",
+    "securityReview": {
+      "command": "python lab6/scripts/security-review.py",
+      "exit": 0,
+      "findings": 0,
+      "scope": "Tracked source/current docs and reachable scoped history after cleanup edits; heuristic only"
+    },
+    "sourcePathReview": {
+      "resolvedExistingPaths": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/lab6-verification.yml",
+        "AGENTS.md",
+        "AI_FAILURE_AUDIT.md",
+        "lab6/ex/ex1/package-lock.json",
+        "lab6/ex/ex1/server.mjs",
+        "lab6/ex/ex2/mcp.mjs",
+        "lab6/hw/hw1/apps/api/package.json",
+        "lab6/hw/hw1/apps/api/src/app.ts",
+        "lab6/hw/hw1/apps/api/src/index.ts",
+        "lab6/hw/hw1/apps/api/src/lib/cloudinary.ts",
+        "lab6/hw/hw1/apps/api/src/middleware/auth.ts",
+        "lab6/hw/hw1/apps/api/src/models/store.ts",
+        "lab6/hw/hw1/apps/api/src/routes/feed.ts",
+        "lab6/hw/hw1/apps/web/package.json",
+        "lab6/hw/hw1/apps/web/src/App.tsx",
+        "lab6/hw/hw1/apps/web/src/components/EvidencePostCard.tsx",
+        "lab6/hw/hw1/apps/web/src/components/IncidentStories.tsx",
+        "lab6/hw/hw1/apps/web/src/components/UploadModal.tsx",
+        "lab6/hw/hw1/apps/web/src/hooks/useSocialFeed.ts",
+        "lab6/hw/hw1/apps/web/src/lib/api.ts",
+        "lab6/hw/hw1/apps/web/src/lib/auth.ts",
+        "lab6/hw/hw1/apps/web/src/lib/feed.ts",
+        "lab6/hw/hw1/apps/web/src/lib/pusher.ts",
+        "lab6/hw/hw1/apps/web/src/main.tsx",
+        "lab6/hw/hw1/package.json",
+        "lab6/hw/hw1/shared/contracts.ts",
+        "lab6/hw/hw1/tests/unit/cloudinary-live.test.ts",
+        "lab6/hw/hw1/tsconfig.json",
+        "lab6/hw/hw2/apps/web/src/ReviewDialog.tsx",
+        "lab6/hw/hw2/apps/web/src/main.tsx",
+        "lab6/hw/hw2/fixtures/workspace/index.html",
+        "lab6/hw/hw2/packages/mcp-audit-server/src/agent.ts",
+        "lab6/hw/hw2/packages/mcp-audit-server/src/dashboard.ts",
+        "lab6/hw/hw2/packages/mcp-audit-server/src/server.ts",
+        "lab6/hw/hw2/packages/mcp-audit-server/src/tools/audit.ts",
+        "lab6/hw/hw2/packages/mcp-audit-server/src/tools/patch.ts",
+        "lab6/hw/hw2/packages/mcp-audit-server/src/tools/scan.ts",
+        "lab6/hw/hw2/packages/mcp-audit-server/src/workspace.ts",
+        "lab6/hw/hw2/shared/contracts.ts",
+        "lab6/hw/hw3/apps/web/src/App.tsx",
+        "lab6/hw/hw3/apps/web/src/components/Stories.tsx",
+        "lab6/hw/hw3/apps/web/src/hooks/useSeason.ts",
+        "lab6/hw/hw3/apps/web/src/lib/feed.ts",
+        "lab6/hw/hw3/apps/web/src/lib/models.ts",
+        "lab6/hw/hw3/apps/web/src/lib/observability.ts",
+        "lab6/hw/hw3/apps/web/src/lib/standings.ts",
+        "lab6/hw/hw3/apps/web/src/lib/streak.ts",
+        "lab6/hw/hw3/apps/web/src/main.tsx",
+        "lab6/hw/hw4/apps/api/package.json",
+        "lab6/hw/hw4/apps/api/src/app.ts",
+        "lab6/hw/hw4/apps/api/src/index.ts",
+        "lab6/hw/hw4/apps/api/src/lib/cloudinary.ts",
+        "lab6/hw/hw4/apps/api/src/middleware/auth.ts",
+        "lab6/hw/hw4/apps/api/src/models/store.ts",
+        "lab6/hw/hw4/apps/api/src/routes/feed.ts",
+        "lab6/hw/hw4/apps/web/package.json",
+        "lab6/hw/hw4/apps/web/src/App.tsx",
+        "lab6/hw/hw4/apps/web/src/components/EvidencePostCard.tsx",
+        "lab6/hw/hw4/apps/web/src/components/IncidentStories.tsx",
+        "lab6/hw/hw4/apps/web/src/components/UploadModal.tsx",
+        "lab6/hw/hw4/apps/web/src/hooks/useSocialFeed.ts",
+        "lab6/hw/hw4/apps/web/src/lib/api.ts",
+        "lab6/hw/hw4/apps/web/src/lib/auth.ts",
+        "lab6/hw/hw4/apps/web/src/lib/feed.ts",
+        "lab6/hw/hw4/apps/web/src/lib/pusher.ts",
+        "lab6/hw/hw4/apps/web/src/main.tsx",
+        "lab6/hw/hw4/package.json",
+        "lab6/hw/hw4/shared/contracts.ts",
+        "lab6/hw/hw4/tests/unit/cloudinary-live.test.ts",
+        "lab6/hw/hw5/apps/web/src/ReviewDialog.tsx",
+        "lab6/hw/hw5/apps/web/src/main.tsx",
+        "lab6/hw/hw5/fixtures/workspace/index.html",
+        "lab6/hw/hw5/packages/mcp-audit-server/src/agent.ts",
+        "lab6/hw/hw5/packages/mcp-audit-server/src/dashboard.ts",
+        "lab6/hw/hw5/packages/mcp-audit-server/src/server.ts",
+        "lab6/hw/hw5/packages/mcp-audit-server/src/tools/auditWcag.ts",
+        "lab6/hw/hw5/packages/mcp-audit-server/src/tools/patch.ts",
+        "lab6/hw/hw5/packages/mcp-audit-server/src/tools/scan.ts",
+        "lab6/hw/hw5/packages/mcp-audit-server/src/workspace.ts",
+        "lab6/hw/hw5/shared/contracts.ts",
+        "lab6/hw/hw6/apps/web/src/App.tsx",
+        "lab6/hw/hw6/apps/web/src/components/Stories.tsx",
+        "lab6/hw/hw6/apps/web/src/hooks/useSeason.ts",
+        "lab6/hw/hw6/apps/web/src/lib/feed.ts",
+        "lab6/hw/hw6/apps/web/src/lib/models.ts",
+        "lab6/hw/hw6/apps/web/src/lib/observability.ts",
+        "lab6/hw/hw6/apps/web/src/lib/standings.ts",
+        "lab6/hw/hw6/apps/web/src/lib/streak.ts",
+        "lab6/hw/hw6/apps/web/src/main.tsx",
+        "lab6/hw/hw6/tests/e2e/vitals.spec.ts",
+        "lab6/hw/hw6/tsconfig.json",
+        "lab6/scripts/build-public.mjs",
+        "lab6/scripts/security-review.py"
+      ],
+      "corrections": [
+        "lab6/ex/ex1/server.mjs",
+        "Explicit HW2/HW5 stdio.ts paths, sibling dashboard.ts",
+        "Persisted final-evidence.json instead of temporary public.json"
+      ],
+      "note": "Scoped shorthand resolves within the indicated homework; source reference verification is distinct from live provider verification."
+    }
   }
 }

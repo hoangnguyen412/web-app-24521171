@@ -30,3 +30,14 @@ See the per-homework AI_FAILURE_AUDIT.md files for original observations. Live s
 | Word report | Existing embedded images included older assignment captures. | Refresh final test and Lighthouse images while preserving six native homework bullets and 53 pictures, then render and inspect every page. |
 
 The scripted agent uses a deterministic AI SDK test model and real local MCP tools. It is not a Gemini execution. Provider expiry rejection, real Firebase identities, hosted MongoDB, cross-session hosted Pusher and Sentry ingestion remain blocked by missing authorized configuration. The redacted security scan is heuristic and does not certify absence of every secret or vulnerability.
+
+## Submission cleanup observations
+
+| Scope | Actual finding | Fix and verification |
+| --- | --- | --- |
+| Upload regression coverage | The prior matrix described abort/error coverage more broadly than the success-only browser upload assertions. A new abort regression timed out because the Promise lacked onabort rejection. | ac86122 adds onabort and separate HTTP/network/timeout/abort tests plus actual React hook rollback/retry cases in HW1/HW4. Each now has 25 passes and one optional provider skip. |
+| Test lint | The first rollback fixture used a this alias, causing the real local/hosted lint gate to fail. | a428789 records instances explicitly; final typecheck/lint/unit runs and real six-HW push/PR quality matrix pass. No gate suppressed. |
+| Encoding and references | Permission labels and a few prose strings contained question marks in place of separators/apostrophes; the Multer matrix named a nonexistent index.ts. | Targeted replacements only, matching E2E updated, actual server.mjs and scoped source references checked. HW4 rules now identify the related HW1 feature slide correctly. |
+| Capture mode | Building public previews replaced the QA dist entry point; the local capture guard refused to accept disconnected UI as tool evidence. | Rebuild local QA assets, launch the real loopback MCP dashboard against fresh isolated fixtures, and capture actual execution/approval/re-audit. Public preview remains disconnected by design. |
+| Merge protection | No main protection existed. GitHub rejected an initial request containing both contexts and checks fields. | Use checks-only API configuration, then read back strict required Actions status, PR/admin enforcement and disabled force push/deletion. Reviewer count is explicitly zero. No merge or Pages policy change. |
+| Word selection | Original report had 53 images, four exact duplicate pairs and redundant full-state views; the working copy contained extra prose/links. Early compact layouts exceeded the page target. | Preserve originals and working backup, select 24 focused actual screenshots, use native inline layout and six bullets, render/inspect all 11 final pages and verify embedded bytes/ratios/bounds. No renderer watermark is stored in the submitted DOCX. |

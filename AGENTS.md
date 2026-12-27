@@ -23,6 +23,7 @@
 
 - Keep changes and commits scoped. Preserve user files and unrelated edits. Follow the requested branch, push and deployment instructions.
 - Include tests, reproducible steps and outstanding verification in PR evidence. Never turn failures into silent passes or rewrite history to hide a finding.
+- Preserve main protection: PR required, strict GitHub Actions Lab 6 submission gate and administrator enforcement; no force push or deletion. Keep the required status reporting on every PR, with explicit scope detection for the Lab 6 matrix. Required reviewer count is zero, so do not describe this as peer approval.
 
 ## Final Lab 6 publishing boundary
 

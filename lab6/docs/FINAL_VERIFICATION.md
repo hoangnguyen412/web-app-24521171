@@ -14,14 +14,14 @@ Node 24.22.0 and installed Chrome were used locally. All six projects have indep
 
 | Project | Vitest passed | Live skipped | Playwright passed | Local Lighthouse desktop/mobile | Public Lighthouse desktop/mobile |
 | --- | ---: | ---: | ---: | --- | --- |
-| HW1 | 17 | 1 | 3 | 100 / 100 | 100 / 100 |
+| HW1 | 25 | 1 | 3 | 100 / 100 | 100 / 100 |
 | HW2 | 6 | 0 | 3 | 100 / 100 | 100 / 100 |
 | HW3 | 17 | 0 | 4 | 100 / 100 | 100 / 100 |
-| HW4 | 17 | 1 | 3 | 100 / 100 | 100 / 100 |
+| HW4 | 25 | 1 | 3 | 100 / 100 | 100 / 100 |
 | HW5 | 7 | 0 | 3 | 100 / 100 | 100 / 100 |
 | HW6 | 19 | 0 | 6 | 100 / 100 | 100 / 100 |
 
-Total homework coverage is 83 passed unit/integration tests, 2 skipped live-provider tests and 22 passed browser scenarios. The shared Exercise verify command additionally passes 7 Vitest tests, 13 Node tests and 3 browser scenarios. These are separate counts.
+Total homework coverage is 99 passed unit/integration tests, 2 skipped live-provider tests and 22 passed browser scenarios. The shared Exercise verify command additionally passes 7 Vitest tests, 13 Node tests and 3 browser scenarios. These are separate counts.
 
 The HW6 local 64-entry duplicate/out-of-order burst measured LCP 220 ms, INP 24 ms and CLS 0. A separate anonymous browser run on the deployed HW3 demo measured LCP 776 ms, INP 24 ms and CLS 0. The deployed HW6 demo measured LCP 624 ms, INP 24 ms and CLS 0. Those are individual, unthrottled browser measurements on this machine, with the browser interaction harness observing actual entries. They are not population statistics, server load tests or received Sentry events.
 
@@ -37,8 +37,8 @@ The rubric allocates 25 points to each of the four groups. Rows expand every bul
 | Interactive incident feed and Stories | HW1/HW4 | apps/web/src/App.tsx, components/IncidentStories.tsx and hooks/useSocialFeed.ts in each media HW | npm run test:e2e | Real browser feed, modal, keyboard Stories and publish scenarios pass in labeled demo mode. HW4 also checks selected-image preview | Verified locally |
 | Exact EvidencePostCard contract | HW1/HW4 | apps/web/src/components/EvidencePostCard.tsx, apps/web/src/App.tsx, shared/contracts.ts | npm run typecheck; npm run test:e2e | Strict PostCardProps, article, username, time dateTime, alt, loading=lazy, caption, native aria-pressed button and feed key=post._id inspected and toggled | Verified locally |
 | Verification interaction does not claim real authenticity | HW1/HW4 | EvidencePostCard.tsx | npm run test:e2e; anonymous public smoke | Verify Evidence toggles to Evidence Verified with explicit local-review/authenticity disclaimer | Verified on production |
-| FormData direct upload and actual XHR progress boundary | HW1/HW4 | apps/web/src/lib/api.ts | tests/unit/browser-upload.test.ts | Native FormData and Cloudinary XHR upload progress/abort/error contracts exercised with a controlled XHR fixture | Verified locally |
-| Optimistic publish, rollback and state cleanup | HW1/HW4 | apps/web/src/hooks/useSocialFeed.ts and components/UploadModal.tsx | npm test; npm run test:e2e | Pending post, upload progress, failure cleanup, duplicate submission lock and blob revocation covered | Verified locally |
+| FormData direct upload and actual XHR progress boundary | HW1/HW4 | apps/web/src/lib/api.ts | tests/unit/browser-upload.test.ts | Native FormData/sign parameters and real progress callback boundary tested with controlled XHR. Separate HTTP 503, network, timeout and abort cases reject, do not persist metadata and never report completion | Verified locally |
+| Optimistic publish, rollback and state cleanup | HW1/HW4 | apps/web/src/hooks/useSocialFeed.ts and components/UploadModal.tsx | npm test; npm run test:e2e | tests/unit/upload-rollback.test.ts mounts the actual React hook with apiFeed and controlled XHR. Each HTTP/network/timeout/abort failure clears pending/progress, persists no post, revokes the blob URL and permits retry; success remains covered by browser-upload.test.ts and E2E | Verified locally |
 | Delta by _id rather than event-driven full refetch | HW1/HW4 | apps/web/src/lib/feed.ts, lib/pusher.ts, hooks/useSocialFeed.ts | tests/unit/sync.test.ts | Event callbacks merge by _id and preserve other posts. Reconnect may reconcile a snapshot, each event does not refetch | Verified locally |
 | Pusher cleanup and duplicate prevention | HW1/HW4 | lib/pusher.ts subscribe and hooks/useSocialFeed.ts effect cleanup | tests/unit/sync.test.ts | Controlled Pusher callbacks verify binding, deduplication, unbind/unsubscribe/disconnect and unmount protection | Verified locally |
 | Hosted Pusher between two real sessions | HW1/HW4 | apps/api/src/index.ts and web lib/pusher.ts | Two authenticated live sessions with provider configuration | Integration source retained, no authorized Pusher account configuration present | Blocked by external access |
@@ -80,12 +80,12 @@ The rubric allocates 25 points to each of the four groups. Rows expand every bul
 | GitHub Actions complete quality pipeline | All HW | .github/workflows/ci.yml | Real push and PR #1 checks | Six-HW matrix runs npm ci, tsc --noEmit, ESLint, Vitest, browser install, headless E2E and production build with failing steps propagated | Verified on production |
 | Exercise CI and valid Node version | Ex0-Ex3/all HW | .github/workflows/lab6-verification.yml, package engines and locks | Real push/PR runs; npm run verify | Node 24 used for supported Vite/MCP/native TS/Firebase dependencies, npm caching and working directories verified. No continue-on-error or strict disable | Verified on production |
 | Keyboard, focus, semantics and automated WCAG | All HW | Media components, QA apps/web/src/ReviewDialog.tsx, tracker Stories.tsx and CSS | npm run test:e2e; axe checks; Lighthouse | Feed/auth/upload/QA workflow state audits and keyboard/focus/Escape/skip checks pass. No automated violations in checked states | Verified locally |
-| Lighthouse accessibility >=95 | All HW | lab6/docs/report/hw1 through hw6 Lighthouse images | Lighthouse 13.9.1 accessibility runs | Fresh 12 local and 12 deployed desktop/mobile audits all 100. Public QA audits cover the honest preview, local E2E covers working tool states | Verified on production |
+| Lighthouse accessibility >=95 | All HW | lab6/docs/report/hw1 through hw6 Lighthouse images | Lighthouse 13.9.1 accessibility runs | The preceding final pass measured 12 local and 12 deployed desktop/mobile audits, all 100; unchanged observations are retained. Cleanup remeasured the changed HW5 public desktop UI at 100 after version 4 deployment. Public QA audits cover the honest preview, local E2E covers working tool states | Verified on production |
 | Full manual assistive-technology WCAG review | All HW | Relevant component source and CSS | Screen-reader/platform AT review | Automated/browser checks do not certify every WCAG 2.2 criterion; full screen-reader review was not available | Implemented but not verified |
 | AGENTS, env template, README and AI failure audit | All HW/root | AGENTS.md, AI_FAILURE_AUDIT.md, each HW documentation and .env.example | Source inspection; redacted scan | Setup, commands, stack, forbidden patterns, permission boundary, observed failures and real service gaps present | Verified locally |
 | Repository tree and independent projects | All Lab6 | lab6/hw/hw1 through hw6 | Six independent gate runs; git ls-files | Media apps/web and apps/api, QA apps/web and packages/mcp-audit-server, tracker apps/web, tests/e2e and real components/hooks/lib/middleware/routes in applicable projects. No empty filler directories | Verified locally |
 | Custom static-host response headers | Public preview | lab6/scripts/build-public.mjs _headers output | Live browser response header inspection | CSP/nosniff/referrer/permissions/HSTS configuration prepared. Sites wrapper did not expose those headers. Backends retain Helmet policies | Blocked by external access |
-| Final Word report format/evidence | All HW | lab6/docs/report/report.docx and hw1-hw6 image directories | DOCX XML/image hash inspection; full-page render | Six native homework bullet paragraphs, 53 final screenshot references, zero tables/captions/explanatory paragraphs. Original exhibit order/layout preserved | Verified locally |
+| Final Word report format/evidence | All HW | lab6/docs/report/report.docx and hw1-hw6 image directories | DOCX XML/image hash inspection; full-page render | Six native HW1-HW6 bullet paragraphs, 24 embedded screenshot references on 11 rendered pages, zero tables/captions/explanatory paragraphs/links. All pages visually inspected; exact hashes, aspect ratios and bounds checked. Original 53 images preserved | Verified locally |
 | Earlier lab regression boundary | Lab1-Lab5 and Lab6 Exercises | Existing source paths | Available prior-project gate sweep, git diff against starting revision; shared verify | Earlier sources are unchanged. Available gate outcomes and any pre-existing failures are separately recorded in final-evidence.json, not counted as new HW passes | Verified locally |
 
 ## Official API mapping and compatibility
@@ -99,7 +99,7 @@ The rubric allocates 25 points to each of the four groups. Rows expand every bul
 
 ## Deployment and remaining external boundaries
 
-Published with the authorized Sites workflow on Cloudflare-backed static hosting. Site source commit is 606917f3d7ee444dcdc4f64dd17a1a187e3c04f3, saved version 3 and deployment appgdep_6b30da062f6081919c922d047c2763be. This is a built artifact deployment of the same independent projects, not a framework replacement.
+Published with the authorized Sites workflow on Cloudflare-backed static hosting. Site source commit is f270e9b4fee469053d40121d721cac3ca0431566, saved version 4 and deployment appgdep_6b30e7de00c481919ab02a66494b8fc1. This is a built artifact deployment of the same independent projects, not a framework replacement.
 
 | Homework | Verified public URL | Public behavior |
 | --- | --- | --- |
@@ -131,3 +131,29 @@ The available Lab3-Lab5 scripts produced 38 passed gates and four pre-existing l
 The public build prepares Cloudflare `_headers` for CSP, nosniff, referrer, permissions and HSTS, plus no-store tracker JSON. The Sites asset wrapper did not expose those custom response headers in the observed live response. Host-level custom-header control is therefore blocked on this provider interface and is not marked verified. Media and local QA backends independently retain their tested Helmet policies. [Cloudflare static-header configuration](https://developers.cloudflare.com/workers/static-assets/headers/).
 
 The complete per-scope commit hashes and gate outcomes are in final-evidence.json. Real hosted quality checks passed on both push and PR for the final code commit. Report/documentation changes are pushed separately and their final hosted check outcome is verified before delivery. No pull request was merged and no protection policy was weakened.
+
+## Final submission cleanup (Prompt 8)
+
+The executable/configuration inputs from the previous verification were compared before editing. Changes are limited to real encoding/reference defects, HW1/HW4 abort handling and missing regression assertions, the required CI status, and submission artifacts. No previous Lab or Exercise source changed. No bonus homework was created. Provider blockers were retained without repeating account setup.
+
+HW1, HW4 and HW5 each ran npm ci, npm run typecheck, npm run lint, npm test, npm run build and npm run test:e2e locally, using installed Chrome. HW1's first lint run correctly failed on a test-only alias; a428789 fixed it, then typecheck, lint and the complete 25-pass/one-live-skip unit suite were rerun successfully. HW4 has 25 passes/one live skip; HW5 has seven passes. A real push and PR quality matrix on a428789 passed all six independent projects. Unchanged HW2/HW3/HW6 and Exercise local results above are retained evidence, not newly claimed local reruns. The final documentation push is checked again before delivery.
+
+The new upload regressions distinguish success/progress, HTTP upload rejection, network error, timeout and abort. The abort Promise previously hung in a failing regression; the onabort handler now rejects. Four React hook integration cases verify optimistic rollback and retry after each failure. They use controlled XHR and do not claim a live Cloudinary transfer.
+
+### Required merge gate
+
+Authenticated GitHub inspection found main unprotected and no repository ruleset. Main now requires a pull request, an up-to-date successful **Lab 6 submission gate** from GitHub Actions app 15368, resolved conversations and enforcement for administrators. Force-push and deletion are disabled. Required reviewer count is zero; this does not claim independent peer approval. Existing Pages environment restrictions remain unchanged. No PR was merged.
+
+The status reports on every PR. Applicable Lab6 changes require every homework matrix gate to succeed; non-Lab6-only changes explicitly skip that matrix. Scope-job failure or any applicable failure/cancellation fails the submission gate. This avoids an indefinitely pending required status caused by workflow-level PR path filters. Source: .github/workflows/ci.yml. Successful source PR evidence: https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52093161662.
+
+### Compact report review
+
+The report changed from **25 pages / 53 image references** to **11 pages / 24 images**, distributed HW1=4, HW2=4, HW3=3, HW4=4, HW5=5 and HW6=4. It removes 29 image occurrences, including all four original exact duplicate pairs. All 53 original PNGs remain in their homework evidence folders. The original working Word was backed up before editing; its three extra prose/link paragraphs were removed under the latest six-bullets-only instruction. Only lab6/docs/report/report.docx is the official submission.
+
+New captures use actual Playwright component/clip screenshots at device scale factor 2. Overviews introduce the three UI families; auth, scanner, timeline, upload progress, reset, permissions, diff, approval, re-audit, CI and Lighthouse captures show only the relevant regions. Media demo and synthetic tracker context are visible; QA tool execution uses a real local MCP service and an isolated fixture. The approved test fixture changes from three target violations to zero. Public disconnected previews are not tool-execution evidence. No live provider upload or Sentry screenshot is fabricated.
+
+Selection and image hashes are recorded in lab6/docs/report/compact/selection.json. The DOCX was reopened, all 11 pages rendered and visually inspected, and embedded hashes matched the 24 selected PNGs. Checks found six native bullet paragraphs only, zero tables/captions/extra prose/text links, no exact duplicate images, preserved aspect ratios and no image outside page bounds. Fifteen near-similar Lighthouse pairs were reviewed: each retains its own actual homework URL and Accessibility result, rather than reusing an image. No full screenshot/cropped screenshot pair repeats the same state. Internal Aspose evaluation rendering marks are confined to ignored preview files; the delivered DOCX and PNG bytes contain none of those renderer additions.
+
+The existing public site was refreshed as version 4, retaining its URL and access settings. Anonymous browser checks of changed HW1/HW4/HW5 returned 200, loaded actual UI, retained demo/disconnected labels and raised no page runtime errors. HW5 displays the corrected permission separators. Its fresh desktop Lighthouse Accessibility score is 100; other unchanged recorded Lighthouse runs are not presented as new measurements.
+
+Compatible Mongoose 8 patches were checked: installed/latest major-8 version is 8.24.15. Residual driver findings and all documented provider/manual-review/host-header boundaries remain. A final redacted scoped security/history scan is run after the last edits and before push.
