@@ -1,9 +1,10 @@
-import { cp, mkdir, writeFile } from 'node:fs/promises';
+import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..', '..');
 const output = resolve(root, 'lab6', '.public');
+await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 for (let i = 1; i <= 6; i++) {
