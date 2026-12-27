@@ -5,7 +5,7 @@ import { initObservability, traceSampleRate } from './lib/observability';
 import { App } from './App';
 import './style.css';
 
-initObservability(import.meta.env.VITE_SENTRY_DSN, location.origin,
+initObservability(import.meta.env.VITE_SENTRY_DSN, location.href,
   traceSampleRate(import.meta.env.VITE_SENTRY_TRACES_SAMPLE_RATE, import.meta.env.PROD));
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing dashboard root.');

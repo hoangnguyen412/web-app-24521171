@@ -8,3 +8,4 @@ test-results/
 report-screenshots/
 .public/
 .hosting-preview/
+.verification/

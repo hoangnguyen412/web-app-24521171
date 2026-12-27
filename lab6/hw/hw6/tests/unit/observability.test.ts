@@ -28,3 +28,11 @@ it('uses the slide sample rate in development and allows an explicit production 
   expect(traceSampleRate('invalid', false)).toBe(1);
   expect(traceSampleRate('2', true)).toBe(0.2);
 });
+
+it('matches only the actual feed under a deployed homework subpath', () => {
+  const base = 'https://public.invalid/hw6/';
+  expect(initObservability('https://fixture@monitor.invalid/7', base)).toBe(true);
+  const targets = vi.mocked(Sentry.init).mock.calls[0]?.[0].tracePropagationTargets;
+  expect(targets?.some((test) => test instanceof RegExp && test.test(base + 'data/season.json'))).toBe(true);
+  expect(targets?.some((test) => test instanceof RegExp && test.test('https://public.invalid/data/season.json'))).toBe(false);
+});

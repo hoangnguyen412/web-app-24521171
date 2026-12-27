@@ -1,6 +1,6 @@
 import { matchSchema, seasonSchema, type Match } from './models';
 
-export const feedPath = import.meta.env.BASE_URL + 'data/season.json';
+export const feedPath = './data/season.json';
 export async function fetchSeason(signal: AbortSignal) {
   const response = await fetch(feedPath, { signal, cache: 'no-store' });
   if (!response.ok) throw new Error('Feed unavailable.');

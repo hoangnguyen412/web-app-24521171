@@ -7,7 +7,7 @@ export function reconcileSeason(previous: Season | null, next: Season): Season {
   return { ...next, matches: mergeMatches((previous?.matches ?? []).filter((match) => roster.has(match.opponent)), next.matches) };
 }
 
-export const feedPath = import.meta.env.BASE_URL + 'data/season.json';
+export const feedPath = './data/season.json';
 export async function fetchSeason(signal: AbortSignal) {
   const response = await fetch(feedPath, { signal, cache: 'no-store' });
   if (!response.ok) throw new Error('Feed unavailable.');

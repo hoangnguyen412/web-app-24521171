@@ -19,3 +19,11 @@ it('enables automatic vitals and restricts propagation to the actual feed path',
   expect(targets?.some((test) => test instanceof RegExp && test.test(origin + '/data/season.json'))).toBe(true);
   expect(targets?.some((test) => test instanceof RegExp && test.test('https://unrelated.invalid/data/season.json'))).toBe(false);
 });
+
+it('matches only the actual feed under a deployed homework subpath', () => {
+  const base = 'https://public.invalid/hw3/';
+  expect(initObservability('https://fixture@monitor.invalid/7', base)).toBe(true);
+  const targets = vi.mocked(Sentry.init).mock.calls[0]?.[0].tracePropagationTargets;
+  expect(targets?.some((test) => test instanceof RegExp && test.test(base + 'data/season.json'))).toBe(true);
+  expect(targets?.some((test) => test instanceof RegExp && test.test('https://public.invalid/data/season.json'))).toBe(false);
+});

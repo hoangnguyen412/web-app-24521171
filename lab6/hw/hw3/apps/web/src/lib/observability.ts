@@ -6,7 +6,7 @@ export function initObservability(dsn: string | undefined, origin: string) {
   try {
     const url = new URL(dsn.trim());
     if (url.protocol !== 'https:' || !url.username || url.password || !/\/\d+$/.test(url.pathname)) return false;
-    const endpoint = (origin + feedPath).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const endpoint = new URL(feedPath, origin).href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     Sentry.init({
       dsn: dsn.trim(), integrations: [Sentry.browserTracingIntegration()],
       tracePropagationTargets: [/^\/data\/season\.json$/, new RegExp('^' + endpoint + '$')],

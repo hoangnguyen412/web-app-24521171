@@ -4,7 +4,7 @@ import tseslint from 'typescript-eslint';
 import hooks from 'eslint-plugin-react-hooks';
 
 export default [
-  { ignores: ['hw/**', '**/dist/**', '**/playwright-report/**', '**/test-results/**'] },
+  { ignores: ['hw/**', '.public/**', '.hosting-preview/**', '.verification/**', '**/dist/**', '**/playwright-report/**', '**/test-results/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended.map(config => ({ ...config, files: ['**/*.{ts,tsx}'] })),
   {
