@@ -230,7 +230,7 @@ export function Workbench() {
               {registry.map(({ name, description, color, icon: Icon }, i) => <div className="tool-row" key={name}>
                 <span className={'tile-icon compact ' + color}><Icon size={18} aria-hidden="true" /></span>
                 <div><code>{name}</code><p>{description}</p></div>
-                <span className={'badge ' + (i === 2 ? 'warning' : 'success')}>{i === 2 ? 'Write ? human approval' : 'Read only ? autonomous'}</span>
+                <span className={'badge ' + (i === 2 ? 'warning' : 'success')}>{i === 2 ? 'Write — human approval' : 'Read only — autonomous'}</span>
               </div>)}
             </section>
             <div className="shell-note"><Activity size={18} aria-hidden="true" />

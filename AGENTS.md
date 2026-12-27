@@ -2,7 +2,7 @@
 
 ## Layout and stack
 
-- Lab 1?6 live under lab1 through lab6. Each groups exercises in ex/ and homework in hw/.
+- Lab 1-6 live under lab1 through lab6. Each groups exercises in ex/ and homework in hw/.
 - Preserve standalone entry points for static HTML, CSS and JavaScript and earlier React projects. Use the closest README for their setup.
 - Lab 6 uses React 19, strict TypeScript, Vite, Zod, Express 5/Mongoose 8 where applicable, MCP v2 for QA tools, and Sentry for tracker observability. Workspaces use apps/web, apps/api or packages/mcp-audit-server where required.
 

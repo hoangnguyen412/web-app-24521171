@@ -33,8 +33,8 @@ test('dashboard calls real MCP tools, pauses for review, and audits the applied 
   await capture(page, '01-dashboard');
   expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
   const registry = page.getByRole('region', { name: 'MCP tool registry' });
-  await expect(registry.getByText('Read only ? autonomous')).toHaveCount(2);
-  await expect(registry.getByText('Write ? human approval')).toBeVisible();
+  await expect(registry.getByText('Read only — autonomous')).toHaveCount(2);
+  await expect(registry.getByText('Write — human approval')).toBeVisible();
   if (evidence) await registry.screenshot({ path: resolve(evidence, '01b-tool-permissions.png') });
 
   await page.getByRole('button', { name: 'Secret scan', exact: true }).click();
