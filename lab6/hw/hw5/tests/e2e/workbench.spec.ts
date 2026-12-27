@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 const origin = 'http://127.0.0.1:4315';
 const evidence = process.env.HW5_CAPTURE;
 async function capture(page: Page, name: string) {
+  expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
   if (evidence) await page.screenshot({ path: resolve(evidence, name + '.png') });
 }
 
