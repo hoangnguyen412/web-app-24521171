@@ -9,7 +9,7 @@ const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', 
 const results = { W: 'Win', D: 'Draw', L: 'Loss' };
 
 export function App() {
-  const { season, error, simulated, simulate, retry } = useSeason();
+  const { season, error, canSimulate, simulated, simulate, retry } = useSeason();
   const matches = season?.matches ?? [];
   const table = standings(season?.teams ?? [], matches);
   const position = relegation(table);
@@ -28,7 +28,7 @@ export function App() {
     <main id="main" tabIndex={-1}>
       <section className="hero" aria-labelledby="team">
         <div><p className="eyebrow">MATCHDAY TRACKER</p><h1 id="team">Man Dan FC</h1><p>Results, league position and supporter reactions.</p></div>
-        <button type="button" className="primary" disabled={!season || simulated} onClick={simulate}>
+        <button type="button" className="primary" disabled={!canSimulate || simulated} onClick={simulate}>
           <Activity size={17} aria-hidden="true" /> {simulated ? 'Demo result received' : 'Simulate matchday update'}
         </button>
       </section>

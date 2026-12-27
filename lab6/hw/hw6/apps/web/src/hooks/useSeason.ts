@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { fetchSeason, matchdayBatch, reconcileSeason } from '../lib/feed';
+import { demoOpponent, fetchSeason, matchdayBatch, reconcileSeason } from '../lib/feed';
 import type { Season } from '../lib/models';
 import { mergeMatches } from '../lib/streak';
 
@@ -27,10 +27,11 @@ export function useSeason() {
     void refresh();
     return () => { controller.abort(); clearTimeout(timer); };
   }, [retry]);
+  const canSimulate = Boolean(season?.teams.some(({ id }) => id === demoOpponent));
   function simulate() {
-    setSeason((previous) => previous && { ...previous, matches: mergeMatches(previous.matches,
-      matchdayBatch().filter((match) => previous.teams.some((team) => team.id === match.opponent))) });
+    if (!canSimulate) return;
+    setSeason((previous) => previous && { ...previous, matches: mergeMatches(previous.matches, matchdayBatch()) });
     setSimulated(true);
   }
-  return { season, error, simulated, simulate, retry: () => setRetry((value) => value + 1) };
+  return { season, error, canSimulate, simulated, simulate, retry: () => setRetry((value) => value + 1) };
 }

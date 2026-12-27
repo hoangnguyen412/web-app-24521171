@@ -14,9 +14,11 @@ export async function fetchSeason(signal: AbortSignal) {
   return seasonSchema.parse(await response.json());
 }
 
+export const demoOpponent = 'vale';
+
 export function demoWin() {
   return matchSchema.parse({ id: 'demo-final', revision: 2, at: '2026-11-26T15:00:00Z',
-    opponent: 'vale', status: 'final', goals: 2, against: 0 });
+    opponent: demoOpponent, status: 'final', goals: 2, against: 0 });
 }
 
 export function matchdayBatch(): Match[] {
