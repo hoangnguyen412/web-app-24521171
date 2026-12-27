@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 const origin = 'http://127.0.0.1:4312';
 const evidence = process.env.HW2_CAPTURE;
 async function capture(page: Page, name: string) {
-  await page.addScriptTag({ content: axe.source });
+  await page.evaluate(axe.source);
   const violations = await page.evaluate(async () => {
     const runner = (window as Window & { axe?: typeof axe }).axe;
     if (!runner) throw new Error('The accessibility runner did not load.');
