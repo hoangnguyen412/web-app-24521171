@@ -37,6 +37,7 @@ function upload(ticket: SignedUpload, file: File, progress: (value: number) => v
     };
     request.onerror = () => reject(new Error('The upload connection failed.'));
     request.ontimeout = () => reject(new Error('The upload timed out.'));
+    request.onabort = () => reject(new Error('The upload was interrupted.'));
     request.send(form);
   });
 }
