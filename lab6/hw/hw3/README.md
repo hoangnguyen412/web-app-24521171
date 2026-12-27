@@ -35,3 +35,5 @@ Run npm run typecheck, npm run lint, npm test, and npm run build. Install Chromi
 The repository-root ci.yml runs all gates for HW3 on matching pushes and pull requests. Local verification exercises the polling update, the matchday burst with disabled Sentry, recovery from feed errors, keyboard Stories, mobile width and axe checks. Lighthouse Accessibility measured 100/100 on desktop and mobile for the local overview. Lab LCP was about 1.82 s on both profiles and CLS was 0. INP requires interaction measurements and was not measured by this navigation run. Hosted CI, live sports and Sentry ingestion are outside these local results. A full WCAG review also requires manual checks.
 
 [Combined report](../../docs/report/report.docx) · [HW3 screenshots](../../docs/report/hw3/)
+
+The final pass also verifies subpath deployment, confines trace propagation to the actual relative feed URL and measures the live demo separately from local tests. See [final evidence](../../docs/FINAL_VERIFICATION.md) for current counts, public URLs, measurements and Sentry ingestion limits.

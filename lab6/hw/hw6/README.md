@@ -32,8 +32,10 @@ Set VITE_SENTRY_DSN in apps/web/.env.local to enable Sentry. VITE_SENTRY_TRACES_
 
 Run npm run typecheck, npm run lint, npm test, and npm run build. Install Chromium with npx playwright install chromium and run npm run test:e2e. CHROMIUM_PATH can select an installed local browser. Set HW6_CAPTURE to an absolute path to save evidence during E2E.
 
-The repository-root ci.yml keeps HW3's job and adds an HW6 job. Node.js 24 is the verified workspace runtime. Vite 8 requires at least Node.js 20.19 or 22.12 on those release lines. The local E2E suite exercises automatic polling, duplicate and old input, wins, draws, postponed matches, loading/error/empty states and keyboard access. [Vite 8 Node support](https://vite.dev/blog/announcing-vite8.html)
+The repository-root ci.yml runs an independent six-homework matrix on push and pull requests. Node.js 24 is the verified workspace runtime. Vite 8 requires at least Node.js 20.19 or 22.12 on those release lines. The local E2E suite exercises automatic polling, duplicate and old input, wins, draws, postponed matches, loading/error/empty states and keyboard access. [Vite 8 Node support](https://vite.dev/blog/announcing-vite8.html)
 
 Playwright measures local LCP, INP and CLS with the Chrome web-vitals library in the page that receives the 64-entry demo burst. That diagnostic is test-only. Sentry uses its BrowserTracing integration for production RUM. The two instrumentations do not send duplicate metrics. The final measurements and deployment limits are recorded in [Lab 6 verification](../../docs/FINAL_VERIFICATION.md). [web-vitals API](https://github.com/GoogleChrome/web-vitals)
 
 [Combined report](../../docs/report/report.docx) · [HW6 screenshots](../../docs/report/hw6/)
+
+The final pass also verifies subpath deployment, confines trace propagation to the actual relative feed URL and measures the live demo separately from local tests. See [final evidence](../../docs/FINAL_VERIFICATION.md) for current counts, public URLs, measurements and Sentry ingestion limits.

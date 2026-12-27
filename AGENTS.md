@@ -23,3 +23,11 @@
 
 - Keep changes and commits scoped. Preserve user files and unrelated edits. Follow the requested branch, push and deployment instructions.
 - Include tests, reproducible steps and outstanding verification in PR evidence. Never turn failures into silent passes or rewrite history to hide a finding.
+
+## Final Lab 6 publishing boundary
+
+- The six independent homework projects can be bundled as labeled static previews by `node lab6/scripts/build-public.mjs`. Media previews simulate storage in the browser. Hosted QA previews never connect to or expose the local filesystem tools.
+- Keep the real Firebase, Cloudinary, MongoDB, Pusher, Gemini and Sentry integrations intact. Record missing service access as blocked. Never invent provider evidence or include credentials in a preview archive.
+- Preserve the Pages environment deployment policy. The feature branch may build the artifact, while the Pages deploy job is restricted to main. Use an authorized alternative host for public demos instead of loosening protection or merging automatically.
+- Media database connections must use an operator-controlled direct MongoDB seed list. Preserve the advisory workarounds in mongoConfig.ts while the required Mongoose 8 line retains driver findings. Do not claim a clean dependency audit when npm still reports them.
+- Run `python lab6/scripts/security-review.py` after final edits. The scanner emits paths and rule identifiers only. Use `lab6/docs/FINAL_VERIFICATION.md` and its evidence JSON for verification scope.

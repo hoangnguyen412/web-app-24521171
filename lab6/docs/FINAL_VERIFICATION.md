@@ -1,54 +1,133 @@
 # Lab 6 final verification
 
-## Repository tree
+## Scope and evidence rules
 
-| Lab | ex/ | hw/ |
+Reviewed the nine supplied slide images directly against final source. They contain the HW1 media specification, HW2 agent specification, HW3 tracker/CI brief, HW4 signed-media contract, HW5 MCP contract, HW6 CI/Sentry contract, the 100-point rubric, continuity matrix and repository tree. The Part 1 bridge is a summary of those requirements. Earlier assignment reports were treated as historical observations and were rerun rather than accepted as current evidence.
+
+Statuses below mean **Verified locally**, **Verified on production**, **Implemented but not verified**, or **Blocked by external access**. Source inspection verifies the stated implementation only. Fixture authentication and SDK mocks do not verify a real provider. Public demos are deployed on production hosting, but their synthetic media and match data remain demos. No numerical rubric score or complete WCAG certification is asserted.
+
+All source paths below are relative to the repository root. In a command, HWn means run from lab6/hw/hwn. Source versions, actual gate outcomes, audit timestamps and hosted checks are recorded in [final-evidence.json](final-evidence.json). Its source fingerprint covers executable/configuration inputs independently of later report-only commits.
+
+## Final gate results
+
+Node 24.22.0 and installed Chrome were used locally. All six projects have independent package-lock.json files, entry points and test configurations. The final pass runs typecheck, ESLint, Vitest, headless Playwright and production build for each project. Clean npm ci was also exercised locally and by the remote workflows. The two optional Cloudinary live tests remain explicitly skipped without account credentials.
+
+| Project | Vitest passed | Live skipped | Playwright passed | Local Lighthouse desktop/mobile | Public Lighthouse desktop/mobile |
+| --- | ---: | ---: | ---: | --- | --- |
+| HW1 | 17 | 1 | 3 | 100 / 100 | 100 / 100 |
+| HW2 | 6 | 0 | 3 | 100 / 100 | 100 / 100 |
+| HW3 | 17 | 0 | 4 | 100 / 100 | 100 / 100 |
+| HW4 | 17 | 1 | 3 | 100 / 100 | 100 / 100 |
+| HW5 | 7 | 0 | 3 | 100 / 100 | 100 / 100 |
+| HW6 | 19 | 0 | 6 | 100 / 100 | 100 / 100 |
+
+Total homework coverage is 83 passed unit/integration tests, 2 skipped live-provider tests and 22 passed browser scenarios. The shared Exercise verify command additionally passes 7 Vitest tests, 13 Node tests and 3 browser scenarios. These are separate counts.
+
+The HW6 local 64-entry duplicate/out-of-order burst measured LCP 220 ms, INP 24 ms and CLS 0. A separate anonymous browser run on the deployed HW3 demo measured LCP 776 ms, INP 24 ms and CLS 0. The deployed HW6 demo measured LCP 624 ms, INP 24 ms and CLS 0. Those are individual, unthrottled browser measurements on this machine, with the browser interaction harness observing actual entries. They are not population statistics, server load tests or received Sentry events.
+
+## Exact contracts and rubric evidence matrix
+
+The rubric allocates 25 points to each of the four groups. Rows expand every bullet of those groups, the hard-penalty items and the exact code checks requested in the final prompt. Related rows share a test only where that test exercises the relevant behavior.
+
+| Requirement | HW / Exercise | Source file path | Test or verification command | Actual evidence | Verification status |
+| --- | --- | --- | --- | --- | --- |
+| React 19 and createRoot, no legacy mount | All HW | lab6/hw/hw1/apps/web/src/main.tsx and corresponding HW2-HW6 main.tsx, workspace package locks | npm run typecheck; security-review.py | React 19 dependency and createRoot entry points inspected, strict builds pass | Verified locally |
+| TypeScript strict | All HW | lab6/hw/hw1/tsconfig.json through hw6/tsconfig.json | npm run typecheck | tsc --noEmit passes without disabling strict or excluding application source | Verified locally |
+| Runtime validation at forms, API and event boundaries | All HW | Media shared/contracts.ts and lib/api.ts, QA shared/contracts.ts and dashboard.ts, tracker lib/models.ts and lib/feed.ts | npm test; npm run test:e2e | Invalid form, media, URL, tool and feed payload regressions pass, production environment schemas inspected | Verified locally |
+| Interactive incident feed and Stories | HW1/HW4 | apps/web/src/App.tsx, components/IncidentStories.tsx and hooks/useSocialFeed.ts in each media HW | npm run test:e2e | Real browser feed, modal, keyboard Stories and publish scenarios pass in labeled demo mode. HW4 also checks selected-image preview | Verified locally |
+| Exact EvidencePostCard contract | HW1/HW4 | apps/web/src/components/EvidencePostCard.tsx, apps/web/src/App.tsx, shared/contracts.ts | npm run typecheck; npm run test:e2e | Strict PostCardProps, article, username, time dateTime, alt, loading=lazy, caption, native aria-pressed button and feed key=post._id inspected and toggled | Verified locally |
+| Verification interaction does not claim real authenticity | HW1/HW4 | EvidencePostCard.tsx | npm run test:e2e; anonymous public smoke | Verify Evidence toggles to Evidence Verified with explicit local-review/authenticity disclaimer | Verified on production |
+| FormData direct upload and actual XHR progress boundary | HW1/HW4 | apps/web/src/lib/api.ts | tests/unit/browser-upload.test.ts | Native FormData and Cloudinary XHR upload progress/abort/error contracts exercised with a controlled XHR fixture | Verified locally |
+| Optimistic publish, rollback and state cleanup | HW1/HW4 | apps/web/src/hooks/useSocialFeed.ts and components/UploadModal.tsx | npm test; npm run test:e2e | Pending post, upload progress, failure cleanup, duplicate submission lock and blob revocation covered | Verified locally |
+| Delta by _id rather than event-driven full refetch | HW1/HW4 | apps/web/src/lib/feed.ts, lib/pusher.ts, hooks/useSocialFeed.ts | tests/unit/sync.test.ts | Event callbacks merge by _id and preserve other posts. Reconnect may reconcile a snapshot, each event does not refetch | Verified locally |
+| Pusher cleanup and duplicate prevention | HW1/HW4 | lib/pusher.ts subscribe and hooks/useSocialFeed.ts effect cleanup | tests/unit/sync.test.ts | Controlled Pusher callbacks verify binding, deduplication, unbind/unsubscribe/disconnect and unmount protection | Verified locally |
+| Hosted Pusher between two real sessions | HW1/HW4 | apps/api/src/index.ts and web lib/pusher.ts | Two authenticated live sessions with provider configuration | Integration source retained, no authorized Pusher account configuration present | Blocked by external access |
+| Express 5 asynchronous errors | HW1/HW4 | apps/api/src/app.ts, routes/feed.ts and API package.json | tests/unit/api.test.ts | Async route rejection, malformed input and service failure responses tested over loopback HTTP | Verified locally |
+| Firebase v10+ with Admin verification | HW1/HW4 | apps/web/src/lib/auth.ts, apps/api/src/index.ts, middleware/auth.ts | typecheck; api.test.ts | Firebase Web 13.5.1/Admin 14.7.0, verifyIdToken(token,true) and emulator rejection inspected. HTTP guard fixture is not real Firebase identity evidence | Implemented but not verified |
+| Missing/invalid token returns 401 on all mutations | HW1/HW4 | middleware/auth.ts, routes/feed.ts, app.ts | tests/unit/api.test.ts | Real HTTP requests to media-sign, alias and metadata mutations reject absent/invalid bearer tokens using the injected verifier | Verified locally |
+| Signing routes and response contract | HW1/HW4 | apps/api/src/app.ts, routes/feed.ts, lib/cloudinary.ts, shared/contracts.ts | api.test.ts; cloudinary.test.ts | POST /api/v2/media/sign, /api/v2/sign-cloudinary and /sign-cloudinary. Response validates signature, timestamp, evidence-feed folder, apiKey, cloudName and ttl=3600 | Verified locally |
+| Backend-only signing secret and signed parameters | HW1/HW4 | apps/api/src/lib/cloudinary.ts; web lib/api.ts | cloudinary.test.ts; browser-upload.test.ts; scoped security scan | Official SDK signs timestamp/folder/public_id/allowed_formats/overwrite. Public credentials and secret remain separate. Browser submits matching parameters | Verified locally |
+| Provider enforces one-hour timestamp validity | HW1/HW4 | lib/cloudinary.ts; tests/unit/cloudinary-live.test.ts | npm test with authorized Cloudinary test account | SDK signature contract and local ticket expiry pass. Provider one-hour behavior is documented, live expired-timestamp rejection is still skipped | Blocked by external access |
+| MIME, size, URL, identifier and ownership | HW1/HW4 | shared/contracts.ts, routes/feed.ts, lib/cloudinary.ts | api.test.ts; cloudinary.test.ts | Unsupported/oversized payloads, foreign tickets, expiry and metadata mismatches reject. API-resource ownership is mocked at SDK boundary | Verified locally |
+| Metadata persistence, timestamps and indexes | HW1/HW4 | apps/api/src/models/store.ts | tests/unit/mongo.test.ts | Disposable real MongoDB 8.2.6 reconnect verifies metadata persistence and duplicate prevention. Schema has timestamps, createdAt:-1 and createdAt:-1/_id:-1 indexes plus unique upload ID | Verified locally |
+| Hosted MongoDB persistence | HW1/HW4 | apps/api/src/models/store.ts and .env.example | Provider-backed deployment test | No hosted MongoDB binding or credentials available, loopback persistence is not Atlas evidence | Blocked by external access |
+| No media proxy or GridFS | HW1/HW4 | lib/api.ts, routes/feed.ts and store.ts | browser-upload.test.ts; security-review.py | Browser binary goes to Cloudinary, API receives bounded JSON and stores only metadata, no GridFS imports found | Verified locally |
+| Multer >=2.3, synchronous filter, 5MB and bytes | Ex1 avatar path | lab6/ex/ex1/server/index.ts and package-lock.json | npm run verify in lab6 | MIME filter inspected as synchronous, five-MB limit and magic-byte checks covered. Main media flow remains direct | Verified locally |
+| Secret/dead-endpoint penalty review | Lab6 and workflows | lab6/scripts/security-review.py | python lab6/scripts/security-review.py | Reachable scoped text history and tracked source scanned with redacted output. No matches for tested secret/dead-Heroku/GridFS/legacy-mount patterns or tracked private env files | Verified locally |
+| MCP v2 valid SDK and module organization | HW2/HW5 | packages/mcp-audit-server/src/server.ts, tools/scan.ts, tools/patch.ts, HW5 tools/auditWcag.ts | npm run typecheck; tests/unit/mcp.test.ts | Split @modelcontextprotocol/server 2.6 APIs compile and real STDIO tool discovery succeeds | Verified locally |
+| Tool annotations and typed schemas | HW2/HW5 | server.ts and shared/contracts.ts | tests/unit/mcp.test.ts | scan_env_secrets/audit_wcag_route have readOnlyHint=true, propose_a11y_patch=false, input/output schemas present | Verified locally |
+| AST/regex scan, redact all result values, no writes | HW2/HW5 | tools/scan.ts and workspace.ts | mcp.test.ts; workbench.spec.ts | Four synthetic findings redact to fixed markers, source stays unchanged and secret literals are absent from result/UI | Verified locally |
+| Accessibility tree plus Playwright MCP integration | HW2/HW5 | HW2 tools/audit.ts, HW5 tools/auditWcag.ts | npm run test:e2e | Real headless browser_navigate/browser_snapshot and axe find missing labels, unnamed button and skipped heading in isolated fixture | Verified locally |
+| Text JSON and structuredContent output | HW2/HW5 | server.ts, shared/contracts.ts | tests/unit/mcp.test.ts | Audit text parses to the same structured object with violationCount/violations | Verified locally |
+| Browser resource teardown | HW2/HW5 | tools/audit.ts or tools/auditWcag.ts finally blocks | typecheck; E2E repeated audits | Browser and bridge close in finally after success/error. Functional repeated browser audits pass | Verified locally |
+| Unified diff, explicit approval and no autonomous write | HW2/HW5 | tools/patch.ts, server.ts, dashboard.ts, agent.ts | mcp.test.ts; workbench.spec.ts | Ordinary/STDIO clients cannot apply. Review channel requires operator decision and one-use approval before exact write | Verified locally |
+| Reject, traversal, stale/replay and workspace boundary | HW2/HW5 | workspace.ts, tools/patch.ts | tests/unit/mcp.test.ts; tests/e2e/workbench.spec.ts | Rejection leaves bytes unchanged, cross-boundary paths and stale/reused proposals reject | Verified locally |
+| ToolLoopAgent bounded to 15 steps | HW2/HW5 | agent.ts | tests/unit/mcp.test.ts | Official AI SDK ToolLoopAgent, isStepCount(15) and actual 15-step stop test pass. Ex2 retains its separate 20-step Exercise contract | Verified locally |
+| Approval at execution boundary | HW2/HW5 | agent.ts toolApproval, dashboard.ts review endpoint, server.ts review capability, patch.ts apply | npm test; npm run test:e2e | user-approval policy pauses the agent. Tool execute rejects ordinary calls even if UI controls are bypassed | Verified locally |
+| JSON-RPC stdout and transport safety | HW2/HW5/Ex2 | HW packages/.../stdio.ts, dashboard.ts; lab6/ex/ex2/mcp.mjs | MCP transport tests and shared Exercise verify | STDIO parsing succeeds, diagnostics use stderr. HW servers use private in-memory channels, not public HTTP MCP. Ex2 Streamable HTTP checks token and Origin | Verified locally |
+| Real AI provider execution | HW2/HW5 | agent.ts Gemini integration | Gemini mode with authorized provider account | Real provider adapter retained, deterministic demo model labeled. No authorized Gemini key found and no live model call asserted | Blocked by external access |
+| Fixture before/after correctness | HW2/HW5 | fixtures/workspace/index.html and audit/patch tools | npm run test:e2e | Audit reports three rules, reject preserves fixture, approved diff changes actual HTML and re-audit reports zero target rules | Verified locally |
+| Empty history and one/multiple losses | HW3/HW6 | apps/web/src/lib/streak.ts | tests/unit/tracker.test.ts | Empty, one-loss and consecutive-loss regressions pass | Verified locally |
+| Win/draw reset and pending/postponed matches | HW3/HW6 | lib/streak.ts | tracker.test.ts; E2E tracker scenarios | Only final results affect streak, winning/drawing final resets, delayed fixtures do not reset | Verified locally |
+| Duplicate/out-of-order revisions | HW3/HW6 | lib/streak.ts and lib/feed.ts | tracker.test.ts; burst E2E | Merge by match ID/revision, stable chronological calculation and stale-result prevention tested | Verified locally |
+| Standings and second-from-bottom delta | HW3/HW6 | lib/standings.ts and lib/models.ts | tracker.test.ts | At/above/below penultimate position, points changes and invalid table edge cases pass | Verified locally |
+| Automatic feed updates without reload | HW3/HW6 | hooks/useSeason.ts and lib/feed.ts | npm run test:e2e | Polling refreshes every eight seconds, validates data, reconciles revisions, aborts on cleanup. Browser route-update regressions pass | Verified locally |
+| Dashboard/results/form/Stories/responsive states | HW3/HW6 | App.tsx, components/Stories.tsx, hooks/useSeason.ts | npm run test:e2e; anonymous public smoke | Demo fixtures labeled, results/table/Stories/reset and mobile interactions work with no runtime errors | Verified on production |
+| Sentry supported browser tracing and exceptions | HW3/HW6 | lib/observability.ts and main.tsx | tests/unit/observability.test.ts; browser E2E | @sentry/react BrowserTracing and ErrorBoundary compiled, no-DSN behavior has no telemetry requests, fake DSN used only in SDK mocks | Verified locally |
+| Correct propagation scope and metric units | HW3/HW6 | lib/observability.ts, main.tsx, tests/e2e/vitals.spec.ts (HW6) | observability.test.ts; vitals.spec.ts | Exact actual feed URL regex including deployed subpath. BrowserTracing owns LCP/INP ms and unitless CLS; no old setMeasurement-all-as-ms shim | Verified locally |
+| Production browser performance under demo burst | HW3/HW6 | Published tracker build and public.json evidence | Anonymous Playwright browser with web-vitals observers | Actual public measurements listed above, all three targets met in this run. No server traffic capacity claim | Verified on production |
+| Received Sentry event and Web Vitals | HW3/HW6 | lib/observability.ts and VITE_SENTRY_DSN setting | Controlled live event plus provider ingestion inspection | No authorized DSN/project session, no events fabricated | Blocked by external access |
+| GitHub Actions complete quality pipeline | All HW | .github/workflows/ci.yml | Real push and PR #1 checks | Six-HW matrix runs npm ci, tsc --noEmit, ESLint, Vitest, browser install, headless E2E and production build with failing steps propagated | Verified on production |
+| Exercise CI and valid Node version | Ex0-Ex3/all HW | .github/workflows/lab6-verification.yml, package engines and locks | Real push/PR runs; npm run verify | Node 24 used for supported Vite/MCP/native TS/Firebase dependencies, npm caching and working directories verified. No continue-on-error or strict disable | Verified on production |
+| Keyboard, focus, semantics and automated WCAG | All HW | Media components, QA apps/web/src/ReviewDialog.tsx, tracker Stories.tsx and CSS | npm run test:e2e; axe checks; Lighthouse | Feed/auth/upload/QA workflow state audits and keyboard/focus/Escape/skip checks pass. No automated violations in checked states | Verified locally |
+| Lighthouse accessibility >=95 | All HW | lab6/docs/report/hw1 through hw6 Lighthouse images | Lighthouse 13.9.1 accessibility runs | Fresh 12 local and 12 deployed desktop/mobile audits all 100. Public QA audits cover the honest preview, local E2E covers working tool states | Verified on production |
+| Full manual assistive-technology WCAG review | All HW | Relevant component source and CSS | Screen-reader/platform AT review | Automated/browser checks do not certify every WCAG 2.2 criterion; full screen-reader review was not available | Implemented but not verified |
+| AGENTS, env template, README and AI failure audit | All HW/root | AGENTS.md, AI_FAILURE_AUDIT.md, each HW documentation and .env.example | Source inspection; redacted scan | Setup, commands, stack, forbidden patterns, permission boundary, observed failures and real service gaps present | Verified locally |
+| Repository tree and independent projects | All Lab6 | lab6/hw/hw1 through hw6 | Six independent gate runs; git ls-files | Media apps/web and apps/api, QA apps/web and packages/mcp-audit-server, tracker apps/web, tests/e2e and real components/hooks/lib/middleware/routes in applicable projects. No empty filler directories | Verified locally |
+| Custom static-host response headers | Public preview | lab6/scripts/build-public.mjs _headers output | Live browser response header inspection | CSP/nosniff/referrer/permissions/HSTS configuration prepared. Sites wrapper did not expose those headers. Backends retain Helmet policies | Blocked by external access |
+| Final Word report format/evidence | All HW | lab6/docs/report/report.docx and hw1-hw6 image directories | DOCX XML/image hash inspection; full-page render | Six native homework bullet paragraphs, 53 final screenshot references, zero tables/captions/explanatory paragraphs. Original exhibit order/layout preserved | Verified locally |
+| Earlier lab regression boundary | Lab1-Lab5 and Lab6 Exercises | Existing source paths | Available prior-project gate sweep, git diff against starting revision; shared verify | Earlier sources are unchanged. Available gate outcomes and any pre-existing failures are separately recorded in final-evidence.json, not counted as new HW passes | Verified locally |
+
+## Official API mapping and compatibility
+
+- The slide's page.accessibility.snapshot() is represented by the supported Playwright MCP browser_snapshot tool, plus axe for actionable violations. HW5 names the module tools/auditWcag.ts. The Microsoft bridge has its own compatible protocol dependency internally; the registered homework tool server uses MCP v2. [Playwright snapshot reference](https://playwright.dev/mcp/snapshots) and [MCP tool API](https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/servers/tools.md).
+- ToolLoopAgent, isStepCount(15) and toolApproval user-approval are actual APIs in the locked AI SDK and are compiled and tested, not pseudocode. The additional execution-boundary capability prevents ordinary calls from writing. [Official agent reference](https://ai-sdk.dev/docs/reference/ai-sdk-core/tool-loop-agent).
+- BrowserTracing collects supported browser Web Vitals automatically. The app does not force CLS into milliseconds. The measurement harness observes real LCP/INP/CLS in browser and sends no Sentry events. [Sentry automatic instrumentation](https://docs.sentry.io/platforms/javascript/tracing/instrumentation/automatic-instrumentation/).
+- Cloudinary timestamp signatures are provider-valid for one hour, matching ttl 3600. The API also expires its ownership ticket and checks expiry again after provider lookup. A returned JSON ttl alone is not the enforcement claim. Provider rejection is still a blocked live test. [Cloudinary signature documentation](https://cloudinary.com/documentation/authentication_signatures).
+- Node 20 in the sample workflow is replaced by Node 24 because the retained modern MCP tooling/native TypeScript entry points and current Firebase 13 release require a newer supported runtime. Each lockfile/engines field and the actual hosted run validate the choice. actions/checkout v6 and setup-node v7 use current supported action runtimes. [Node workflow reference](https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs).
+- Nested browser CI uses the runner's installed Chrome, with its actual version logged, rather than changing Linux sandbox policy to make a failing browser start. [Runner Chrome installation](https://github.com/actions/runner-images/blob/main/images/ubuntu/scripts/build/install-google-chrome.sh) and [Puppeteer Ubuntu guidance](https://pptr.dev/troubleshooting).
+
+## Deployment and remaining external boundaries
+
+Published with the authorized Sites workflow on Cloudflare-backed static hosting. Site source commit is 606917f3d7ee444dcdc4f64dd17a1a187e3c04f3, saved version 3 and deployment appgdep_6b30da062f6081919c922d047c2763be. This is a built artifact deployment of the same independent projects, not a framework replacement.
+
+| Homework | Verified public URL | Public behavior |
 | --- | --- | --- |
-| 1 | One static exercise at ex/index.html | hw1–hw3 |
-| 2 | core, ex1–ex3 | hw1–hw3 |
-| 3 | ex1–ex3 | hw1–hw3 |
-| 4 | ex1–ex3 | hw1–hw4 |
-| 5 | ex0–ex3 | hw1–hw3 |
-| 6 | ex0–ex3 | hw1–hw6 |
+| HW1 | https://lab6-homework-demos-24521171.kh-ng-gian-l-1276.chatgpt.site/hw1/ | Labeled media browser demo, local review/upload simulation |
+| HW2 | https://lab6-homework-demos-24521171.kh-ng-gian-l-1276.chatgpt.site/hw2/ | Public UI preview, requires local MCP for tools, no exposed workspace service |
+| HW3 | https://lab6-homework-demos-24521171.kh-ng-gian-l-1276.chatgpt.site/hw3/ | Labeled synthetic match feed and matchday simulation |
+| HW4 | https://lab6-homework-demos-24521171.kh-ng-gian-l-1276.chatgpt.site/hw4/ | Labeled signed-upload interface demo, provider integration remains server-side source |
+| HW5 | https://lab6-homework-demos-24521171.kh-ng-gian-l-1276.chatgpt.site/hw5/ | Public UI preview, scanner and writer remain local |
+| HW6 | https://lab6-homework-demos-24521171.kh-ng-gian-l-1276.chatgpt.site/hw6/ | Synthetic tracker with automatic polling and matchday burst |
 
-All labs already group exercises and homework. Lab 1's single static entry stays at its existing path. Lab 2 HW1 and HW2 load the checked-in dist JavaScript from their static HTML, so those outputs are part of their runnable entry points. Lab 6 tracks no node_modules, dist, test-results or playwright-report directories. Its report evidence is intentional. The repository-level ignore rules cover dependency installs, test output and private .env files.
+Anonymous HTTPS visits to all six returned 200 with loaded React interfaces, working subpath assets, no runtime exceptions and no horizontal overflow at 1365px/390px. Media review toggles, tracker updates/reset and honest QA disconnected preview states were checked. HTTPS delivers all assets without mixed content. No backend scanner, database, credentials, approval writer or debug endpoint is exposed by this static host.
 
-The slide's continuity matrix describes the progression from React foundations, app state and routing through Express/Mongoose, real-time data and modern CI. The Lab 6 project layout applies those layers where needed. HW1 and HW4 have apps/web and apps/api, HW2 and HW5 have apps/web and packages/mcp-audit-server, HW3 and HW6 have apps/web, and all six have tests/e2e. The workflows remain at .github/workflows. No older source folders needed relocation.
+Vercel/Render CLIs and authorized bindings were unavailable. GitHub access was available, so a real branch push and [PR #1](https://github.com/hoangnguyen412/web-app-24521171/pull/1) were created. GitHub Pages was configured, its first feature-branch deployment was rejected by environment protection, and that protection was preserved. The Pages workflow now builds branch previews and deploys only on main. The alternate Sites deployment succeeded without a tunnel, payment or user setup. Do not treat the undeployed Pages URL as a working live URL.
 
-## Local verification
+Production media services require the per-homework environment templates, Firebase ADC and authorized domain, an operator-controlled MongoDB direct seed list, Cloudinary and Pusher account configuration. The Express host serves web/dist/production on the same origin, with Helmet and a cache-free /api/v2/health response after startup; a TLS reverse proxy must terminate HTTPS. No wildcard CORS bypass is added. QA is intentionally loopback-only. Missing service credentials were not replaced with fabricated keys. Gemini and Sentry production account checks remain blocked.
 
-The final pass uses Node.js 24.22.0 and local Chrome. Lighthouse values for HW1–HW5 are the recorded local measurements from their assignment runs. HW6 was measured during the final pass.
+## Security and residual risk
 
-| Project | Scope | Vitest | Playwright | Lighthouse Accessibility desktop / mobile |
-| --- | --- | ---: | ---: | ---: |
-| HW1 | Evidence feed, signed upload and Pusher deltas | 10 passed | 3 passed | 100 / 100 |
-| HW2 | Typed MCP tools, bounded agent and reviewed patches | 6 passed | 3 passed | 100 / 100 |
-| HW3 | Losing streak, standings and Sentry setup | 16 passed | 4 passed | 100 / 100 |
-| HW4 | Cloudinary signing contract and Evidence Post Card | 14 passed, 1 live skip | 3 passed | 100 / 100 |
-| HW5 | MCP v2 contracts and before/after audit | 7 passed | 3 passed | 100 / 100 |
-| HW6 | Tracker, CI and telemetry contract | 18 passed | 6 passed | 100 / 100 |
+The final redacted source/history scan and production dependency audit are retained in final-evidence.json. No tested high-specificity secret pattern, tracked real env file, dead Heroku URL or deprecated GridFS import was found in the scoped tracked history. The scanner is heuristic. Synthetic QA credentials are fixture data.
 
-Typecheck, ESLint and production build passed across HW1–HW6. HW4's local MongoDB 8.2.6 integration ran; the live Cloudinary test stayed skipped without test-account credentials. Exercise verification passed with 7 Vitest tests, 13 Node tests and 3 Playwright scenarios.
+Firebase Web/Admin dependency findings were addressed using supported releases and compatible lockfile fixes. HW2/HW3/HW5/HW6 report zero production dependency advisories in this run. HW1/HW4 each still report two critical package entries, mongoose and its mongodb dependency, covering the MongoDB driver advisories. Those entries are not suppressed or called fixed. Required Mongoose 8 is retained and tested connection-boundary guards enforce the vendor workarounds: direct mongodb:// hosts only, no SRV, no timeoutMS, no OIDC/authMechanismProperties or callbacks. See the media README links for the three official advisories. This mitigates the described paths and leaves residual dependency risk; it is not a clean security audit claim. No real media backend was published.
 
-The final HW6 Playwright run measured LCP 236 ms, INP 24 ms and CLS 0 during the 64-entry duplicate/out-of-order demo burst. These are local Chromium measurements without production traffic. Each metric met the lab target on that run. The lab harness measures browser entries and sends no Sentry events.
+[Repository AI audit](../../AI_FAILURE_AUDIT.md) records failures actually encountered and corrected. No previous Lab source was changed as part of the final pass. Unrelated untracked Lab5 files remain untouched.
 
-## Rubric coverage
+## Earlier-project checks and hosting limits
 
-| Rubric group | Verified | Not Verified | Deferred Deployment |
-| --- | --- | --- | --- |
-| Media Social Architecture & Type Safety (25) | React 19 createRoot, strict TypeScript, runtime Zod, Pusher deduplication and teardown using test doubles, keyboard tests and automated accessibility | Complete WCAG 2.2 AA manual/assistive-technology review | Live Pusher interoperability |
-| Signed Media Upload & Backend Security (25) | Signed direct upload contract, Express async errors, Mongoose timestamps and descending compound indexes, Firebase bearer boundary via HTTP fixtures, HW4 persistence on real loopback MongoDB, Ex1 synchronous Multer filter and magic-byte checks in its avatar path | Cloudinary provider expiry rejection and cross-service integration | Firebase, hosted MongoDB, S3/Cloudinary and Pusher setup with test accounts |
-| Custom AI Agent (25) | HW2/HW5 MCP v2 tools, 15-step cap, explicit approval at the write boundary, local Playwright MCP, STDIO, root AGENTS.md | Live Gemini provider call | Credentials and hosted-service configuration if needed |
-| Career Readiness, CI/CD & Audit (25) | Workflow YAML/working directories and all equivalent local gates, Sentry SDK configuration, lab Core Web Vitals, Lighthouse, combined Word report and repository AI failure audit | A GitHub-hosted run, production RUM delivery and production traffic behavior | Deployment URLs, configured DSN and remote verification |
+The available Lab3-Lab5 scripts produced 38 passed gates and four pre-existing lint failures: Lab3 HW1, Lab3 Ex3, Lab5 Ex2 and Lab5 Ex3. The failures concern existing React effect/setState rules and associated warnings. Lab5 Ex2/Ex3 server tests initially lacked dependencies; installing their declared packages without creating lockfiles fixed both suites, with three tests passing in each. `git diff 98d6326 -- lab1 lab2 lab3 lab4 lab5` remains empty. No earlier source, rules or test assertions were changed to hide these results. Lab1/Lab2 static projects have no equivalent npm quality scripts. This is source-preservation and available regression coverage, not a claim that every older application is free of pre-existing issues.
 
-No numerical grade is asserted. The 20-step cap in Ex2 is its Exercise contract. The Homework cap is 15 in HW2 and HW5.
+The public build prepares Cloudflare `_headers` for CSP, nosniff, referrer, permissions and HSTS, plus no-store tracker JSON. The Sites asset wrapper did not expose those custom response headers in the observed live response. Host-level custom-header control is therefore blocked on this provider interface and is not marked verified. Media and local QA backends independently retain their tested Helmet policies. [Cloudflare static-header configuration](https://developers.cloudflare.com/workers/static-assets/headers/).
 
-## Penalty review
-
-A redacted, heuristic scan inspected 585 current and historical text snapshots for Lab 6 and its repository workflows. It found zero tracked real .env paths and zero matches for the tested high-specificity secret patterns, dead Heroku URLs or deprecated GridFS imports. The scan reports locations only and emits no credential values. This is checked scope and pattern coverage. The synthetic credential literals in the QA fixtures are test data.
-
-The final review found the Ex1 avatar handler checked magic bytes after multipart parsing but lacked a synchronous Multer MIME filter. Commit a53a3fc reused the existing MIME allowlist before buffering. The size limit and post-parse content check remain in place. The shared Exercise gate was rerun after this change.
-
-The mutating Homework tool path was checked in source and tests. Ordinary MCP/agent calls cannot apply patches. The operator review path requires an explicit decision and a fresh proposal tied to the allowed file. Rejection, replay/stale content and workspace-boundary checks run locally.
-
-[Repository AI failure audit](../../AI_FAILURE_AUDIT.md) · [Final Word report](report/report.docx)
+The complete per-scope commit hashes and gate outcomes are in final-evidence.json. Real hosted quality checks passed on both push and PR for the final code commit. Report/documentation changes are pushed separately and their final hosted check outcome is verified before delivery. No pull request was merged and no protection policy was weakened.
