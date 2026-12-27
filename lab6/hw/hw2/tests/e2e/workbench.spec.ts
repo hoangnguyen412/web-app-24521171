@@ -7,7 +7,8 @@ const evidence = process.env.HW2_CAPTURE;
 async function capture(page: Page, name: string) {
   await page.addScriptTag({ content: axe.source });
   const violations = await page.evaluate(async () => {
-    const runner = (window as Window & { axe: typeof axe }).axe;
+    const runner = (window as Window & { axe?: typeof axe }).axe;
+    if (!runner) throw new Error('The accessibility runner did not load.');
     return (await runner.run({ runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] } })).violations.map(({ id }) => id);
   });
   expect(violations).toEqual([]);
