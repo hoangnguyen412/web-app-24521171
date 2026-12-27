@@ -51,13 +51,14 @@ test('loading, retry and empty data', async ({ page }) => {
       await route.fulfill({ status: 503, body: 'temporarily unavailable' });
       return;
     }
-    await route.fulfill({ json: { ...season, matches: [] } });
+    await route.fulfill({ json: { ...season, teams: season.teams.filter(({ id }) => id !== 'vale'), matches: [] } });
   });
   await page.goto('/');
   await expect(page.getByText('Loading the demo season…')).toBeVisible();
   await expect(page.getByRole('alert')).toContainText('could not load');
   await page.getByRole('button', { name: 'Retry' }).click();
   await expect(page.getByText('No matches have been recorded.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Simulate matchday update' })).toBeDisabled();
 });
 
 test('polling updates a match revision without a page reload', async ({ page }) => {
