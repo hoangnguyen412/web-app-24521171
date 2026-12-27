@@ -1,13 +1,25 @@
 # Repository instructions
 
-## Scope
-Each lab is an independent assignment. Edit only the requested lab and the specific shared files needed for it. Preserve unrelated changes and follow the nearest AGENTS.md for local commands.
+## Layout and stack
 
-## Environment and conventions
-Use Node.js 24 for Lab 6 and install from the checked-in lockfiles with npm ci. On Windows, use npm.cmd if the PowerShell script wrapper is blocked. Follow existing module, naming, and formatting conventions. Keep changes focused and use regression tests to demonstrate behavioral fixes.
+- Lab 1?6 live under lab1 through lab6. Each groups exercises in ex/ and homework in hw/.
+- Preserve standalone entry points for static HTML, CSS and JavaScript and earlier React projects. Use the closest README for their setup.
+- Lab 6 uses React 19, strict TypeScript, Vite, Zod, Express 5/Mongoose 8 where applicable, MCP v2 for QA tools, and Sentry for tracker observability. Workspaces use apps/web, apps/api or packages/mcp-audit-server where required.
 
-## Security
-Keep tokens, .env files and service credentials out of Git and logs. Use .env.example for placeholders. Use explicit demo configuration for credential-free tests. Preserve production authentication, input validation, and human approval checks.
+## Local checks
 
-## Verification and review
-For Lab 6, run npm run verify from lab6 after installing dependencies as described in lab6/ex/ex3/README.md. For other labs, use their documented commands. Separate local checks, hosted CI and live service results in PR evidence. Keep commits scoped and include affected paths, reproduction steps, test results and outstanding verification in the PR description. Follow the requested branch and publication instructions.
+- Use Node.js 24 for Lab 6. Run npm ci in each project before running its checks. Use npm.cmd if PowerShell blocks npm.ps1.
+- For homework run npm run typecheck, npm run lint, npm test, npm run build, npx playwright install chromium and npm run test:e2e. Use the project's README for provider or browser setup.
+- For Exercises run npm run verify in lab6 after installing the Exercise lockfiles per lab6/ex/ex3/README.md.
+- Keep GitHub Actions workflows at the repository root. Distinguish local checks, hosted jobs and live services.
+
+## Security and AI approvals
+
+- Keep secrets outside Git, browser bundles and diagnostics. Commit .env.example only with safe placeholders. Scan metadata and redact values.
+- Preserve server-side authentication, bounded input validation, signed direct media uploads and separate local fixtures. Forbid production auth bypasses, hardcoded credentials, dead Heroku endpoints, GridFS stream imports and legacy ReactDOM.render in Lab 6.
+- Agents may run scoped read-only MCP tools autonomously. Require explicit human approval for mutations and enforce it at the execution boundary. Validate origin and workspace scope. Emit only JSON-RPC on STDIO stdout and write diagnostics to stderr.
+
+## Git and PRs
+
+- Keep changes and commits scoped. Preserve user files and unrelated edits. Follow the requested branch, push and deployment instructions.
+- Include tests, reproducible steps and outstanding verification in PR evidence. Never turn failures into silent passes or rewrite history to hide a finding.
