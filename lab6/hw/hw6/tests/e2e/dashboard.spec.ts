@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import season from '../../apps/web/public/data/season.json' with { type: 'json' };
 
 async function capture(page: Page, name: string) {
-  const directory = process.env.HW3_CAPTURE;
+  const directory = process.env.HW6_CAPTURE;
   if (directory) await page.screenshot({ path: resolve(directory, name + '.png') });
 }
 
@@ -13,7 +13,7 @@ test('demo dashboard, standings, stories, matchday burst and disabled telemetry'
   const external: string[] = [];
   page.on('pageerror', (error) => failures.push(error.message));
   page.on('console', (entry) => { if (['warning', 'error'].includes(entry.type())) failures.push(entry.text()); });
-  page.on('request', (request) => { if (!request.url().startsWith('http://127.0.0.1:4183/')) external.push(request.url()); });
+  page.on('request', (request) => { if (!request.url().startsWith('http://127.0.0.1:4186/')) external.push(request.url()); });
   await page.goto('/');
   await expect(page.getByTestId('streak')).toHaveText('3');
   await expect(page.getByTestId('position')).toContainText('7');
@@ -24,7 +24,7 @@ test('demo dashboard, standings, stories, matchday burst and disabled telemetry'
   await capture(page, '02-streak-and-standings');
   await page.getByRole('link', { name: 'Results' }).click();
   await expect(page.getByRole('heading', { name: 'Match history' })).toBeVisible();
-  const directory = process.env.HW3_CAPTURE;
+  const directory = process.env.HW6_CAPTURE;
   if (directory) await page.locator('#matches').screenshot({ path: resolve(directory, '03-match-history.png') });
   await page.getByRole('link', { name: 'Stories' }).click();
   const next = page.getByRole('button', { name: 'Next story' });

@@ -1,11 +1,11 @@
 {
-  "name": "@hw3/web",
+  "name": "@hw6/web",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 5183 --strictPort",
+    "dev": "vite --host 127.0.0.1 --port 5186 --strictPort",
     "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1 --port 4183 --strictPort"
+    "preview": "vite preview --host 127.0.0.1 --port 4186 --strictPort"
   },
   "dependencies": {
     "@sentry/react": "^10",

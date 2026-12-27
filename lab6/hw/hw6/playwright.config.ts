@@ -1,5 +1,5 @@
 import { defineConfig } from '@playwright/test';
-const baseURL = 'http://127.0.0.1:4183';
+const baseURL = 'http://127.0.0.1:4186';
 
 export default defineConfig({
   testDir: 'tests/e2e', workers: 1,

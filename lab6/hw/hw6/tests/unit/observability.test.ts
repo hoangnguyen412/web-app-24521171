@@ -7,12 +7,12 @@ beforeEach(() => vi.clearAllMocks());
 
 it('keeps monitoring off with missing or invalid DSN', () => {
   for (const dsn of [undefined, '   ', 'invalid', 'http://a@localhost/1']) {
-    expect(initObservability(dsn, 'http://127.0.0.1:4183')).toBe(false);
+    expect(initObservability(dsn, 'http://127.0.0.1:4186')).toBe(false);
   }
   expect(Sentry.init).not.toHaveBeenCalled();
 });
 it('enables automatic vitals and restricts propagation to the actual feed path', () => {
-  const origin = 'http://127.0.0.1:4183';
+  const origin = 'http://127.0.0.1:4186';
   expect(initObservability('https://fixture@monitor.invalid/7', origin)).toBe(true);
   expect(Sentry.browserTracingIntegration).toHaveBeenCalledOnce();
   const targets = vi.mocked(Sentry.init).mock.calls[0]?.[0].tracePropagationTargets;

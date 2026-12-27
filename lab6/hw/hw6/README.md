@@ -1,17 +1,17 @@
-# Lab 6 HW3 | Man Dan FC
+# Lab 6 HW6 | Man Dan FC
 
 Man Dan FC is a React 19 and strict TypeScript sports dashboard. It shows the current losing streak, league position, signed points delta, match history, recent form and illustrative supporter stories.
 
 ## Run locally
 
-Use Node.js 24. From lab6/hw/hw3:
+Use Node.js 24. From lab6/hw/hw6:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:5183. The built preview runs on port 4183 with npm run build and npm run preview.
+Open http://127.0.0.1:5186. The built preview runs on port 4186 with npm run build and npm run preview.
 
 ## Data and calculations
 
@@ -30,8 +30,8 @@ Set VITE_SENTRY_DSN in apps/web/.env.local to enable Sentry. BrowserTracing trac
 
 ## Quality gates
 
-Run npm run typecheck, npm run lint, npm test, and npm run build. Install Chromium with npx playwright install chromium and run npm run test:e2e. CHROMIUM_PATH can select an installed local browser. Set HW3_CAPTURE to an absolute path to save evidence during E2E.
+Run npm run typecheck, npm run lint, npm test, and npm run build. Install Chromium with npx playwright install chromium and run npm run test:e2e. CHROMIUM_PATH can select an installed local browser. Set HW6_CAPTURE to an absolute path to save evidence during E2E.
 
-The repository-root ci.yml runs all gates for HW3 on matching pushes and pull requests. Local verification exercises the polling update, the matchday burst with disabled Sentry, recovery from feed errors, keyboard Stories, mobile width and axe checks. Lighthouse Accessibility measured 100/100 on desktop and mobile for the local overview. Lab LCP was about 1.82 s on both profiles and CLS was 0. INP requires interaction measurements and was not measured by this navigation run. Hosted CI, live sports and Sentry ingestion are outside these local results. A full WCAG review also requires manual checks.
+The repository-root ci.yml runs all gates for HW6 on matching pushes and pull requests. Local verification exercises the polling update, the matchday burst with disabled Sentry, recovery from feed errors, keyboard Stories, mobile width and axe checks. Lighthouse Accessibility measured 100/100 on desktop and mobile for the local overview. Lab LCP was about 1.82 s on both profiles and CLS was 0. INP requires interaction measurements and was not measured by this navigation run. Hosted CI, live sports and Sentry ingestion are outside these local results. A full WCAG review also requires manual checks.
 
-[Combined report](../../docs/report/report.docx) · [HW3 screenshots](../../docs/report/hw3/)
+[Combined report](../../docs/report/report.docx) · [HW6 screenshots](../../docs/report/hw6/)

@@ -1,4 +1,4 @@
-# HW3 AI failure audit
+# HW6 AI failure audit
 
 | Observed failure | Cause | Repair and evidence |
 | --- | --- | --- |

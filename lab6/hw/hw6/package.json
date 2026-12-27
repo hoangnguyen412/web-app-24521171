@@ -1,5 +1,5 @@
 {
-  "name": "lab6-hw3",
+  "name": "lab6-hw6",
   "private": true,
   "type": "module",
   "engines": {
@@ -9,9 +9,9 @@
     "apps/web"
   ],
   "scripts": {
-    "dev": "npm run dev -w @hw3/web",
-    "build": "npm run build -w @hw3/web",
-    "preview": "npm run preview -w @hw3/web",
+    "dev": "npm run dev -w @hw6/web",
+    "build": "npm run build -w @hw6/web",
+    "preview": "npm run preview -w @hw6/web",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
