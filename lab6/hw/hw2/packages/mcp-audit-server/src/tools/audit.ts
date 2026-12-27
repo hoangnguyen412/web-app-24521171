@@ -34,6 +34,7 @@ export function approvedUrl(raw: string, allowed: string) {
 export async function auditRoute(url: URL, auditId: string): Promise<Evidence> {
   const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH });
   const client = new Client({ name: 'hw2-accessibility', version: '1.0.0' });
+  let bridge: Awaited<ReturnType<typeof createConnection>> | undefined;
   try {
     const context = await browser.newContext({ serviceWorkers: 'block', bypassCSP: true, acceptDownloads: false });
     await context.routeWebSocket('**/*', (socket) => socket.close());
@@ -49,7 +50,7 @@ export async function auditRoute(url: URL, auditId: string): Promise<Evidence> {
         else await route.fulfill({ response });
       } catch { await route.abort(); }
     });
-    const bridge = await createConnection({}, async () => context);
+    bridge = await createConnection({}, async () => context);
     const [browserSide, clientSide] = InMemoryTransport.createLinkedPair();
     await bridge.connect(browserSide);
     await client.connect(clientSide);
@@ -94,7 +95,7 @@ export async function auditRoute(url: URL, auditId: string): Promise<Evidence> {
     return { audit: { auditId, url: url.href, engine: 'Playwright MCP + axe-core', snapshotEntries: entries,
       violationCount: violations.length, violations }, repairs };
   } finally {
-    await client.close().catch(() => {});
+    await Promise.allSettled([client.close(), bridge?.close()]);
     await browser.close();
   }
 }
