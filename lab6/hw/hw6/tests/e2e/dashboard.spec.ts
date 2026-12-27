@@ -80,3 +80,17 @@ test('mobile has no horizontal overflow', async ({ page }) => {
   await page.keyboard.press('Enter');
   await capture(page, '06-mobile');
 });
+
+test('a completed draw resets the streak even when a later match is postponed', async ({ page }) => {
+  const latest = season.matches.at(-1);
+  if (!latest) throw new Error('Missing fixture');
+  await page.route('**/data/season.json', (route) => route.fulfill({ json: { ...season, matches: [
+    { ...latest, id: 'postponed', status: 'postponed', at: '2026-12-01T15:00:00Z' },
+    ...season.matches,
+    { ...latest, revision: 2, goals: 1, against: 1 },
+  ] } }));
+  await page.goto('/');
+  await expect(page.getByTestId('streak')).toHaveText('0');
+  await expect(page.getByText('postponed', { exact: true })).toBeVisible();
+  await expect(page.getByText('1\u20131', { exact: true })).toHaveCount(2);
+});
