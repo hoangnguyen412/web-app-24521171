@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import raw from '../../apps/web/public/data/season.json';
-import { matchdayBatch } from '../../apps/web/src/lib/feed';
+import { matchdayBatch, reconcileSeason } from '../../apps/web/src/lib/feed';
 import { matchSchema, seasonSchema } from '../../apps/web/src/lib/models';
 import { relegation, standings } from '../../apps/web/src/lib/standings';
 import { losingStreak, mergeMatches } from '../../apps/web/src/lib/streak';
@@ -62,4 +62,11 @@ describe('second-bottom reference', () => {
     expect(seasonSchema.safeParse({ ...season, matches: [{ ...loss('one', 1), opponent: 'missing' }] }).success).toBe(false);
     expect(matchSchema.safeParse({ ...loss('one', 1), goals: -1 }).success).toBe(false);
   });
+});
+
+it('drops cached fixtures for teams that are no longer in the incoming roster', () => {
+  const teams = season.teams.filter(({ id }) => id !== 'harbor');
+  const next = reconcileSeason(season, { teams, matches: [] });
+  expect(next.matches.every(({ opponent }) => opponent !== 'harbor')).toBe(true);
+  expect(next.matches).toHaveLength(season.matches.length - 1);
 });

@@ -1,6 +1,6 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import * as Sentry from '@sentry/react';
-import { initObservability } from '../../apps/web/src/lib/observability';
+import { initObservability, traceSampleRate } from '../../apps/web/src/lib/observability';
 
 vi.mock('@sentry/react', () => ({ init: vi.fn(), browserTracingIntegration: vi.fn(() => ({ name: 'BrowserTracing' })) }));
 beforeEach(() => vi.clearAllMocks());
@@ -18,4 +18,13 @@ it('enables automatic vitals and restricts propagation to the actual feed path',
   const targets = vi.mocked(Sentry.init).mock.calls[0]?.[0].tracePropagationTargets;
   expect(targets?.some((test) => test instanceof RegExp && test.test(origin + '/data/season.json'))).toBe(true);
   expect(targets?.some((test) => test instanceof RegExp && test.test('https://unrelated.invalid/data/season.json'))).toBe(false);
+});
+
+it('uses the slide sample rate in development and allows an explicit production override', () => {
+  expect(traceSampleRate(undefined, false)).toBe(1);
+  expect(traceSampleRate(undefined, true)).toBe(0.2);
+  expect(traceSampleRate('0', true)).toBe(0);
+  expect(traceSampleRate('0.35', true)).toBe(0.35);
+  expect(traceSampleRate('invalid', false)).toBe(1);
+  expect(traceSampleRate('2', true)).toBe(0.2);
 });
