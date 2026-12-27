@@ -21,7 +21,7 @@ export function App() {
   return <>
     <a href="#main" className="skip">Skip to content</a>
     <header className="top"><div className="top-inner">
-      <a className="brand" href="#main"><span className="crest"><Trophy size={21} aria-hidden="true" /></span><span>Man Dan FC<small>Matchday tracker</small></span></a>
+      <a className="brand" href="#main"><span className="crest"><Trophy size={21} aria-hidden="true" /></span><span>Man Dan FC<small>HW6 matchday tracker</small></span></a>
       <nav aria-label="Dashboard"><a href="#standings">Standings</a><a href="#matches">Results</a><a href="#stories">Stories</a></nav>
       <span className="demo"><Radio size={15} aria-hidden="true" /> Demo season</span>
     </div></header>
