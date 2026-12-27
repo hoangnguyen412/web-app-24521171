@@ -72,3 +72,42 @@ it('never starts XHR or posts metadata after an expired signature', async () => 
   expect(xhr).not.toHaveBeenCalled();
   expect(sign).toHaveBeenCalledOnce();
 });
+
+
+it.each([
+  ['http', 'Cloudinary rejected'],
+  ['network', 'connection failed'],
+  ['timeout', 'timed out'],
+  ['abort', 'interrupted'],
+] as const)('rejects %s upload failures without sending post metadata', async (kind, message) => {
+  const uploadId = '95d91c9c-75aa-44de-8d30-08454db1218b';
+  const fetchJson = vi.fn().mockResolvedValue(Response.json({
+    uploadId, cloudName: 'test-cloud', apiKey: 'test-key', folder: 'evidence-feed',
+    timestamp: Math.floor(Date.now() / 1000), ttl: 3600, signature: 'a'.repeat(40),
+    publicId: 'evidence-feed/' + uploadId, allowedFormats: 'webp',
+  }));
+  class FailingRequest {
+    open = vi.fn();
+    status = 503;
+    upload: { onprogress?: (event: Pick<ProgressEvent, 'lengthComputable' | 'loaded' | 'total'>) => void } = {};
+    onload?: () => void;
+    onerror?: () => void;
+    ontimeout?: () => void;
+    onabort?: () => void;
+    send() {
+      this.upload.onprogress?.({ lengthComputable: true, loaded: 3, total: 10 });
+      if (kind === 'http') this.onload?.();
+      if (kind === 'network') this.onerror?.();
+      if (kind === 'timeout') this.ontimeout?.();
+      if (kind === 'abort') this.onabort?.();
+    }
+  }
+  vi.stubGlobal('fetch', fetchJson);
+  vi.stubGlobal('XMLHttpRequest', FailingRequest);
+  const progress = vi.fn();
+  await expect(apiFeed.publish({ name: 'Demo', token: async () => 'test-token' },
+    { file: new File(['image'], 'sample.webp', { type: 'image/webp' }), caption: 'Fixture' }, progress))
+    .rejects.toThrow(message);
+  expect(progress.mock.calls).toEqual([[30]]);
+  expect(fetchJson).toHaveBeenCalledOnce();
+}, 1000);

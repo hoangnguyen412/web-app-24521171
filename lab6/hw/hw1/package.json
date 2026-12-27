@@ -22,13 +22,14 @@
     "preview:demo": "npm run preview -w @hw1/web -- --mode hw1-demo --host 127.0.0.1 --port 4177 --strictPort"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4",
     "@eslint/js": "^9",
     "@playwright/test": "^1",
-    "@axe-core/playwright": "^4",
     "@types/node": "^24",
     "eslint": "^9",
     "eslint-plugin-react-hooks": "^7",
     "globals": "^17",
+    "jsdom": "^31.3.0",
     "lighthouse": "^13",
     "typescript": "~5.9.0",
     "typescript-eslint": "^8",

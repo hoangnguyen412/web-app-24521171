@@ -2,7 +2,7 @@ import express, { type ErrorRequestHandler } from 'express';
 import helmet from 'helmet';
 import { ZodError } from 'zod';
 import { HttpError } from './lib/errors';
-import { feedRoutes, type FeedDependencies } from './routes/feed';
+import { feedRoutes, signingHandlers, type FeedDependencies } from './routes/feed';
 
 const errors: ErrorRequestHandler = (error, _req, res, next) => {
   if (res.headersSent) { next(error); return; }
@@ -31,6 +31,8 @@ export function createApp(dependencies: FeedDependencies, webDirectory?: string)
     res.set('Cache-Control', 'no-store');
     next();
   });
+  app.get('/api/v2/health', (_req, res) => { res.json({ status: 'ok' }); });
+  app.post('/sign-cloudinary', ...signingHandlers(dependencies));
   app.use('/api/v2', feedRoutes(dependencies));
   app.use('/api', (_req, res) => { res.status(404).json({ error: 'Route not found.' }); });
   if (webDirectory) app.use(express.static(webDirectory));

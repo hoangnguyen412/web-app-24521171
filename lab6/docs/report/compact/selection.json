@@ -1,0 +1,644 @@
+{
+  "before": {
+    "pages": 25,
+    "imageReferences": 53
+  },
+  "after": {
+    "pages": 11,
+    "imageReferences": 24,
+    "byHomework": {
+      "hw1": 4,
+      "hw2": 4,
+      "hw3": 3,
+      "hw4": 4,
+      "hw5": 5,
+      "hw6": 4
+    }
+  },
+  "removedImageOccurrences": 29,
+  "originalExactDuplicatePairsRemoved": 4,
+  "selectedExactDuplicatePairs": 0,
+  "nearDuplicateReview": [
+    {
+      "first": "hw1-04-lighthouse.png",
+      "second": "hw2-04-lighthouse.png",
+      "distance": 0,
+      "review": "Distinct actual homework URL on Lighthouse report"
+    },
+    {
+      "first": "hw1-04-lighthouse.png",
+      "second": "hw3-03-lighthouse.png",
+      "distance": 0,
+      "review": "Distinct actual homework URL on Lighthouse report"
+    },
+    {
+      "first": "hw1-04-lighthouse.png",
+      "second": "hw4-04-lighthouse.png",
+      "distance": 0,
+      "review": "Distinct actual homework URL on Lighthouse report"
+    },
+    {
+      "first": "hw1-04-lighthouse.png",
+      "second": "hw5-05-lighthouse.png",
+      "distance": 0,
+      "review": "Distinct actual homework URL on Lighthouse report"
+    },
+    {
+      "first": "hw1-04-lighthouse.png",
+      "second": "hw6-04-lighthouse.png",
+      "distance": 0,
+      "review": "Distinct actual homework URL on Lighthouse report"
+    },
+    {
+      "first": "hw2-04-lighthouse.png",
+      "second": "hw3-03-lighthouse.png",
+      "distance": 0,
+      "review": "Distinct actual homework URL on Lighthouse report"
+    },
+    {
+      "first": "hw2-04-lighthouse.png",
+      "second": "hw4-04-lighthouse.png",
+      "distance": 0,
+      "review": "Distinct actual homework URL on Lighthouse report"
+    },
+    {
+      "first": "hw2-04-lighthouse.png",
+      "second": "hw5-05-lighthouse.png",
+      "distance": 0,
+      "review": "Distinct actual homework URL on Lighthouse report"
+    },
+    {
+      "first": "hw2-04-lighthouse.png",
+      "second": "hw6-04-lighthouse.png",
+      "distance": 0,
+      "review": "Distinct actual homework URL on Lighthouse report"
+    },
+    {
+      "first": "hw3-03-lighthouse.png",
+      "second": "hw4-04-lighthouse.png",
+      "distance": 0,
+      "review": "Distinct actual homework URL on Lighthouse report"
+    },
+    {
+      "first": "hw3-03-lighthouse.png",
+      "second": "hw5-05-lighthouse.png",
+      "distance": 0,
+      "review": "Distinct actual homework URL on Lighthouse report"
+    },
+    {
+      "first": "hw3-03-lighthouse.png",
+      "second": "hw6-04-lighthouse.png",
+      "distance": 0,
+      "review": "Distinct actual homework URL on Lighthouse report"
+    },
+    {
+      "first": "hw4-04-lighthouse.png",
+      "second": "hw5-05-lighthouse.png",
+      "distance": 0,
+      "review": "Distinct actual homework URL on Lighthouse report"
+    },
+    {
+      "first": "hw4-04-lighthouse.png",
+      "second": "hw6-04-lighthouse.png",
+      "distance": 0,
+      "review": "Distinct actual homework URL on Lighthouse report"
+    },
+    {
+      "first": "hw5-05-lighthouse.png",
+      "second": "hw6-04-lighthouse.png",
+      "distance": 0,
+      "review": "Distinct actual homework URL on Lighthouse report"
+    }
+  ],
+  "format": {
+    "bulletTexts": [
+      "HW1",
+      "HW2",
+      "HW3",
+      "HW4",
+      "HW5",
+      "HW6"
+    ],
+    "tables": 0,
+    "captions": 0,
+    "externalImageLinks": 0,
+    "embeddedImagesMatchSelectedFiles": true,
+    "aspectRatiosPreserved": true,
+    "offPageImages": [],
+    "visualReview": "All 11 pages rendered and inspected; actual screenshot text readable. Internal renderer evaluation watermark is absent from delivered DOCX and selected PNGs."
+  },
+  "originalEvidence": "All 53 original screenshot PNGs in hw1 through hw6 retained unchanged. Uncommitted input Word was backed up in ignored internal verification directory before editing.",
+  "selection": [
+    {
+      "path": "lab6/docs/report/compact/hw1-01-overview.png",
+      "widthInches": 9.5,
+      "plannedPage": 1,
+      "sha256": "1702a2c73b3df28c8b2faa34000263a076bda0d33f0701f0061d943d24985f0c",
+      "pixels": [
+        2730,
+        1900
+      ],
+      "provenance": {
+        "homework": 1,
+        "name": "01-overview",
+        "path": "lab6/docs/report/compact/hw1-01-overview.png",
+        "url": "http://127.0.0.1:4450/hw1/",
+        "context": "Labeled browser demo newsfeed and incident Stories",
+        "sourceCommit": "a4287893206e3486db05f6fa75a850b3ef6e5ff6",
+        "deviceScaleFactor": 2,
+        "clip": "viewport"
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw1-02-auth.png",
+      "widthInches": 4.1,
+      "plannedPage": 2,
+      "sha256": "cff44609a15f96297170184fd00cef576ab88d9e17d35ba49b659a003c5ad897",
+      "pixels": [
+        1010,
+        1004
+      ],
+      "provenance": {
+        "homework": 1,
+        "name": "02-auth",
+        "path": "lab6/docs/report/compact/hw1-02-auth.png",
+        "url": "http://127.0.0.1:4450/hw1/",
+        "context": "Demo credentials panel, values stay in this tab",
+        "sourceCommit": "a4287893206e3486db05f6fa75a850b3ef6e5ff6",
+        "deviceScaleFactor": 2,
+        "clip": {
+          "x": 199.5,
+          "y": 120,
+          "width": 505.78125,
+          "height": 502.125
+        }
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw1-03-published.png",
+      "widthInches": 6.8,
+      "plannedPage": 2,
+      "sha256": "b77b63a90de83823c65e2521fc30e7aace0393981c0848862729ffe84514f43b",
+      "pixels": [
+        1588,
+        680
+      ],
+      "provenance": {
+        "homework": 1,
+        "name": "03-published",
+        "path": "lab6/docs/report/compact/hw1-03-published.png",
+        "url": "http://127.0.0.1:4450/hw1/",
+        "context": "Real demo publish result; crop retains author, time, caption and selected media",
+        "sourceCommit": "a4287893206e3486db05f6fa75a850b3ef6e5ff6",
+        "deviceScaleFactor": 2,
+        "clip": {
+          "x": 247.5,
+          "y": 273.78125,
+          "width": 794,
+          "height": 340
+        }
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw1-04-lighthouse.png",
+      "widthInches": 4.8,
+      "plannedPage": 2,
+      "sha256": "24a09f03fdd73114f7c8cdc60082c353e9700bb044fa963971326a6191c230e8",
+      "pixels": [
+        940,
+        460
+      ],
+      "provenance": {
+        "method": "Playwright screenshot clip of saved actual Lighthouse HTML report"
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw2-01-overview.png",
+      "widthInches": 9.0,
+      "plannedPage": 3,
+      "sha256": "bd8fe05b255de70699653a35b500af07d78f29b892236da9037ee3a724e1f110",
+      "pixels": [
+        2730,
+        1488
+      ],
+      "provenance": {
+        "homework": 2,
+        "name": "01-overview",
+        "path": "lab6/docs/report/compact/hw2-01-overview.png",
+        "url": "http://127.0.0.1:4452/",
+        "context": "Real connected local MCP dashboard on isolated demo fixture",
+        "sourceCommit": "a4287893206e3486db05f6fa75a850b3ef6e5ff6",
+        "deviceScaleFactor": 2,
+        "clip": {
+          "x": 0,
+          "y": 0,
+          "width": 1375,
+          "height": 744.578125
+        }
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw2-04-lighthouse.png",
+      "widthInches": 4.6,
+      "plannedPage": 3,
+      "sha256": "8bd80f5cea8a6df280e3c357272695b9646a7b44f3754ba8497aa824b6efa0d3",
+      "pixels": [
+        940,
+        460
+      ],
+      "provenance": {
+        "method": "Playwright screenshot clip of saved actual Lighthouse HTML report"
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw2-02-secret-results.png",
+      "widthInches": 8.0,
+      "plannedPage": 4,
+      "sha256": "27ccc45a7864e5bdc5c1d12c3adf48d90e618dfcf76d197972913c67a656ffce",
+      "pixels": [
+        1420,
+        744
+      ],
+      "provenance": {
+        "homework": 2,
+        "name": "02-secret-results",
+        "path": "lab6/docs/report/compact/hw2-02-secret-results.png",
+        "url": "http://127.0.0.1:4452/",
+        "context": "Actual AST/regex scanner results on fixture; values redacted",
+        "sourceCommit": "a4287893206e3486db05f6fa75a850b3ef6e5ff6",
+        "deviceScaleFactor": 2,
+        "clip": {
+          "x": 261,
+          "y": 376.65625,
+          "width": 710,
+          "height": 372.71875
+        }
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw2-03-agent.png",
+      "widthInches": 6.2,
+      "plannedPage": 4,
+      "sha256": "e3c381d5f12182a3308c924fe093809902e09feabc12e6eb0e7e4d3c7e26de3d",
+      "pixels": [
+        1420,
+        682
+      ],
+      "provenance": {
+        "homework": 2,
+        "name": "03-agent",
+        "path": "lab6/docs/report/compact/hw2-03-agent.png",
+        "url": "http://127.0.0.1:4452/",
+        "context": "Actual bounded AI SDK workflow with real local MCP tools, explicitly scripted demo, paused for developer review",
+        "sourceCommit": "a4287893206e3486db05f6fa75a850b3ef6e5ff6",
+        "deviceScaleFactor": 2,
+        "clip": {
+          "x": 261,
+          "y": 186.90625,
+          "width": 710,
+          "height": 341.71875
+        }
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw3-01-overview.png",
+      "widthInches": 9.4,
+      "plannedPage": 5,
+      "sha256": "27b8213aebe1fe57e906389c00e9010d5545a7306d91c49497229e9385bc202e",
+      "pixels": [
+        2580,
+        1900
+      ],
+      "provenance": {
+        "homework": 3,
+        "name": "01-overview",
+        "path": "lab6/docs/report/compact/hw3-01-overview.png",
+        "url": "http://127.0.0.1:4450/hw3/",
+        "context": "Fictional demo season, overview includes history, standings, form and fan Stories",
+        "sourceCommit": "a4287893206e3486db05f6fa75a850b3ef6e5ff6",
+        "deviceScaleFactor": 2,
+        "clip": {
+          "x": 37.5,
+          "y": 0,
+          "width": 1290,
+          "height": 1014.296875
+        }
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw3-02-reset.png",
+      "widthInches": 7.8,
+      "plannedPage": 6,
+      "sha256": "d425de15b957f6f85a707d3e98e808893491a7f1c21c1362839bfb17bd85555a",
+      "pixels": [
+        1448,
+        278
+      ],
+      "provenance": {
+        "homework": 3,
+        "name": "02-reset",
+        "path": "lab6/docs/report/compact/hw3-02-reset.png",
+        "url": "http://127.0.0.1:4450/hw3/",
+        "context": "Win burst resets losing streak and changes position/points delta",
+        "sourceCommit": "a4287893206e3486db05f6fa75a850b3ef6e5ff6",
+        "deviceScaleFactor": 2,
+        "clip": {
+          "x": 65.5,
+          "y": 333,
+          "width": 724.9375,
+          "height": 139.296875
+        }
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw3-03-lighthouse.png",
+      "widthInches": 4.6,
+      "plannedPage": 6,
+      "sha256": "a408192d338e6d2ce0a98b34896ff93926cbb80fba7bf89ea55776f020f7876e",
+      "pixels": [
+        940,
+        460
+      ],
+      "provenance": {
+        "method": "Playwright screenshot clip of saved actual Lighthouse HTML report"
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw4-02-published.png",
+      "widthInches": 7.8,
+      "plannedPage": 6,
+      "sha256": "c1d461e10d777225081a3eb735e5763ec6f5315446f03f4820dc80e52ce84415",
+      "pixels": [
+        1588,
+        680
+      ],
+      "provenance": {
+        "homework": 4,
+        "name": "02-published",
+        "path": "lab6/docs/report/compact/hw4-02-published.png",
+        "url": "http://127.0.0.1:4450/hw4/",
+        "context": "Real demo publish result; crop retains author, time, caption and selected media",
+        "sourceCommit": "a4287893206e3486db05f6fa75a850b3ef6e5ff6",
+        "deviceScaleFactor": 2,
+        "clip": {
+          "x": 247.5,
+          "y": 351.78125,
+          "width": 794,
+          "height": 340
+        }
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw4-01-upload-progress.png",
+      "widthInches": 4.5,
+      "plannedPage": 7,
+      "sha256": "3e1f7fd3ca93e4ad82f0d2f081df26b29afaf9a2578ff0aba336f0b3c122a605",
+      "pixels": [
+        1060,
+        1408
+      ],
+      "provenance": {
+        "homework": 4,
+        "name": "01-upload-progress",
+        "path": "lab6/docs/report/compact/hw4-01-upload-progress.png",
+        "url": "http://127.0.0.1:4450/hw4/",
+        "context": "Demo modal explicitly says transfer progress is simulated in this tab",
+        "sourceCommit": "a4287893206e3486db05f6fa75a850b3ef6e5ff6",
+        "deviceScaleFactor": 2,
+        "clip": {
+          "x": 417.5,
+          "y": 122.84375,
+          "width": 530,
+          "height": 704.296875
+        }
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw4-04-lighthouse.png",
+      "widthInches": 5.5,
+      "plannedPage": 7,
+      "sha256": "bb6e55adb90d211a13606388ab1cf5f0884f05495a1e3744a8d7b2fc5ac6b302",
+      "pixels": [
+        940,
+        460
+      ],
+      "provenance": {
+        "method": "Playwright screenshot clip of saved actual Lighthouse HTML report"
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw4-03-local-verification.png",
+      "widthInches": 9.0,
+      "plannedPage": 7,
+      "sha256": "bdbc95dfcf67b406d8ff15f3f48173b64d92bc772b370c2b6e76929f4d5ee5d4",
+      "pixels": [
+        1520,
+        214
+      ],
+      "provenance": {
+        "homework": 4,
+        "name": "03-local-verification",
+        "path": "lab6/docs/report/compact/hw4-03-local-verification.png",
+        "url": "http://127.0.0.1:4450/hw4/",
+        "context": "Evidence Verified is a local review interaction, authenticity disclaimer retained",
+        "sourceCommit": "a4287893206e3486db05f6fa75a850b3ef6e5ff6",
+        "deviceScaleFactor": 2,
+        "clip": {
+          "x": 264.5,
+          "y": 437.734375,
+          "width": 760,
+          "height": 107
+        }
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw5-01-permissions.png",
+      "widthInches": 10.5,
+      "plannedPage": 8,
+      "sha256": "c27d915a70b8d36adad9fb34e1a7bf6567ccefeeda6563f7d696b8d170eb290b",
+      "pixels": [
+        2150,
+        662
+      ],
+      "provenance": {
+        "homework": 5,
+        "name": "01-permissions",
+        "path": "lab6/docs/report/compact/hw5-01-permissions.png",
+        "url": "http://127.0.0.1:4455/",
+        "context": "Actual tool registry after encoding fix; connected local fixture",
+        "sourceCommit": "a4287893206e3486db05f6fa75a850b3ef6e5ff6",
+        "deviceScaleFactor": 2,
+        "clip": {
+          "x": 261,
+          "y": 373.15625,
+          "width": 1075,
+          "height": 331.421875
+        }
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw5-02-diff.png",
+      "widthInches": 10.5,
+      "plannedPage": 8,
+      "sha256": "173c892c3a27ef59a1b1b35c48da6cff322e417ba107ccb09676100670a04d2c",
+      "pixels": [
+        2070,
+        708
+      ],
+      "provenance": {
+        "homework": 5,
+        "name": "02-diff",
+        "path": "lab6/docs/report/compact/hw5-02-diff.png",
+        "url": "http://127.0.0.1:4455/",
+        "context": "Actual unified diff generated from real fixture violations",
+        "sourceCommit": "a4287893206e3486db05f6fa75a850b3ef6e5ff6",
+        "deviceScaleFactor": 2,
+        "clip": {
+          "x": 281,
+          "y": 283.03125,
+          "width": 1035,
+          "height": 354
+        }
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw5-03-approval.png",
+      "widthInches": 4.6,
+      "plannedPage": 9,
+      "sha256": "b29ec61921867ea9aaf00e48685677b7220f2144dcdbe527e4889284afe7d22d",
+      "pixels": [
+        940,
+        588
+      ],
+      "provenance": {
+        "homework": 5,
+        "name": "03-approval",
+        "path": "lab6/docs/report/compact/hw5-03-approval.png",
+        "url": "http://127.0.0.1:4455/",
+        "context": "Human-review controls in an isolated test fixture only",
+        "sourceCommit": "a4287893206e3486db05f6fa75a850b3ef6e5ff6",
+        "deviceScaleFactor": 2,
+        "clip": {
+          "x": 447.5,
+          "y": 327.703125,
+          "width": 470,
+          "height": 294.59375
+        }
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw5-04-reaudit.png",
+      "widthInches": 9.5,
+      "plannedPage": 9,
+      "sha256": "a3141a7b0758e38613c438f3b90063ad6c24554916cee2e2fd1a2d6521617d52",
+      "pixels": [
+        2070,
+        330
+      ],
+      "provenance": {
+        "homework": 5,
+        "name": "04-reaudit",
+        "path": "lab6/docs/report/compact/hw5-04-reaudit.png",
+        "url": "http://127.0.0.1:4455/",
+        "context": "Actual fixture re-audit: three targeted violations to zero after reviewed patch",
+        "sourceCommit": "a4287893206e3486db05f6fa75a850b3ef6e5ff6",
+        "deviceScaleFactor": 2,
+        "clip": {
+          "x": 281,
+          "y": 642.03125,
+          "width": 1035,
+          "height": 165
+        }
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw5-05-lighthouse.png",
+      "widthInches": 4.8,
+      "plannedPage": 9,
+      "sha256": "d8b0ae5a4a86b14ebfed47fe989fb9186c5026745b72ed8e8c3e5c2e39cf99f1",
+      "pixels": [
+        940,
+        460
+      ],
+      "provenance": {
+        "method": "Playwright screenshot clip of saved actual Lighthouse HTML report"
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw6-01-empty.png",
+      "widthInches": 7.0,
+      "plannedPage": 10,
+      "sha256": "b772528e13f29206e416ea7e970274d23672966d1fba258f4d63b8990580c0b2",
+      "pixels": [
+        1448,
+        616
+      ],
+      "provenance": {
+        "homework": 6,
+        "name": "01-empty",
+        "path": "lab6/docs/report/compact/hw6-01-empty.png",
+        "url": "http://127.0.0.1:4450/hw6/",
+        "context": "Existing empty-history E2E fixture, fictional-season notice retained",
+        "sourceCommit": "a4287893206e3486db05f6fa75a850b3ef6e5ff6",
+        "deviceScaleFactor": 2,
+        "clip": {
+          "x": 65.5,
+          "y": 308,
+          "width": 724.9375,
+          "height": 308.296875
+        }
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw6-02-draw-postponed.png",
+      "widthInches": 7.0,
+      "plannedPage": 10,
+      "sha256": "015d7e0851637ae7b2c0d2d34acc5abcc3b905c0edfff1dd4d3ca8e36a85166a",
+      "pixels": [
+        1448,
+        750
+      ],
+      "provenance": {
+        "homework": 6,
+        "name": "02-draw-postponed",
+        "path": "lab6/docs/report/compact/hw6-02-draw-postponed.png",
+        "url": "http://127.0.0.1:4450/hw6/",
+        "context": "Existing draw-plus-postponed regression fixture; only finished draw resets streak",
+        "sourceCommit": "a4287893206e3486db05f6fa75a850b3ef6e5ff6",
+        "deviceScaleFactor": 2,
+        "clip": {
+          "x": 65.5,
+          "y": 308,
+          "width": 724.9375,
+          "height": 375
+        }
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw6-03-ci.png",
+      "widthInches": 10.4,
+      "plannedPage": 11,
+      "sha256": "71316fbcf785ee41c7399dac48119a53d67c93d85e4fd98ad2f7d2396001ed97",
+      "pixels": [
+        2800,
+        960
+      ],
+      "provenance": {
+        "method": "Playwright screenshot clip of saved actual Lighthouse HTML report"
+      }
+    },
+    {
+      "path": "lab6/docs/report/compact/hw6-04-lighthouse.png",
+      "widthInches": 5.8,
+      "plannedPage": 11,
+      "sha256": "8de2a347f74d786823fd1b29cc6a99bb0bb596ddc6469fbe672ee6db5efe3b77",
+      "pixels": [
+        940,
+        460
+      ],
+      "provenance": {
+        "method": "Playwright screenshot clip of saved actual Lighthouse HTML report"
+      }
+    }
+  ]
+}

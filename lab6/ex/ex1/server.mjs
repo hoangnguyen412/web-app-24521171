@@ -8,7 +8,7 @@ import {signImageUpload} from './storage.mjs';
 import Pusher from 'pusher';
 import {createHash,randomUUID} from 'node:crypto';
 import {z} from 'zod/v4';
-import {imageMetadata,maxBytes,verifyImage,httpError} from './media.mjs';
+import {imageMetadata,imageMime,maxBytes,verifyImage,httpError} from './media.mjs';
 
 const env = z.object({
   MONGODB_URI:z.string().min(1), FIREBASE_PROJECT_ID:z.string().min(1),
@@ -84,7 +84,17 @@ app.post('/posts',authenticate,async(req,res)=>{
   if (pusher) await pusher.trigger('feed','post-updated',post.toJSON()).catch(error=>console.error(error.message));
   res.status(201).json(post);
 });
-const avatar = multer({storage:multer.memoryStorage(),limits:{fileSize:maxBytes,files:1,fields:0,parts:2}});
+const avatar = multer({
+  storage:multer.memoryStorage(),
+  limits:{fileSize:maxBytes,files:1,fields:0,parts:2},
+  fileFilter(_req,file,callback) {
+    if (!imageMime.safeParse(file.mimetype).success) {
+      callback(httpError(415,'Image bytes do not match a supported format.'));
+      return;
+    }
+    callback(null,true);
+  }
+});
 app.post('/avatar',authenticate,avatar.single('avatar'),async(req,res)=>{
   if (!req.file) throw httpError(400,'Choose an avatar.');
   await verifyImage(req.file.buffer,req.file.mimetype);

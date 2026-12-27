@@ -1,0 +1,44 @@
+name: Lab 6 public demos
+on:
+  push:
+    branches: [main, lab6/final-verification-deploy]
+    paths: ['lab6/**', '.github/workflows/lab6-pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lab6-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: lab6/hw/*/package-lock.json
+      - name: Install independent workspaces
+        run: |
+          for hw in hw1 hw2 hw3 hw4 hw5 hw6; do npm --prefix "lab6/hw/$hw" ci; done
+      - run: node lab6/scripts/build-public.mjs
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: lab6/.public
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy static demo artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

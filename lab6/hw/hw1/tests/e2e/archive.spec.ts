@@ -46,7 +46,7 @@ test('desktop feed, sign in and registration, keyboard stories, and review toggl
   await page.getByRole('button', { name: 'Previous stories' }).click();
 
   const card = page.getByRole('article').first();
-  const review = card.getByRole('button', { name: 'Mark as reviewed' });
+  const review = card.getByRole('button', { name: /^(Verify Evidence|Evidence Verified)$/ });
   await review.focus();
   await page.keyboard.press('Space');
   await expect(review).toHaveAttribute('aria-pressed', 'true');

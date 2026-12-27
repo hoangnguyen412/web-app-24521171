@@ -1,9 +1,17 @@
+import axe from 'axe-core';
 import { expect, test, type Page } from '@playwright/test';
 import { resolve } from 'node:path';
 
 const origin = 'http://127.0.0.1:4312';
 const evidence = process.env.HW2_CAPTURE;
 async function capture(page: Page, name: string) {
+  await page.evaluate(axe.source);
+  const violations = await page.evaluate(async () => {
+    const runner = (window as Window & { axe?: typeof axe }).axe;
+    if (!runner) throw new Error('The accessibility runner did not load.');
+    return (await runner.run({ runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] } })).violations.map(({ id }) => id);
+  });
+  expect(violations).toEqual([]);
   if (evidence) await page.screenshot({ path: resolve(evidence, name + '.png') });
 }
 

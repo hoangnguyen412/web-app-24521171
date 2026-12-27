@@ -7,3 +7,5 @@ The brief uses POST /api/v2/media/sign as the public route. The Cloudinary param
 Implement the Evidence Post Card with a semantic toggle and stable IDs. “Mark as reviewed” records a personal UI state and carries no claim about the authenticity of an image. Incident Stories derive from the latest photo posts. Demo labels apply to the generated illustrations and sample captions.
 
 Verify API behavior on loopback, the browser flow with Playwright, accessibility with axe and Lighthouse, and the production build. Record service verification independently from local doubles. Keep Exercise and other Homework scope isolated.
+
+The final database boundary requires direct mongodb:// seed lists, forbids SRV discovery, OIDC properties and timeoutMS, and preserves Mongoose 8. Dependency advisories remain visible in the final audit. Public browser demos never expose the production API or database.

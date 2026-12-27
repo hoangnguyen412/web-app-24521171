@@ -31,6 +31,7 @@ export function createApp(dependencies: FeedDependencies, webDirectory?: string)
     res.set('Cache-Control', 'no-store');
     next();
   });
+  app.get('/api/v2/health', (_req, res) => { res.json({ status: 'ok' }); });
   app.post('/sign-cloudinary', ...signingHandlers(dependencies));
   app.use('/api/v2', feedRoutes(dependencies));
   app.use('/api', (_req, res) => { res.status(404).json({ error: 'Route not found.' }); });

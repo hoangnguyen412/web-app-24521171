@@ -33,6 +33,7 @@ export function Workbench() {
   const heading = useRef<HTMLHeadingElement>(null);
   const focusHeading = useRef(false);
   const [page, setPage] = useState<Page>('overview');
+  const hostedPreview = import.meta.env.MODE === 'public-preview';
   const [connection, setConnection] = useState<Connection | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [retry, setRetry] = useState(0);
@@ -50,13 +51,14 @@ export function Workbench() {
   const runId = run?.state === 'running' ? run.id : null;
 
   useEffect(() => {
+    if (hostedPreview) return;
     const abort = new AbortController();
     void request('state', stateOutput, undefined, abort.signal).then((state) => {
       setConnection(state);
       setUrl(state.url);
     }).catch(() => { if (!abort.signal.aborted) setLoadError(true); });
     return () => abort.abort();
-  }, [retry]);
+  }, [retry, hostedPreview]);
 
   useEffect(() => {
     if (focusHeading.current) {
@@ -181,10 +183,10 @@ export function Workbench() {
         <header className="topbar">
           <div className="crumb"><Braces size={19} aria-hidden="true" /> Workspace <span>/</span> {active?.label}</div>
           <div className="status-group">
-            <span className="badge neutral">{connection?.mode === 'gemini' ? 'Gemini mode' : 'Local demo'}</span>
+            <span className="badge neutral">{hostedPreview ? 'Public UI preview' : connection?.mode === 'gemini' ? 'Gemini mode' : 'Local demo'}</span>
             <span role="status" className={'badge ' + (connection?.connected ? 'success' : 'neutral')}>
               <span className="status-dot" aria-hidden="true" />
-              {connection?.connected ? 'MCP connected' : loadError ? 'MCP disconnected' : 'Connecting…'}
+              {hostedPreview ? 'Local MCP required' : connection?.connected ? 'MCP connected' : loadError ? 'MCP disconnected' : 'Connecting…'}
             </span>
           </div>
         </header>
@@ -198,6 +200,7 @@ export function Workbench() {
               <Play size={17} aria-hidden="true" /> QA agent <ArrowRight size={16} aria-hidden="true" />
             </button>}
           </div>
+          {hostedPreview && <p className="operation" role="status">Public interface preview. Run this homework locally to connect the real MCP tools and review workspace patches.</p>}
           {loadError && <div className="panel" role="alert">Could not connect to MCP.
             <button className="secondary" onClick={() => { setLoadError(false); setRetry(retry + 1); }}>Retry connection</button>
           </div>}
@@ -221,13 +224,13 @@ export function Workbench() {
             </section>
             <section className="panel registry" aria-labelledby="registry-title">
               <div className="panel-head"><div><h2 id="registry-title">MCP tool registry</h2>
-                <p>{connection ? connection.tools.length + ' tools registered' : 'Waiting for MCP'}</p></div>
+                <p>{connection ? connection.tools.length + ' tools registered' : hostedPreview ? 'Run locally to connect' : 'Waiting for MCP'}</p></div>
                 <span className="badge neutral">MCP v2</span>
               </div>
               {registry.map(({ name, description, color, icon: Icon }, i) => <div className="tool-row" key={name}>
                 <span className={'tile-icon compact ' + color}><Icon size={18} aria-hidden="true" /></span>
                 <div><code>{name}</code><p>{description}</p></div>
-                <span className={'badge ' + (i === 2 ? 'warning' : 'success')}>{i === 2 ? 'Write ? human approval' : 'Read only ? autonomous'}</span>
+                <span className={'badge ' + (i === 2 ? 'warning' : 'success')}>{i === 2 ? 'Write — human approval' : 'Read only — autonomous'}</span>
               </div>)}
             </section>
             <div className="shell-note"><Activity size={18} aria-hidden="true" />

@@ -50,7 +50,8 @@ export async function collectBrowserEvidence(update) {
       return call(client,'browser_snapshot',{});
     })),
     collect('performance',()=>useClient(localProcess('chrome-devtools-mcp',[
-      '--headless','--isolated','--no-usage-statistics','--no-performance-crux',...(chromium ? ['--executablePath='+chromium] : [])
+      '--headless','--isolated','--no-usage-statistics','--no-performance-crux',
+      '--chrome-arg=--disable-dev-shm-usage',...(chromium ? ['--executablePath='+chromium] : [])
     ]),async client=>{
       const pages=await call(client,'new_page',{url:target});
       const rendered=JSON.stringify(pages);

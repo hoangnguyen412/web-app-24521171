@@ -1,5 +1,6 @@
 import { v2 as cloudinary } from 'cloudinary';
 import { afterEach, expect, it, vi } from 'vitest';
+import { assertFreshUpload, signedUploadSchema } from '../../shared/contracts';
 import { cloudinaryMedia } from '../../apps/api/src/lib/cloudinary';
 import type { Ticket } from '../../apps/api/src/lib/ports';
 
@@ -15,7 +16,7 @@ it('uses the provider SDK to sign the correct ticket fields and disables overwri
   const sdk = vi.spyOn(cloudinary.utils, 'api_sign_request');
   const result = media.sign(ticket, 1779105600);
   expect(sdk).toHaveBeenCalledExactlyOnceWith({
-    timestamp: result.timestamp, public_id: 'evidence-feed/' + ticket.uploadId,
+    timestamp: result.timestamp, folder: 'evidence-feed', public_id: ticket.uploadId,
     allowed_formats: 'jpg', overwrite: false,
   }, 'test-only');
   expect(result.signature).toBeTruthy();
@@ -32,8 +33,19 @@ it('validates publisher-owned image size, format, and delivery origin against pr
   for (const mismatch of [
     { public_id: 'other' }, { format: 'webp' }, { bytes: ticket.bytes + 1 },
     { secure_url: 'https://example.test/media.jpg' },
+    { secure_url: 'https://res.cloudinary.com/fixture/image/upload/evidence-feed/other.jpg' },
   ]) {
     resource.mockResolvedValueOnce({ ...asset, ...mismatch });
     await expect(media.verify(ticket)).rejects.toMatchObject({ status: 422 });
   }
+});
+
+it('binds the signed timestamp and fails closed at the one-hour boundary', () => {
+  const now = 1779105600;
+  const result = signedUploadSchema.parse(media.sign(ticket, now));
+  const next = media.sign(ticket, now + 1);
+  expect(next.signature).not.toBe(result.signature);
+  expect(() => assertFreshUpload(result, (now + 3600) * 1000 - 1)).not.toThrow();
+  expect(() => assertFreshUpload(result, (now + 3600) * 1000)).toThrow('expired');
+  expect(signedUploadSchema.safeParse({ ...result, publicId: 'evidence-feed/other' }).success).toBe(false);
 });

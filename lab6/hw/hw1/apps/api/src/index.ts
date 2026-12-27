@@ -7,13 +7,14 @@ import { z } from 'zod';
 import { feedChannel, postCreatedEvent } from '../../../shared/contracts';
 import { createApp } from './app';
 import { cloudinaryMedia } from './lib/cloudinary';
+import { mongoUriSchema } from './lib/mongoConfig';
 import { openStore } from './models/store';
 
 const value = z.string().trim().min(1);
 const env = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(3071),
   HOST: value.default('127.0.0.1'),
-  MONGODB_URI: value,
+  MONGODB_URI: mongoUriSchema,
   FIREBASE_PROJECT_ID: value,
   CLOUDINARY_CLOUD_NAME: value.regex(/^[a-zA-Z0-9_-]+$/),
   CLOUDINARY_API_KEY: value, CLOUDINARY_API_SECRET: value,

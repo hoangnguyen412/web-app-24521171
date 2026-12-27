@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { mongoUriSchema } from '../lib/mongoConfig';
 import type { Post } from '../../../../shared/contracts';
 import type { NewPost, Store, Ticket } from '../lib/ports';
 
@@ -30,7 +31,7 @@ function toPost(item: NewPost & { _id: mongoose.Types.ObjectId; createdAt: Date 
 }
 
 export async function openStore(uri: string): Promise<Store> {
-  await mongoose.connect(uri, { serverSelectionTimeoutMS: 8000 });
+  await mongoose.connect(mongoUriSchema.parse(uri), { serverSelectionTimeoutMS: 8000 });
   await Promise.all([Posts.init(), Tickets.init()]);
   return {
     async list() {
