@@ -3,12 +3,42 @@ on:
   push:
     paths: ['lab6/**', '.github/workflows/**', 'AGENTS.md']
   pull_request:
-    paths: ['lab6/**', '.github/workflows/**', 'AGENTS.md']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  changes:
+    name: Detect Lab 6 changes
+    runs-on: ubuntu-latest
+    outputs:
+      lab6: ${{ steps.scope.outputs.lab6 }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            git diff --name-only "$BASE_SHA" "$HEAD_SHA" > changed-files.txt
+          elif [ "$EVENT" = workflow_dispatch ] || [ "$BEFORE_SHA" = 0000000000000000000000000000000000000000 ]; then
+            echo 'lab6/' > changed-files.txt
+          else
+            git diff --name-only "$BEFORE_SHA" "$HEAD_SHA" > changed-files.txt
+          fi
+          if grep -Eq '^(lab6/|\.github/workflows/|AGENTS\.md$)' changed-files.txt; then
+            echo 'lab6=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'lab6=false' >> "$GITHUB_OUTPUT"
+          fi
   homework:
+    needs: changes
+    if: needs.changes.outputs.lab6 == 'true' 
     name: Homework ${{ matrix.hw }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -38,3 +68,22 @@ jobs:
       - run: test -x "$CHROMIUM_PATH" && "$CHROMIUM_PATH" --version
       - run: npx playwright test
       - run: npm run build
+
+  submission:
+    name: Lab 6 submission gate
+    runs-on: ubuntu-latest
+    needs: [changes, homework]
+    if: always()
+    env:
+      SCOPE_RESULT: ${{ needs.changes.result }}
+      LAB6_CHANGED: ${{ needs.changes.outputs.lab6 }}
+      HOMEWORK_RESULT: ${{ needs.homework.result }}
+    steps:
+      - name: Require every applicable quality gate
+        run: |
+          test "$SCOPE_RESULT" = success
+          if [ "$LAB6_CHANGED" = true ]; then
+            test "$HOMEWORK_RESULT" = success
+          else
+            test "$HOMEWORK_RESULT" = skipped
+          fi
