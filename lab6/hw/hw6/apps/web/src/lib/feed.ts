@@ -1,4 +1,11 @@
-import { matchSchema, seasonSchema, type Match } from './models';
+import { matchSchema, seasonSchema, type Match, type Season } from './models';
+
+import { mergeMatches } from './streak';
+
+export function reconcileSeason(previous: Season | null, next: Season): Season {
+  const roster = new Set(next.teams.map((team) => team.id));
+  return { ...next, matches: mergeMatches((previous?.matches ?? []).filter((match) => roster.has(match.opponent)), next.matches) };
+}
 
 export const feedPath = '/data/season.json';
 export async function fetchSeason(signal: AbortSignal) {

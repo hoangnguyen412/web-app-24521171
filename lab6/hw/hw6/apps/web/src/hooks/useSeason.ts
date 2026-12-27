@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { fetchSeason, matchdayBatch } from '../lib/feed';
+import { fetchSeason, matchdayBatch, reconcileSeason } from '../lib/feed';
 import type { Season } from '../lib/models';
 import { mergeMatches } from '../lib/streak';
 
@@ -15,7 +15,7 @@ export function useSeason() {
       try {
         const next = await fetchSeason(controller.signal);
         if (!controller.signal.aborted) {
-          setSeason((previous) => ({ ...next, matches: mergeMatches(previous?.matches ?? [], next.matches) }));
+          setSeason((previous) => reconcileSeason(previous, next));
           setError('');
         }
       } catch {
@@ -28,7 +28,8 @@ export function useSeason() {
     return () => { controller.abort(); clearTimeout(timer); };
   }, [retry]);
   function simulate() {
-    setSeason((previous) => previous && { ...previous, matches: mergeMatches(previous.matches, matchdayBatch()) });
+    setSeason((previous) => previous && { ...previous, matches: mergeMatches(previous.matches,
+      matchdayBatch().filter((match) => previous.teams.some((team) => team.id === match.opponent))) });
     setSimulated(true);
   }
   return { season, error, simulated, simulate, retry: () => setRetry((value) => value + 1) };
