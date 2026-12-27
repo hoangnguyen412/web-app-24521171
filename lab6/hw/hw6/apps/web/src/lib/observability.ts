@@ -1,7 +1,12 @@
 import * as Sentry from '@sentry/react';
 import { feedPath } from './feed';
 
-export function initObservability(dsn: string | undefined, origin: string) {
+export function traceSampleRate(config: string | undefined, production: boolean) {
+  const value = config?.trim() ? Number(config) : NaN;
+  return Number.isFinite(value) && value >= 0 && value <= 1 ? value : production ? 0.2 : 1;
+}
+
+export function initObservability(dsn: string | undefined, origin: string, sampleRate = 1) {
   if (!dsn?.trim()) return false;
   try {
     const url = new URL(dsn.trim());
@@ -9,8 +14,8 @@ export function initObservability(dsn: string | undefined, origin: string) {
     const endpoint = (origin + feedPath).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     Sentry.init({
       dsn: dsn.trim(), integrations: [Sentry.browserTracingIntegration()],
-      tracePropagationTargets: [/^\/data\/season\.json$/, new RegExp('^' + endpoint + '$')],
-      tracesSampleRate: 0.2, sendDefaultPii: false,
+      tracePropagationTargets: [new RegExp('^' + endpoint + '$')],
+      tracesSampleRate: sampleRate, sendDefaultPii: false,
     });
     return true;
   } catch { return false; }
