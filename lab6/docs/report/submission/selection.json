@@ -1,0 +1,549 @@
+{
+  "before": {
+    "pages": 11,
+    "images": 24
+  },
+  "after": {
+    "pages": 17,
+    "images": 36,
+    "byHomework": {
+      "HW1": 7,
+      "HW2": 5,
+      "HW3": 4,
+      "HW4": 5,
+      "HW5": 8,
+      "HW6": 7
+    }
+  },
+  "sourceCommit": "37620925406fe8a53da1a35cb9860cd798526ba7",
+  "priorSelection": "../compact/selection.json",
+  "docxSha256": "90b0476c5817ee3ae461d258952e38909c30127bf89e0b8adf2bd315e67d710e",
+  "images": [
+    {
+      "hw": 1,
+      "page": 1,
+      "image": "compact/hw1-01-overview.png",
+      "sha256": "1702a2c73b3df28c8b2faa34000263a076bda0d33f0701f0061d943d24985f0c",
+      "pixels": [
+        2730,
+        1900
+      ],
+      "widthInches": 10.02
+    },
+    {
+      "hw": 1,
+      "page": 2,
+      "image": "compact/hw1-02-auth.png",
+      "sha256": "cff44609a15f96297170184fd00cef576ab88d9e17d35ba49b659a003c5ad897",
+      "pixels": [
+        1010,
+        1004
+      ],
+      "widthInches": 4.9
+    },
+    {
+      "hw": 1,
+      "page": 2,
+      "image": "submission/hw1-registration-validation.png",
+      "sha256": "62a8e9293bf19c127ad57f3338ec9284e928283888ed1616c28ddfea196fde99",
+      "pixels": [
+        994,
+        1046
+      ],
+      "widthInches": 4.9,
+      "source": "Browser interaction on local static demo build. Submitted empty registration."
+    },
+    {
+      "hw": 1,
+      "page": 3,
+      "image": "submission/hw1-story-open.png",
+      "sha256": "059786f8612926d3633c1041a2a9347f1414923b8e940e8105d19a97b39f0e71",
+      "pixels": [
+        1042,
+        936
+      ],
+      "widthInches": 5.13,
+      "source": "Browser interaction on local static demo build. Advanced carousel and opened a story."
+    },
+    {
+      "hw": 1,
+      "page": 3,
+      "image": "submission/hw1-upload-progress.png",
+      "sha256": "ad60937fcfc2db9827c55363af635c4d2ffbe63f8cd647562569a7841c568df8",
+      "pixels": [
+        1042,
+        1060
+      ],
+      "widthInches": 5.13,
+      "source": "Browser-only upload simulation in local static demo build."
+    },
+    {
+      "hw": 1,
+      "page": 4,
+      "image": "submission/hw1-published.png",
+      "sha256": "9e8035509a24df26775472c083d4d0629d826ada70115ff49a7310456cb82b54",
+      "pixels": [
+        1570,
+        1190
+      ],
+      "widthInches": 3.8,
+      "source": "Published post in local static demo build."
+    },
+    {
+      "hw": 1,
+      "page": 4,
+      "image": "submission/hw1-lighthouse.png",
+      "sha256": "099b0edd543d5e98a2687cf41cd93171350348a4260f05be505637714d8deaf3",
+      "pixels": [
+        2240,
+        932
+      ],
+      "widthInches": 10.4,
+      "audit": {
+        "hw": 1,
+        "url": "https://lab6-homework-demos-24521171.kh-ng-gian-l-1276.chatgpt.site/hw1/",
+        "accessibility": 100,
+        "device": "desktop",
+        "fetchTime": "2026-12-27T09:29:42.765Z",
+        "source": "lighthouse-hw1-desktop.html",
+        "captureScale": 4
+      },
+      "usableWidthPercent": 93.8
+    },
+    {
+      "hw": 2,
+      "page": 5,
+      "image": "compact/hw2-01-overview.png",
+      "sha256": "bd8fe05b255de70699653a35b500af07d78f29b892236da9037ee3a724e1f110",
+      "pixels": [
+        2730,
+        1488
+      ],
+      "widthInches": 11.0
+    },
+    {
+      "hw": 2,
+      "page": 6,
+      "image": "compact/hw2-02-secret-results.png",
+      "sha256": "27ccc45a7864e5bdc5c1d12c3adf48d90e618dfcf76d197972913c67a656ffce",
+      "pixels": [
+        1420,
+        744
+      ],
+      "widthInches": 6.36
+    },
+    {
+      "hw": 2,
+      "page": 6,
+      "image": "submission/hw2-wcag.png",
+      "sha256": "b4e0bda05a248ba3548fb5f430b8c090cbbec1d27f65c7116b7c76b4ab743d02",
+      "pixels": [
+        1096,
+        676
+      ],
+      "widthInches": 6.22,
+      "source": "hw2/03-wcag-audit.png",
+      "crop": [
+        254,
+        76,
+        1350,
+        752
+      ]
+    },
+    {
+      "hw": 2,
+      "page": 7,
+      "image": "compact/hw2-03-agent.png",
+      "sha256": "e3c381d5f12182a3308c924fe093809902e09feabc12e6eb0e7e4d3c7e26de3d",
+      "pixels": [
+        1420,
+        682
+      ],
+      "widthInches": 5.96
+    },
+    {
+      "hw": 2,
+      "page": 7,
+      "image": "submission/hw2-lighthouse.png",
+      "sha256": "47da709672602b6c3c968e5dd7f9c7623dc72eb7f6249f3070618e8b80ace528",
+      "pixels": [
+        2240,
+        932
+      ],
+      "widthInches": 10.4,
+      "audit": {
+        "hw": 2,
+        "url": "https://lab6-homework-demos-24521171.kh-ng-gian-l-1276.chatgpt.site/hw2/",
+        "accessibility": 100,
+        "device": "desktop",
+        "fetchTime": "2026-12-27T09:29:57.748Z",
+        "source": "lighthouse-hw2-desktop.html",
+        "captureScale": 4
+      },
+      "usableWidthPercent": 93.8
+    },
+    {
+      "hw": 3,
+      "page": 8,
+      "image": "compact/hw3-01-overview.png",
+      "sha256": "27b8213aebe1fe57e906389c00e9010d5545a7306d91c49497229e9385bc202e",
+      "pixels": [
+        2580,
+        1900
+      ],
+      "widthInches": 9.71
+    },
+    {
+      "hw": 3,
+      "page": 9,
+      "image": "submission/hw3-updated.png",
+      "sha256": "578779de35349e2f231048a2ec47d525431cf3126f88d102aeb4af8c6bc01073",
+      "pixels": [
+        1237,
+        484
+      ],
+      "widthInches": 7.35,
+      "source": "hw3/04-streak-reset.png",
+      "crop": [
+        65,
+        350,
+        1302,
+        834
+      ]
+    },
+    {
+      "hw": 3,
+      "page": 9,
+      "image": "submission/hw3-story.png",
+      "sha256": "0b25371a56e02ab571c637032d8c394765abaac80a9033afcc09a6db5c954af2",
+      "pixels": [
+        723,
+        196
+      ],
+      "widthInches": 3.44,
+      "source": "hw3/05-fan-stories.png",
+      "crop": [
+        66,
+        664,
+        789,
+        860
+      ]
+    },
+    {
+      "hw": 3,
+      "page": 9,
+      "image": "submission/hw3-lighthouse.png",
+      "sha256": "99f2030f2a0b085818d2c31bb5cce3d1bf605096aea72aaf7e35867066be6764",
+      "pixels": [
+        2240,
+        932
+      ],
+      "widthInches": 10.4,
+      "audit": {
+        "hw": 3,
+        "url": "https://lab6-homework-demos-24521171.kh-ng-gian-l-1276.chatgpt.site/hw3/",
+        "accessibility": 100,
+        "device": "desktop",
+        "fetchTime": "2026-12-27T09:30:13.000Z",
+        "source": "lighthouse-hw3-desktop.html",
+        "captureScale": 4
+      },
+      "usableWidthPercent": 93.8
+    },
+    {
+      "hw": 4,
+      "page": 10,
+      "image": "hw4/01-newsfeed.png",
+      "sha256": "15370fa7b1a9e57ac7f91a0627f747602c66a470f0cd777fc753b4fada74b865",
+      "pixels": [
+        1365,
+        875
+      ],
+      "widthInches": 7.1
+    },
+    {
+      "hw": 4,
+      "page": 10,
+      "image": "submission/hw4-upload-progress.png",
+      "sha256": "c09e391243396dc83281033528e0fafe4a0d6e686911f6aa8949ad53d8b1846a",
+      "pixels": [
+        1042,
+        1392
+      ],
+      "widthInches": 3.68,
+      "source": "Selected-media preview and running browser-only upload simulation in local static demo build."
+    },
+    {
+      "hw": 4,
+      "page": 11,
+      "image": "submission/hw4-published.png",
+      "sha256": "ef9336a07aaeb0b8b4ed73d611e2d45a612eb0f2895578e9163e53eb78ba18dd",
+      "pixels": [
+        1570,
+        1190
+      ],
+      "widthInches": 3.8,
+      "source": "Published demo post before the local verification interaction."
+    },
+    {
+      "hw": 4,
+      "page": 11,
+      "image": "submission/hw4-verified.png",
+      "sha256": "153628876ae9c7462c3a6d9fa7d798969dff328098233b011b7d93d9fc1ab2ce",
+      "pixels": [
+        1502,
+        86
+      ],
+      "widthInches": 6.95,
+      "source": "Same demo post after local review toggle. UI states authenticity is unconfirmed."
+    },
+    {
+      "hw": 4,
+      "page": 11,
+      "image": "submission/hw4-lighthouse.png",
+      "sha256": "f0acd4958dcc009876675f7d01cb15a4fc4f07ad2224c97910daeab0f8af3e8a",
+      "pixels": [
+        2240,
+        932
+      ],
+      "widthInches": 10.4,
+      "audit": {
+        "hw": 4,
+        "url": "https://lab6-homework-demos-24521171.kh-ng-gian-l-1276.chatgpt.site/hw4/",
+        "accessibility": 100,
+        "device": "desktop",
+        "fetchTime": "2026-12-27T09:30:24.868Z",
+        "source": "lighthouse-hw4-desktop.html",
+        "captureScale": 4
+      },
+      "usableWidthPercent": 93.8
+    },
+    {
+      "hw": 5,
+      "page": 12,
+      "image": "submission/hw5-overview.png",
+      "sha256": "fa314e347ce6c69e7c98f52b6fbe3691b596f1f95b0bcf5ecab3459f300cf04e",
+      "pixels": [
+        1365,
+        372
+      ],
+      "widthInches": 11.0,
+      "source": "hw5/01-dashboard.png",
+      "crop": [
+        0,
+        0,
+        1365,
+        372
+      ]
+    },
+    {
+      "hw": 5,
+      "page": 12,
+      "image": "compact/hw5-01-permissions.png",
+      "sha256": "c27d915a70b8d36adad9fb34e1a7bf6567ccefeeda6563f7d696b8d170eb290b",
+      "pixels": [
+        2150,
+        662
+      ],
+      "widthInches": 10.4
+    },
+    {
+      "hw": 5,
+      "page": 13,
+      "image": "submission/hw5-before.png",
+      "sha256": "e2c1d67ef5116854938c58c146afa7221bfacb6351ddb65f9597bbe0aa08b55f",
+      "pixels": [
+        1088,
+        374
+      ],
+      "widthInches": 10.18,
+      "source": "hw5/03-wcag-audit.png",
+      "crop": [
+        257,
+        374,
+        1345,
+        748
+      ]
+    },
+    {
+      "hw": 5,
+      "page": 13,
+      "image": "compact/hw5-02-diff.png",
+      "sha256": "173c892c3a27ef59a1b1b35c48da6cff322e417ba107ccb09676100670a04d2c",
+      "pixels": [
+        2070,
+        708
+      ],
+      "widthInches": 10.18
+    },
+    {
+      "hw": 5,
+      "page": 14,
+      "image": "compact/hw5-03-approval.png",
+      "sha256": "b29ec61921867ea9aaf00e48685677b7220f2144dcdbe527e4889284afe7d22d",
+      "pixels": [
+        940,
+        588
+      ],
+      "widthInches": 3.0
+    },
+    {
+      "hw": 5,
+      "page": 14,
+      "image": "submission/hw5-rejected.png",
+      "sha256": "a0d9829fa33b149fe2d6ecf0bde2ecfa6b747c0fbc58a44398d07d29e018a804",
+      "pixels": [
+        596,
+        147
+      ],
+      "widthInches": 5.75,
+      "source": "hw5/07-rejected.png",
+      "crop": [
+        259,
+        92,
+        855,
+        239
+      ]
+    },
+    {
+      "hw": 5,
+      "page": 14,
+      "image": "compact/hw5-04-reaudit.png",
+      "sha256": "a3141a7b0758e38613c438f3b90063ad6c24554916cee2e2fd1a2d6521617d52",
+      "pixels": [
+        2070,
+        330
+      ],
+      "widthInches": 5.85
+    },
+    {
+      "hw": 5,
+      "page": 14,
+      "image": "submission/hw5-lighthouse.png",
+      "sha256": "b7db238434aeea93e82f96cbefd901ced4282a90b6d60b657ecc969c2a15d4b1",
+      "pixels": [
+        2240,
+        932
+      ],
+      "widthInches": 10.4,
+      "audit": {
+        "hw": 5,
+        "url": "https://lab6-homework-demos-24521171.kh-ng-gian-l-1276.chatgpt.site/hw5/",
+        "accessibility": 100,
+        "device": "desktop",
+        "fetchTime": "2026-12-27T10:28:32.568Z",
+        "source": "prompt8/hw5-lighthouse.html",
+        "captureScale": 4
+      },
+      "usableWidthPercent": 93.8
+    },
+    {
+      "hw": 6,
+      "page": 15,
+      "image": "hw6/01-overview.png",
+      "sha256": "124e2fdb912e00358a4e10114bd50150b17cd1551ea3ec0bce0949f7796d339b",
+      "pixels": [
+        1440,
+        900
+      ],
+      "widthInches": 7.2
+    },
+    {
+      "hw": 6,
+      "page": 15,
+      "image": "compact/hw6-01-empty.png",
+      "sha256": "b772528e13f29206e416ea7e970274d23672966d1fba258f4d63b8990580c0b2",
+      "pixels": [
+        1448,
+        616
+      ],
+      "widthInches": 3.6
+    },
+    {
+      "hw": 6,
+      "page": 16,
+      "image": "compact/hw6-02-draw-postponed.png",
+      "sha256": "015d7e0851637ae7b2c0d2d34acc5abcc3b905c0edfff1dd4d3ca8e36a85166a",
+      "pixels": [
+        1448,
+        750
+      ],
+      "widthInches": 5.36
+    },
+    {
+      "hw": 6,
+      "page": 16,
+      "image": "submission/hw6-win.png",
+      "sha256": "fd36d1188c7444944122547efe4cb9390e557ab9c14d86c6664c59a10bc911da",
+      "pixels": [
+        725,
+        355
+      ],
+      "widthInches": 5.36,
+      "source": "hw6/04-streak-reset.png",
+      "crop": [
+        101,
+        323,
+        826,
+        678
+      ]
+    },
+    {
+      "hw": 6,
+      "page": 16,
+      "image": "submission/hw6-ci.png",
+      "sha256": "26600f3ac84dd6f5910a878872009345c9469a2ed43d02d29b9080fd3cedb9a5",
+      "pixels": [
+        2855,
+        934
+      ],
+      "widthInches": 11.0,
+      "source": "https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52103961921",
+      "crop": [
+        45,
+        356,
+        2900,
+        1290
+      ]
+    },
+    {
+      "hw": 6,
+      "page": 17,
+      "image": "submission/hw6-ci-steps.png",
+      "sha256": "e67ce05000763152fc70b6840f1d91ee1665e8a9a57da2c260f5a6f866dadef3",
+      "pixels": [
+        1030,
+        613
+      ],
+      "widthInches": 4.73,
+      "source": "https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52103961921/job/161111272277",
+      "crop": [
+        0,
+        427,
+        1030,
+        1040
+      ]
+    },
+    {
+      "hw": 6,
+      "page": 17,
+      "image": "submission/hw6-lighthouse.png",
+      "sha256": "7caf3b1daa10a349eedaa12d58283f337bc39a5bbc445a69eaf7b887e60e99da",
+      "pixels": [
+        2240,
+        932
+      ],
+      "widthInches": 10.4,
+      "audit": {
+        "hw": 6,
+        "url": "https://lab6-homework-demos-24521171.kh-ng-gian-l-1276.chatgpt.site/hw6/",
+        "accessibility": 100,
+        "device": "desktop",
+        "fetchTime": "2026-12-27T09:30:49.928Z",
+        "source": "lighthouse-hw6-desktop.html",
+        "captureScale": 4
+      },
+      "usableWidthPercent": 93.8
+    }
+  ]
+}
