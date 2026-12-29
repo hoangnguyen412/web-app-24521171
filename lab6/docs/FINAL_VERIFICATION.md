@@ -157,3 +157,28 @@ Selection and image hashes are recorded in lab6/docs/report/compact/selection.js
 The existing public site was refreshed as version 4, retaining its URL and access settings. Anonymous browser checks of changed HW1/HW4/HW5 returned 200, loaded actual UI, retained demo/disconnected labels and raised no page runtime errors. HW5 displays the corrected permission separators. Its fresh desktop Lighthouse Accessibility score is 100; other unchanged recorded Lighthouse runs are not presented as new measurements.
 
 Compatible Mongoose 8 patches were checked: installed/latest major-8 version is 8.24.15. Residual driver findings and all documented provider/manual-review/host-header boundaries remain. A final redacted scoped security/history scan is run after the last edits and before push.
+
+## Refined submission report
+
+The compact 11-page, 24-image report was revised to **17 A4 landscape pages and 36 embedded images**. The six homework sections contain 7, 5, 4, 5, 8 and 7 images respectively. The updated [selection manifest](report/submission/selection.json) records page order, capture sources, crop coordinates where applicable and embedded image hashes. The earlier captures and the compact manifest remain available as historical evidence.
+
+- **HW1** shows the Newsfeed, login, invalid registration feedback, an opened carousel story, simulated upload progress and the published demo post.
+- **HW2** pairs the dashboard and its three-tool registry with redacted synthetic scan findings, the loopback WCAG result and the agent paused for developer review at step 3 of 15.
+- **HW3** shows the tracker before the simulated result, the resulting streak change from 3 to 0 with updated standings, and a changed fan story.
+- **HW4** shows the Evidence Feed, a selected media preview during simulated transfer, the published post and the resulting local review state. The demo does not establish a Cloudinary transfer or the authenticity of the uploaded photo.
+- **HW5** shows the tool permissions, three initial accessibility findings, the proposed diff, the approval dialog, the rejected write and the separate approved regression's re-audit from three findings to zero. The tool execution and fixture writes ran locally with isolated test data and a scripted model.
+- **HW6** shows the tracker, empty history, draw with a postponed match, win reset and the deployed source baseline's successful GitHub Actions run with the HW6 quality steps. The fixture replay is synthetic. The published app sends Sentry telemetry only when configured.
+
+The final image in each section is a 2240 × 932 capture of the genuine public desktop Lighthouse report. Each shows the Accessibility gauge at 100 and the corresponding audited route. Each is placed on its own image row at 93.8% of usable page width. They were recaptured from the saved HTML for the recorded Lighthouse runs. The corresponding local results remain available in [final-evidence.json](final-evidence.json). Anonymous HTTPS requests returned 200 for all six demo routes during the refinement.
+
+Microsoft Word opened the final DOCX read-only and exported all 17 pages. The rendered pages were inspected at 96 DPI. The PDF has no blank pages or out-of-bounds images. The Word package contains six native homework bullets, zero tables or extra prose and 36 embedded image references with unique hashes and proportional dimensions. The PDF preview is a local verification artifact.
+
+### Exercise and hosted checks
+
+`npm run verify` in `lab6` passed type checking, ESLint, seven Vitest tests, 13 Exercise tests and all three Playwright scenarios with installed Chrome. The Ex2 dashboard case at `ex/ex3/e2e/core.spec.mjs:67` passed its original performance-summary assertion. The older workflow failed before the runner switched nested browser launches to Google Chrome in `9f370d4`. The workflow passed on that commit and on the merged baseline `3762092`. No new source or workflow change was needed. [Older failing run](https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52045871774), [first passing run after the workflow change](https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52046082642), [merged baseline verification](https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52103961872).
+
+The HW6 local Web Vitals browser test also passed again during the matchday burst. It measured LCP 1600 ms, INP 24 ms and CLS 0. This is one local sample from the browser observers. Production Sentry ingestion, hosted provider integrations, custom hosting headers, the residual Mongoose driver advisories and full manual screen-reader review retain their earlier verification limits.
+
+The scoped security scan checked 752 text snapshots and returned zero matches, zero tracked private environment files and zero tracked Lab 6 build artifacts. All changes are under `lab6/docs`. The reviewed homework contracts and checks above still reference the same executable sources.
+
+The report includes the successful CI run on the checked source baseline, `3762092`, which predates this report-only commit. GitHub Actions reports the final report commit separately on the branch. PR #1 had already merged and its branch had been deleted when this refinement started. The requested branch is based on that merge commit. [Baseline homework matrix and submission gate](https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52103961921), [HW6 job](https://github.com/hoangnguyen412/web-app-24521171/actions/runs/52103961921/job/161111272277), [branch Actions](https://github.com/hoangnguyen412/web-app-24521171/actions?query=branch%3Alab6%2Ffinal-verification-deploy).

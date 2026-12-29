@@ -3550,5 +3550,69 @@
       ],
       "note": "Scoped shorthand resolves within the indicated homework; source reference verification is distinct from live provider verification."
     }
+  },
+  "submissionReportRefinement": {
+    "report": "report/report.docx",
+    "selection": "report/submission/selection.json",
+    "layout": {
+      "pages": 17,
+      "images": 36,
+      "byHomework": {
+        "HW1": 7,
+        "HW2": 5,
+        "HW3": 4,
+        "HW4": 5,
+        "HW5": 8,
+        "HW6": 7
+      }
+    },
+    "render": {
+      "application": "Microsoft Word 16",
+      "pagesInspected": 17,
+      "inspectionDpi": 96,
+      "embeddedImages": 36,
+      "uniqueImageHashes": 36,
+      "imagesOutsidePage": 0
+    },
+    "testedSourceCommit": "37620925406fe8a53da1a35cb9860cd798526ba7",
+    "baselineActions": {
+      "exerciseRun": 52103961872,
+      "homeworkMatrixRun": 52103961921,
+      "hw6Job": 161111272277,
+      "conclusion": "success"
+    },
+    "historicalExerciseWorkflow": {
+      "failureRun": 52045871774,
+      "runnerChromeCommit": "9f370d4",
+      "firstPassingPushRun": 52046082642
+    },
+    "localExerciseVerify": {
+      "typecheck": "pass",
+      "lint": "pass",
+      "vitestPassed": 7,
+      "exerciseTestsPassed": 13,
+      "playwrightPassed": 3,
+      "ex2PerformanceSummaryAssertion": "pass"
+    },
+    "localHw6WebVitals": {
+      "playwrightPassed": 1,
+      "lcpMs": 1600,
+      "inpMs": 24,
+      "cls": 0,
+      "context": "Local browser Web Vitals observations during simulated matchday burst. Production Sentry ingestion was not verified."
+    },
+    "publicDemoRoutesHttpStatus": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "originalPr": {
+      "number": 1,
+      "state": "merged",
+      "mergeCommit": "37620925406fe8a53da1a35cb9860cd798526ba7"
+    }
   }
 }
